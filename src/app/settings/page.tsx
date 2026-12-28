@@ -177,15 +177,15 @@ export default function SettingsPage() {
     setPasswordMessage(null);
 
     if (!currentPassword) {
-      setPasswordMessage({ type: 'error', text: 'يرجى إدخال كلمة المرور الحالية.' });
+      setPasswordMessage({ type: 'error', text: tSettings('passwordCurrentRequired') });
       return;
     }
     if (newPassword.length < 8) {
-      setPasswordMessage({ type: 'error', text: 'يجب ألا تقل كلمة المرور الجديدة عن 8 أحرف.' });
+      setPasswordMessage({ type: 'error', text: tSettings('passwordMinLength') });
       return;
     }
     if (newPassword !== confirmPassword) {
-      setPasswordMessage({ type: 'error', text: 'كلمتا المرور غير متطابقتين.' });
+      setPasswordMessage({ type: 'error', text: tSettings('passwordMismatch') });
       return;
     }
 
@@ -198,15 +198,15 @@ export default function SettingsPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setPasswordMessage({ type: 'error', text: data.error || 'فشل تحديث كلمة المرور.' });
+        setPasswordMessage({ type: 'error', text: data.error || tSettings('passwordUpdateError') });
       } else {
-        setPasswordMessage({ type: 'success', text: data.message || 'تم تحديث كلمة المرور بنجاح.' });
+        setPasswordMessage({ type: 'success', text: data.message || tSettings('passwordUpdateSuccess') });
         setCurrentPassword('');
         setNewPassword('');
         setConfirmPassword('');
       }
     } catch {
-      setPasswordMessage({ type: 'error', text: 'تعذر الاتصال بالخادم. يرجى التحقق من اتصالك بالإنترنت.' });
+      setPasswordMessage({ type: 'error', text: tSettings('passwordNetworkError') });
     } finally {
       setPasswordSaving(false);
     }
@@ -216,8 +216,8 @@ export default function SettingsPage() {
     <AppShell density="comfortable" pageTitle={tSettings('pageTitle')}>
       {loading ? (
         <div className="space-y-6">
-          <Skeleton className="h-12 w-64" />
-          <Skeleton className="h-96 w-full rounded-xl" />
+          <Skeleton className="h-12 w-64 rounded-sm" />
+          <Skeleton className="h-96 w-full rounded-lg" />
         </div>
       ) : (
         <div className="flex flex-col gap-6 max-w-4xl mx-auto">
@@ -292,10 +292,10 @@ export default function SettingsPage() {
                         type="button"
                         key={srv.value}
                         onClick={() => toggleItem(services, srv.value, setServices)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-caption border transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-caption border transition-colors ${
                           active
-                            ? 'border-brand bg-brand-soft text-brand font-semibold shadow-xs'
-                            : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                            ? 'border-brand bg-brand-soft text-fg-brand font-medium'
+                            : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                         }`}
                       >
                         {active && <Check className="h-3 w-3 rtl:-scale-x-100" />}
@@ -326,10 +326,10 @@ export default function SettingsPage() {
                         type="button"
                         key={c}
                         onClick={() => toggleItem(locations, c, setLocations)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-caption border transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-caption border transition-colors ${
                           active
-                            ? 'border-brand bg-brand-soft text-brand font-semibold shadow-xs'
-                            : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                            ? 'border-brand bg-brand-soft text-fg-brand font-medium'
+                            : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                         }`}
                       >
                         {active && <Check className="h-3 w-3 rtl:-scale-x-100" />}
@@ -360,10 +360,10 @@ export default function SettingsPage() {
                         type="button"
                         key={cat.value}
                         onClick={() => toggleItem(niches, cat.value, setNiches)}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-caption border transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-caption border transition-colors ${
                           active
-                            ? 'border-brand bg-brand-soft text-brand font-semibold shadow-xs'
-                            : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                            ? 'border-brand bg-brand-soft text-fg-brand font-medium'
+                            : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                         }`}
                       >
                         {active && <Check className="h-3 w-3 rtl:-scale-x-100" />}
@@ -385,10 +385,10 @@ export default function SettingsPage() {
                           type="button"
                           key={cat.value}
                           onClick={() => toggleItem(excludedNiches, cat.value, setExcludedNiches, true)}
-                          className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-caption border transition-colors ${
+                          className={`inline-flex items-center gap-1 px-3 py-1 rounded-sm text-caption border transition-colors ${
                             excluded
-                              ? 'border-warning-border bg-warning-bg text-warning-text font-semibold'
-                              : 'border-line bg-surface text-fg-muted hover:bg-subtle'
+                              ? 'border-warning-border bg-warning-bg text-warning-text font-medium'
+                              : 'border-line bg-surface text-fg-muted hover:border-line-strong'
                           }`}
                         >
                           {excluded && <span>✕ {tSettings('excludedPrefix')}</span>}
@@ -460,7 +460,7 @@ export default function SettingsPage() {
             </Card>
 
             {/* Account Status Switch & Save Button */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-line bg-surface">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-lg border border-line bg-surface">
               <Checkbox
                 label={tSettings('acceptingLeadsLabel')}
                 checked={isAcceptingLeads}
@@ -484,15 +484,15 @@ export default function SettingsPage() {
           <Card className="mt-8 border border-line bg-surface">
             <CardHeader className="border-b border-line pb-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-fg-brand">
+                <div className="flex h-9 w-9 items-center justify-center rounded-md bg-brand-soft text-fg-brand">
                   <Lock className="h-5 w-5" />
                 </div>
                 <div>
-                  <CardTitle className="text-h3 font-bold text-fg-primary">
-                    الأمان وكلمة المرور
+                  <CardTitle className="type-h3 text-fg-primary">
+                    {tSettings('securityTitle')}
                   </CardTitle>
-                  <p className="text-body-sm text-fg-secondary mt-1">
-                    تحديث كلمة المرور لحماية حسابك وتلقي إشعار أمان فوري عند التغيير.
+                  <p className="type-small text-fg-secondary mt-1">
+                    {tSettings('securityDescription')}
                   </p>
                 </div>
               </div>
@@ -510,7 +510,7 @@ export default function SettingsPage() {
 
               <form onSubmit={handlePasswordChange} className="space-y-5 max-w-lg">
                 <Input
-                  label="كلمة المرور الحالية"
+                  label={tSettings('currentPasswordLabel')}
                   type="password"
                   showPasswordToggle
                   value={currentPassword}
@@ -520,18 +520,18 @@ export default function SettingsPage() {
                 />
 
                 <Input
-                  label="كلمة المرور الجديدة"
+                  label={tSettings('newPasswordLabel')}
                   type="password"
                   showPasswordToggle
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  helperText="يجب أن تتكون من 8 أحرف على الأقل، وتحتوي على حرف واحد ورقم واحد على الأقل."
+                  helperText={tSettings('newPasswordHelper')}
                   placeholder="••••••••"
                   required
                 />
 
                 <Input
-                  label="تأكيد كلمة المرور الجديدة"
+                  label={tSettings('confirmPasswordLabel')}
                   type="password"
                   showPasswordToggle
                   value={confirmPassword}
@@ -549,7 +549,7 @@ export default function SettingsPage() {
                     className="gap-2"
                   >
                     <Lock className="h-4 w-4" />
-                    <span>تحديث كلمة المرور</span>
+                    <span>{tSettings('updatePasswordButton')}</span>
                   </Button>
                 </div>
               </form>

@@ -203,15 +203,16 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
   ];
 
   return (
-    <div className="min-h-screen bg-page flex flex-col">
+    <div data-surface="signal" className="min-h-screen bg-canvas text-fg-primary flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PublicNavbar />
 
-      <main className="flex-1 py-12">
-        <div className="mx-auto max-w-public px-4 sm:px-6 lg:px-8">
+      <main className="relative flex-1 py-16 overflow-hidden">
+        <div aria-hidden="true" className="wash-sweep pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-public px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-caption text-fg-muted">
             <Link href="/" className="hover:text-fg-primary">
@@ -224,41 +225,41 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
             <span>/</span>
             <span className="text-fg-secondary font-medium">{cityName}</span>
             <span>/</span>
-            <span className="text-fg-brand font-semibold">{catName}</span>
+            <span className="text-fg-brand font-medium">{catName}</span>
           </nav>
 
           {/* Header */}
-          <header className="pb-8 border-b border-line flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="flex flex-col gap-3">
+          <header className="pb-10 border-b border-line flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="flex flex-col gap-4">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-caption font-semibold bg-brand-soft text-fg-brand">
+                <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-caption font-medium text-fg-brand">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>{cityName}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded text-caption font-semibold bg-subtle text-fg-secondary">
+                <span className="glass-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-sm text-caption font-medium text-fg-secondary">
                   <Building2 className="w-3.5 h-3.5" />
                   <span>{catName}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-caption font-semibold bg-surface border border-line text-fg-primary">
-                  <ShieldCheck className="w-3.5 h-3.5 text-brand-accent" />
+                <span className="glass-pill inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-caption font-medium text-fg-primary">
+                  <ShieldCheck className="w-3.5 h-3.5 text-fg-brand" />
                   <span>{isAr ? 'بيانات مفحوصة قطعية' : 'Deterministically Verified'}</span>
                 </span>
               </div>
 
-              <h1 className="text-display font-bold text-fg-primary">
+              <h1 className="type-display text-fg-primary">
                 {isAr ? `فرص ${catName} في ${cityName}` : `${catName} Leads in ${cityName}`}
               </h1>
 
-              <p className="text-body-lg text-fg-secondary max-w-3xl leading-relaxed">
+              <p className="type-body text-fg-secondary max-w-3xl leading-relaxed">
                 {uniqueIntro}
               </p>
             </div>
 
-            <div className="p-4 rounded-xl border border-line bg-surface shadow-xs flex flex-col items-center justify-center shrink-0 min-w-40 text-center">
+            <div className="glass-card p-6 rounded-lg flex flex-col items-center justify-center shrink-0 min-w-44 text-center">
               <span className="text-caption text-fg-muted">
                 {isAr ? 'إجمالي الفرص المؤهلة' : 'Verified Leads'}
               </span>
-              <span className="ltr-iso text-display font-bold text-fg-brand tabular-nums">
+              <span className="ltr-iso text-5xl font-light text-fg-brand tabular-nums my-1">
                 {totalCount}
               </span>
               <span className="text-caption text-fg-secondary">
@@ -268,10 +269,10 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
           </header>
 
           {/* Masked Leads Grid */}
-          <section className="py-10">
-            <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <section className="py-12">
+            <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div className="flex items-baseline gap-3">
-                <h2 className="text-h3 font-semibold text-fg-primary">
+                <h2 className="type-h3 text-fg-primary">
                   {isAr ? 'الفرص المتاحة للمطورين' : 'Available Leads for Developers'}
                 </h2>
                 <span className="text-caption text-fg-secondary font-medium">
@@ -291,7 +292,7 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
                 const tempTier = lead.temperature || 'HOT';
                 const tempClass =
                   tempTier === 'HOT'
-                    ? 'bg-tier-hot-bg text-tier-hot-fg border border-line'
+                    ? 'bg-tier-hot-bg text-tier-hot-fg border border-hot-border'
                     : tempTier === 'WARM'
                     ? 'bg-tier-warm-bg text-tier-warm-fg border border-line'
                     : 'bg-tier-cold-bg text-tier-cold-fg border border-line';
@@ -299,24 +300,26 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
                 return (
                   <div
                     key={lead.id}
-                    className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col justify-between hover:border-line-strong transition-all"
+                    className={`rounded-lg p-6 flex flex-col justify-between transition-colors ${
+                      tempTier === 'HOT' ? 'glass-card-hot' : 'glass-card'
+                    }`}
                   >
                     <div className="flex flex-col gap-4">
                       {/* Top Row: Score & Temperature */}
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                          <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-caption font-semibold ${tempClass}`}>
+                          <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-caption font-medium ${tempClass}`}>
                             <Flame className="w-3.5 h-3.5" />
-                            <span>{tempTier}</span>
+                            <span>{tempTier === 'HOT' ? (isAr ? 'ساخنة' : 'HOT') : tempTier === 'WARM' ? (isAr ? 'دافئة' : 'WARM') : (isAr ? 'باردة' : 'COLD')}</span>
                           </span>
-                          <span className="text-caption text-fg-muted">
+                          <span className="text-caption text-fg-muted tabular-nums">
                             {lead.qualityScore || 85}% {isAr ? 'جودة' : 'Quality'}
                           </span>
                         </div>
 
                         <div className="flex items-baseline gap-1">
-                          <span className="text-caption text-fg-muted">{isAr ? 'الفرصة' : 'Score'}</span>
-                          <span className="ltr-iso text-h4 font-bold text-fg-brand tabular-nums">
+                          <span className="text-caption text-fg-muted">{isAr ? 'الدرجة' : 'Score'}</span>
+                          <span className="ltr-iso type-h3 text-fg-brand tabular-nums">
                             {lead.score}
                           </span>
                         </div>
@@ -324,7 +327,7 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
 
                       {/* Business Masked Name & Location */}
                       <div>
-                        <h3 className="text-h4 font-bold text-fg-primary">
+                        <h3 className="type-h3 text-fg-primary">
                           {maskedName}
                         </h3>
                         <div className="flex items-center gap-1.5 text-caption text-fg-secondary mt-1">
@@ -352,7 +355,7 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
                             <span className="text-fg-muted">{isAr ? 'تقييم جوجل:' : 'Google Rating:'}</span>
                             <div className="flex items-center gap-1">
                               <Star className="w-3.5 h-3.5 text-warning-icon fill-current" />
-                              <span className="ltr-iso font-semibold text-fg-primary tabular-nums">
+                              <span className="ltr-iso font-medium text-fg-primary tabular-nums">
                                 {lead.rating.toFixed(1)}
                               </span>
                               <span className="text-fg-muted tabular-nums">
@@ -364,7 +367,7 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
 
                         <div className="flex items-center justify-between">
                           <span className="text-fg-muted">{isAr ? 'الميزانية التقديرية:' : 'Est. Budget:'}</span>
-                          <span className="ltr-iso font-semibold text-fg-primary tabular-nums">
+                          <span className="ltr-iso font-medium text-fg-primary tabular-nums">
                             {lead.estimatedBudget.toLocaleString('en-US')} EGP
                           </span>
                         </div>
@@ -379,7 +382,7 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
 
                       <Link
                         href={`/leads/${lead.id}`}
-                        className="inline-flex items-center gap-1 text-body-sm font-semibold text-fg-brand hover:underline"
+                        className="inline-flex items-center gap-1 type-small font-medium text-fg-brand hover:underline"
                       >
                         <span>{isAr ? 'عرض التفاصيل' : 'View Details'}</span>
                         <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
@@ -392,16 +395,16 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
           </section>
 
           {/* Internal Cross-Linking: Related Sectors, Pricing, & Guides */}
-          <section className="mt-12 pt-8 border-t border-line">
-            <h3 className="text-h3 font-semibold text-fg-primary mb-6">
+          <section className="mt-12 pt-10 border-t border-line">
+            <h3 className="type-h3 text-fg-primary mb-6">
               {isAr ? 'أدلة التطوير والقطاعات ذات الصلة' : 'Guides & Related Sectors'}
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="p-5 rounded-lg border border-line bg-surface flex flex-col gap-2.5">
-                <span className="text-caption font-semibold text-fg-brand">
+              <div className="glass-card p-6 rounded-lg flex flex-col gap-3">
+                <span className="text-caption font-medium text-fg-brand">
                   {isAr ? 'أدلة تطوير الأعمال' : 'Business Guides'}
                 </span>
-                <ul className="flex flex-col gap-2 text-body-sm text-fg-secondary">
+                <ul className="flex flex-col gap-2 type-small text-fg-secondary">
                   <li>
                     <Link href={isAr ? '/blog/finding-web-clients-egypt' : '/blog/finding-web-clients-egypt?locale=en'} className="hover:text-fg-primary hover:underline">
                       {isAr ? 'دليل العثور على عملاء المواقع في مصر' : 'Finding Web Clients in Egypt'}
@@ -420,11 +423,11 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
                 </ul>
               </div>
 
-              <div className="p-5 rounded-lg border border-line bg-surface flex flex-col gap-2.5">
-                <span className="text-caption font-semibold text-fg-brand">
+              <div className="glass-card p-6 rounded-lg flex flex-col gap-3">
+                <span className="text-caption font-medium text-fg-brand">
                   {isAr ? 'قطاعات تجارية مؤهلة' : 'Verified Categories'}
                 </span>
-                <ul className="flex flex-col gap-2 text-body-sm text-fg-secondary">
+                <ul className="flex flex-col gap-2 type-small text-fg-secondary">
                   <li>
                     <Link href={isAr ? '/leads/cairo/dental' : '/leads/cairo/dental?locale=en'} className="hover:text-fg-primary hover:underline">
                       {isAr ? 'عيادات الأسنان في القاهرة' : 'Dental Clinics in Cairo'}
@@ -443,18 +446,18 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
                 </ul>
               </div>
 
-              <div className="p-5 rounded-lg border border-line bg-surface flex flex-col gap-2.5">
-                <span className="text-caption font-semibold text-fg-brand">
+              <div className="glass-card p-6 rounded-lg flex flex-col gap-3">
+                <span className="text-caption font-medium text-fg-brand">
                   {isAr ? 'نظام النقاط والباقات' : 'Credit Packages'}
                 </span>
-                <p className="text-caption text-fg-secondary leading-relaxed">
+                <p className="type-small text-fg-secondary leading-relaxed">
                   {isAr
-                    ? 'اختر باقة شحن النقاط الأنسب لحجم أعمالك مع ضمان استرداد 100% لأي رقم غير صحيح.'
-                    : 'Choose the optimal points package for your agency with a full refund guarantee on invalid data.'}
+                    ? 'اختر باقة شحن النقاط الأنسب لحجم أعمالك مع مراجعة يدوية سريعة للبيانات.'
+                    : 'Choose the optimal credit package for your workflow with deterministic verification.'}
                 </p>
                 <Link
                   href={isAr ? '/pricing' : '/pricing?locale=en'}
-                  className="mt-auto inline-flex items-center gap-1 text-body-sm font-semibold text-fg-brand hover:underline"
+                  className="mt-auto inline-flex items-center gap-1 type-small font-medium text-fg-brand hover:underline"
                 >
                   <span>{isAr ? 'استعراض خطط الأسعار' : 'View Pricing Plans'}</span>
                   <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
@@ -464,18 +467,18 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
           </section>
 
           {/* Registration CTA */}
-          <div className="mt-12 p-8 rounded-xl border border-line bg-surface shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="mt-12 p-8 rounded-lg glass-card-highlight flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex flex-col gap-2 text-center md:text-start">
-              <div className="flex items-center justify-center md:justify-start gap-2 text-fg-brand font-semibold text-caption">
+              <div className="flex items-center justify-center md:justify-start gap-2 text-fg-brand font-medium text-caption">
                 <TrendingUp className="w-4 h-4" />
                 <span>{isAr ? 'فرص تطوير أعمال مؤكدة لمطوري مصر' : 'High-Intent Developer Pipeline'}</span>
               </div>
-              <h2 className="text-h2 font-bold text-fg-primary">
+              <h2 className="type-h2 text-fg-primary">
                 {isAr
                   ? 'سجل مجاناً وتواصل مباشرة مع أصحاب القرار'
                   : 'Register Free to Unlock Verified Decision-Maker Contacts'}
               </h2>
-              <p className="text-body text-fg-secondary max-w-xl">
+              <p className="type-body text-fg-secondary max-w-xl">
                 {isAr
                   ? 'احصل على نقاط ترحيبية مجانية فور التسجيل للوصول لأرقام الهواتف، تقارير الفحص الفني، ونقاط الحديث المقترحة.'
                   : 'Get free starter credits upon registration to access direct phone numbers, full audits, and outreach talk tracks.'}
@@ -485,13 +488,13 @@ export default async function ProgrammaticLeadsPage({ params }: ProgrammaticPage
             <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
               <Link
                 href="/register"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-lg text-body-sm font-semibold bg-brand text-fg-on-brand hover:bg-brand-hover transition-colors shadow-xs"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-md type-small font-medium bg-brand text-fg-on-brand hover:bg-brand-hover transition-colors"
               >
                 {isAr ? 'إنشاء حساب مجاني' : 'Create Free Account'}
               </Link>
               <Link
                 href="/pricing"
-                className="inline-flex items-center justify-center px-5 py-3 rounded-lg text-body-sm font-semibold border border-line bg-surface text-fg-primary hover:bg-subtle transition-colors"
+                className="inline-flex items-center justify-center px-5 py-3 rounded-md type-small font-medium border border-line-strong bg-surface text-fg-primary hover:border-brand transition-colors"
               >
                 {isAr ? 'الأسعار والباقات' : 'View Pricing'}
               </Link>

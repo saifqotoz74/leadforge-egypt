@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { AlertCircle, ArrowLeftRight } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
 import { CodeChip } from '@/components/ui/CodeChip';
 import { IdChip } from '@/components/ui/IdChip';
@@ -44,6 +44,17 @@ export const MergeCompare: React.FC<MergeCompareProps> = ({
   className = '',
 }) => {
   const tCommon = useTranslations('common');
+  const locale = useLocale();
+  const isAr = locale !== 'en';
+  const localizedMatchLevel = (() => {
+    const key = String(matchLevel || '').toUpperCase();
+    if (!isAr) return matchLevel;
+    if (key === 'HIGH') return 'مرتفع';
+    if (key === 'MEDIUM') return 'متوسط';
+    if (key === 'LOW') return 'منخفض';
+    if (key === 'EXACT') return 'تطابق تام';
+    return matchLevel;
+  })();
 
   const fields: Array<{ key: keyof LeadCompareRecord; label: string; isLtr?: boolean }> = [
     { key: 'businessName', label: tCommon('mergeFieldBusinessName') },
@@ -87,7 +98,7 @@ export const MergeCompare: React.FC<MergeCompareProps> = ({
         <div className="flex items-center gap-2">
           <ArrowLeftRight className="h-5 w-5 text-fg-brand shrink-0" aria-hidden="true" />
           <span className="text-body font-semibold text-fg-primary">
-            {tCommon('potentialMatch', { level: matchLevel })}
+            {tCommon('potentialMatch', { level: localizedMatchLevel })}
           </span>
         </div>
         <span className="text-body-sm text-fg-secondary flex items-center gap-2">

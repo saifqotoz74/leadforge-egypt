@@ -20,14 +20,14 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <div className="min-h-screen bg-subtle flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-xl border border-line bg-surface p-6 shadow-xs text-center space-y-4">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-danger-bg text-danger-icon">
+    <div data-surface="signal" className="min-h-screen bg-canvas flex items-center justify-center p-4">
+      <div className="w-full max-w-md glass-card rounded-lg p-8 text-center space-y-4">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-md bg-danger-bg text-danger-icon border border-danger-border">
           <AlertCircle className="h-6 w-6" />
         </div>
 
         <div className="space-y-1">
-          <h2 className="text-xl font-bold text-fg-primary">
+          <h2 className="type-h3 text-fg-primary">
             حدث خطأ غير متوقع
           </h2>
           <p className="text-body-sm text-fg-secondary">

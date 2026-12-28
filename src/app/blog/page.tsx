@@ -50,27 +50,28 @@ export default async function BlogIndexPage() {
   const isAr = locale !== 'en';
 
   return (
-    <div className="min-h-screen bg-page flex flex-col">
+    <div data-surface="signal" className="min-h-screen bg-canvas text-fg-primary flex flex-col">
       <PublicNavbar />
 
-      <main className="flex-1 py-12">
-        <div className="mx-auto max-w-public px-4 sm:px-6 lg:px-8">
+      <main className="relative flex-1 py-16 overflow-hidden">
+        <div aria-hidden="true" className="wash-sweep pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-public px-4 sm:px-6 lg:px-8">
           {/* Header */}
-          <div className="flex flex-col gap-3 pb-8 border-b border-line">
-            <div className="inline-flex items-center gap-2 text-caption font-semibold text-fg-brand">
-              <BookOpen className="w-4 h-4 text-brand-accent" />
+          <div className="flex flex-col gap-4 pb-10 border-b border-line">
+            <div className="glass-pill self-start inline-flex items-center gap-2 px-3 py-1 rounded-sm type-small text-fg-secondary">
+              <BookOpen className="w-4 h-4 text-fg-brand" />
               <span>{t('eyebrow')}</span>
             </div>
-            <h1 className="text-display font-bold text-fg-primary">
+            <h1 className="type-display text-fg-primary">
               {t('title')}
             </h1>
-            <p className="text-body-lg text-fg-secondary max-w-2xl">
+            <p className="type-body text-fg-secondary max-w-2xl">
               {t('subtitle')}
             </p>
           </div>
 
           {/* Posts Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
             {BLOG_POSTS.map((post) => {
               const title = isAr ? post.titleAr : post.titleEn;
               const excerpt = isAr ? post.excerptAr : post.excerptEn;
@@ -84,11 +85,11 @@ export default async function BlogIndexPage() {
               return (
                 <article
                   key={post.slug}
-                  className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col justify-between hover:border-line-strong transition-all"
+                  className="glass-card rounded-lg p-8 flex flex-col justify-between"
                 >
                   <div className="flex flex-col gap-3">
                     <div className="flex items-center justify-between">
-                      <span className="inline-flex items-center px-2.5 py-0.5 rounded text-caption font-medium bg-brand-soft text-fg-brand">
+                      <span className="inline-flex items-center px-2.5 py-0.5 rounded-sm text-caption font-medium bg-brand-soft text-fg-brand">
                         {category}
                       </span>
                       <div className="flex items-center gap-1.5 text-caption text-fg-muted">
@@ -100,12 +101,12 @@ export default async function BlogIndexPage() {
                     </div>
 
                     <Link href={postUrl} className="group">
-                      <h2 className="text-h4 font-bold text-fg-primary group-hover:text-fg-brand transition-colors">
+                      <h2 className="type-h3 text-fg-primary group-hover:text-fg-brand transition-colors">
                         {title}
                       </h2>
                     </Link>
 
-                    <p className="text-body-sm text-fg-secondary leading-relaxed">
+                    <p className="type-small text-fg-secondary leading-relaxed">
                       {excerpt}
                     </p>
                   </div>
@@ -118,7 +119,7 @@ export default async function BlogIndexPage() {
 
                     <Link
                       href={postUrl}
-                      className="inline-flex items-center gap-1 font-semibold text-fg-brand hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-fg-brand hover:underline"
                     >
                       <span>{t('readMore')}</span>
                       <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />

@@ -5,10 +5,12 @@ import Link from 'next/link';
 import { PublicNavbar, PublicFooter } from '@/components/domain';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
 import { Mail, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 export default function ForgotPasswordPage() {
   const tAuth = useTranslations('auth');
+  const locale = useLocale();
+  const isEn = locale === 'en';
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -18,7 +20,7 @@ export default function ForgotPasswordPage() {
     e.preventDefault();
     setError(null);
     if (!email || !email.includes('@')) {
-      setError('يرجى إدخال بريد إلكتروني صالح.');
+      setError(isEn ? 'Please enter a valid email address.' : 'يرجى إدخال بريد إلكتروني صالح.');
       return;
     }
 
@@ -33,44 +35,53 @@ export default function ForgotPasswordPage() {
       if (res.ok) {
         setSuccess(true);
       } else {
-        setError(data.error || 'تعذر إرسال رابط الاستعادة حالياً.');
+        setError(data.error || (isEn ? 'Could not send reset link right now.' : 'تعذر إرسال رابط الاستعادة حالياً.'));
       }
     } catch {
-      setError('حدث خطأ في الاتصال. يرجى المحاولة لاحقاً.');
+      setError(isEn ? 'Connection error. Please try again later.' : 'حدث خطأ في الاتصال. يرجى المحاولة لاحقاً.');
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div data-density="comfortable" className="min-h-screen flex flex-col bg-page">
+    <div data-surface="signal" data-density="comfortable" className="min-h-screen flex flex-col bg-canvas text-fg-primary">
       <PublicNavbar />
 
-      <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
-        <div className="w-full max-w-auth rounded-xl border border-line bg-surface p-8 shadow-xs text-start">
+      <main className="relative flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden">
+        <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
+        <div className="relative w-full max-w-auth glass-card rounded-lg p-8 text-start">
           {/* Wordmark Block */}
           <div className="flex flex-col items-center text-center gap-3 mb-6">
             <BrandWordmark size="xl" href="/" />
-            <h1 className="text-h2 font-bold text-fg-primary">
+            <h1 className="text-3xl font-light text-fg-primary mt-1">
               {tAuth('forgotPasswordTitle')}
             </h1>
-            <p className="text-body-sm text-fg-secondary">
+            <p className="type-small text-fg-secondary">
               {tAuth('forgotPasswordSubtitle')}
             </p>
           </div>
 
           {success ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-line bg-brand-soft p-5 text-center space-y-2">
-                <CheckCircle2 className="h-10 w-10 text-brand mx-auto mb-2" />
-                <h2 className="text-body font-bold text-fg-primary">
-                  تم إرسال رابط الاستعادة
+              <div className="rounded-lg border border-line bg-brand-soft p-5 text-center space-y-2">
+                <CheckCircle2 className="h-10 w-10 text-fg-brand mx-auto mb-2" />
+                <h2 className="text-body font-medium text-fg-primary">
+                  {isEn ? 'Reset link sent' : 'تم إرسال رابط الاستعادة'}
                 </h2>
                 <p className="text-body-sm text-fg-secondary leading-relaxed">
-                  إذا كان البريد <span className="font-semibold text-fg-primary ltr-iso" dir="ltr">{email}</span> مسجلاً لدينا، فستتلقى رابطاً لإعادة تعيين كلمة المرور خلال دقائق.
+                  {isEn ? (
+                    <>If <span className="font-semibold text-fg-primary ltr-iso" dir="ltr">{email}</span> is registered with us, you will receive a password reset link shortly.</>
+                  ) : (
+                    <>إذا كان البريد <span className="font-semibold text-fg-primary ltr-iso" dir="ltr">{email}</span> مسجلاً لدينا، فستتلقى رابطاً لإعادة تعيين كلمة المرور خلال دقائق.</>
+                  )}
                 </p>
                 <p className="text-caption text-fg-muted mt-2">
-                  الرابط صالح لمدة <strong>30 دقيقة</strong> فقط. يرجى التحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها (Spam).
+                  {isEn ? (
+                    <>The link expires in <strong>30 minutes</strong>. Please check your inbox and spam folder.</>
+                  ) : (
+                    <>الرابط صالح لمدة <strong>30 دقيقة</strong> فقط. يرجى التحقق من صندوق الوارد ومجلد الرسائل غير المرغوب فيها.</>
+                  )}
                 </p>
               </div>
 
@@ -95,7 +106,7 @@ export default function ForgotPasswordPage() {
 
               <div className="space-y-1.5">
                 <label htmlFor="email" className="block text-body-sm font-medium text-fg-primary">
-                  البريد الإلكتروني
+                  {isEn ? 'Email Address' : 'البريد الإلكتروني'}
                 </label>
                 <div className="relative">
                   <input
@@ -117,7 +128,9 @@ export default function ForgotPasswordPage() {
                 disabled={loading}
                 className="w-full h-11 px-6 rounded-md bg-brand text-fg-on-brand hover:bg-brand-hover active:bg-brand-pressed shadow-xs inline-flex items-center justify-center font-medium gap-2 transition-colors disabled:opacity-60"
               >
-                {loading ? 'جاري الإرسال...' : 'إرسال رابط استعادة كلمة المرور'}
+                {loading
+                  ? isEn ? 'Sending...' : 'جاري الإرسال...'
+                  : isEn ? 'Send password reset link' : 'إرسال رابط استعادة كلمة المرور'}
               </button>
 
               <div className="pt-2 text-center">

@@ -496,13 +496,13 @@ export default function AdminMatchingPage() {
 
         {loading ? (
           <div className="space-y-4">
-            <Skeleton className="h-16 w-full rounded-xl" />
-            <Skeleton className="h-64 w-full rounded-xl" />
+            <Skeleton className="h-16 w-full rounded-lg" />
+            <Skeleton className="h-64 w-full rounded-lg" />
           </div>
         ) : activeTab === 'debugger' ? (
           <div className="space-y-6">
             {/* Lead & Developer Selector */}
-            <Card className="rounded-xl border border-line bg-surface p-5 shadow-xs">
+            <Card className="rounded-lg border border-line bg-surface p-5 shadow-xs">
               <CardHeader className="p-0 pb-4">
                 <CardTitle className="text-body font-semibold text-fg-primary">
                   {t('title')}
@@ -564,7 +564,7 @@ export default function AdminMatchingPage() {
               <div className="space-y-6">
                 {/* Summary Banner */}
                 <Card
-                  className={`flex flex-col justify-between gap-4 rounded-xl border p-5 sm:flex-row sm:items-center ${
+                  className={`flex flex-col justify-between gap-4 rounded-lg border p-5 sm:flex-row sm:items-center ${
                     debugReport.eligible
                       ? 'border-line-brand bg-brand-soft'
                       : 'border-danger-border bg-danger-bg'
@@ -583,34 +583,34 @@ export default function AdminMatchingPage() {
                       >
                         {debugReport.resultLabel} ({debugReport.eligible ? t('gateStatusPassed') : t('gateStatusFailed')})
                       </Badge>
-                      <h3 className="mt-1 text-base font-extrabold text-fg-primary">
+                      <h3 className="mt-1 text-base font-medium text-fg-primary">
                         <bdi dir="auto">{debugReport.leadData.businessName}</bdi> ⇄ <bdi dir="auto">{debugReport.developerPreferences.name}</bdi>
                       </h3>
                     </div>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-4">
-                    <div className="rounded-xl bg-surface px-4 py-2 text-center shadow-xs border border-line">
+                    <div className="rounded-lg bg-surface px-4 py-2 text-center shadow-xs border border-line">
                       <span className="block text-xs font-semibold text-fg-secondary">
                         {t('matchStrength')}
                       </span>
-                      <span className="text-xl font-extrabold text-brand tabular-nums ltr-iso">
+                      <span className="text-xl font-medium text-brand tabular-nums ltr-iso">
                         {debugReport.finalMatchStrength}/100
                       </span>
                     </div>
-                    <div className="rounded-xl bg-surface px-4 py-2 text-center shadow-xs border border-line">
+                    <div className="rounded-lg bg-surface px-4 py-2 text-center shadow-xs border border-line">
                       <span className="block text-xs font-semibold text-fg-secondary">
                         {t('totalFitScore')}
                       </span>
-                      <span className="text-xl font-extrabold text-fg-primary tabular-nums ltr-iso">
+                      <span className="text-xl font-medium text-fg-primary tabular-nums ltr-iso">
                         {debugReport.matchPoints}
                       </span>
                     </div>
-                    <div className="rounded-xl bg-surface px-4 py-2 text-center shadow-xs border border-line">
+                    <div className="rounded-lg bg-surface px-4 py-2 text-center shadow-xs border border-line">
                       <span className="block text-xs font-semibold text-fg-secondary">
                         {t('colRule')}
                       </span>
-                      <span className="text-xs font-extrabold text-fg-primary tabular-nums ltr-iso">
+                      <span className="text-xs font-medium text-fg-primary tabular-nums ltr-iso">
                         Q: {debugReport.leadData.qualityScore} | Opp: {debugReport.leadData.opportunityScore}
                       </span>
                     </div>
@@ -618,8 +618,8 @@ export default function AdminMatchingPage() {
                 </Card>
 
                 {/* Layer A: Hard Eligibility Gate Checks */}
-                <Card className="rounded-xl border border-line bg-surface p-5 shadow-xs">
-                  <h3 className="text-sm font-extrabold text-fg-primary">
+                <Card className="rounded-lg border border-line bg-surface p-5 shadow-xs">
+                  <h3 className="text-sm font-medium text-fg-primary">
                     {t('layerATitle')}
                   </h3>
                   <div className="mt-3">
@@ -637,7 +637,7 @@ export default function AdminMatchingPage() {
                       <TableBody>
                         {debugReport.hardEligibilityChecks.map((chk, idx) => (
                           <TableRow key={idx}>
-                            <TableCell className="font-bold text-fg-primary">{chk.dimension}</TableCell>
+                            <TableCell className="font-medium text-fg-primary">{chk.dimension}</TableCell>
                             <TableCell>
                               {chk.status === 'PASS' ? (
                                 <Badge variant="brand" className="gap-1 text-xs">
@@ -668,8 +668,8 @@ export default function AdminMatchingPage() {
 
                 {/* Layer B: Soft Matching Rules Breakdown */}
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                  <Card className="rounded-xl border border-line bg-surface p-5 shadow-xs">
-                    <h3 className="text-sm font-extrabold text-brand">
+                  <Card className="rounded-lg border border-line bg-surface p-5 shadow-xs">
+                    <h3 className="text-sm font-medium text-brand">
                       {t('layerBTitle')}
                     </h3>
                     {debugReport.appliedRules.length === 0 ? (
@@ -681,16 +681,16 @@ export default function AdminMatchingPage() {
                         {debugReport.appliedRules.map((rule) => (
                           <div
                             key={rule.key}
-                            className="flex items-center justify-between rounded-xl border border-line-brand bg-brand-soft p-3 text-xs"
+                            className="flex items-center justify-between rounded-lg border border-line-brand bg-brand-soft p-3 text-xs"
                           >
                             <div>
-                              <span className="text-xs font-bold text-brand ltr-iso">
+                              <span className="text-xs font-medium text-brand ltr-iso">
                                 {rule.key} ({rule.category})
                               </span>
                               <p className="mt-0.5 font-semibold text-fg-primary">{rule.reasonAr}</p>
                             </div>
                             <span
-                              className={`rounded-lg px-2.5 py-1 text-xs font-extrabold tabular-nums ltr-iso ${
+                              className={`rounded-lg px-2.5 py-1 text-xs font-medium tabular-nums ltr-iso ${
                                 rule.points >= 0
                                   ? 'bg-brand text-fg-on-brand'
                                   : 'bg-warning-text text-fg-on-brand'
@@ -704,23 +704,23 @@ export default function AdminMatchingPage() {
                     )}
                   </Card>
 
-                  <Card className="rounded-xl border border-line bg-surface p-5 shadow-xs">
-                    <h3 className="text-sm font-extrabold text-fg-primary">
+                  <Card className="rounded-lg border border-line bg-surface p-5 shadow-xs">
+                    <h3 className="text-sm font-medium text-fg-primary">
                       {t('tabRules')} (Unapplied Rules)
                     </h3>
                     <div className="mt-3 max-h-80 overflow-y-auto space-y-2">
                       {debugReport.unappliedRules.map((rule) => (
                         <div
                           key={rule.key}
-                          className="flex items-center justify-between rounded-xl border border-line bg-subtle p-2.5 text-xs"
+                          className="flex items-center justify-between rounded-lg border border-line bg-subtle p-2.5 text-xs"
                         >
                           <div>
-                            <span className="text-xs font-bold text-fg-primary ltr-iso">
+                            <span className="text-xs font-medium text-fg-primary ltr-iso">
                               {rule.key} ({rule.category})
                             </span>
                             <p className="mt-0.5 text-fg-secondary">{rule.reasonAr}</p>
                           </div>
-                          <span className="rounded bg-subtle px-2 py-0.5 text-xs font-bold text-fg-secondary tabular-nums ltr-iso">
+                          <span className="rounded bg-subtle px-2 py-0.5 text-xs font-medium text-fg-secondary tabular-nums ltr-iso">
                             {rule.outcome || '0'}
                           </span>
                         </div>
@@ -733,9 +733,9 @@ export default function AdminMatchingPage() {
 
             {/* All Ranked Developers for Selected Lead */}
             {leadRanking && (
-              <Card className="rounded-xl border border-line bg-surface p-5 shadow-xs">
+              <Card className="rounded-lg border border-line bg-surface p-5 shadow-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="flex items-center gap-2 text-sm font-extrabold text-fg-primary">
+                  <h3 className="flex items-center gap-2 text-sm font-medium text-fg-primary">
                     <Users className="h-4 w-4 text-brand" />
                     {leadRanking.diagnostics.summaryAr}
                   </h3>
@@ -746,11 +746,11 @@ export default function AdminMatchingPage() {
 
                 <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
                   <div>
-                    <h4 className="text-xs font-bold text-brand mb-2">
+                    <h4 className="text-xs font-medium text-brand mb-2">
                       المطورون المؤهلون ({leadRanking.eligibleDevelopers.length}):
                     </h4>
                     {leadRanking.eligibleDevelopers.length === 0 ? (
-                      <div className="rounded-xl border border-warning-border bg-warning-bg p-3 text-xs text-warning-text font-semibold">
+                      <div className="rounded-lg border border-warning-border bg-warning-bg p-3 text-xs text-warning-text font-semibold">
                         لا يوجد مطورون مؤهلون لهذا العميل حاليًا.
                       </div>
                     ) : (
@@ -762,17 +762,17 @@ export default function AdminMatchingPage() {
                               setSelectedDeveloperId(m.developerId);
                               runPairInspection(selectedLeadId, m.developerId);
                             }}
-                            className="cursor-pointer flex items-center justify-between rounded-xl border border-line-brand bg-brand-soft p-3 text-xs hover:bg-brand-soft-strong transition-colors"
+                            className="cursor-pointer flex items-center justify-between rounded-lg border border-line-brand bg-brand-soft p-3 text-xs hover:bg-brand-soft-strong transition-colors"
                           >
                             <div>
-                              <span className="font-extrabold text-brand">
+                              <span className="font-medium text-brand">
                                 #{m.rank} - <bdi dir="auto">{developers.find((d) => d.id === m.developerId)?.name || m.developerId}</bdi>
                               </span>
                               <p className="mt-0.5 text-xs text-fg-secondary">
                                 {m.matchedCriteria.map((c) => `${c.key} (+${c.points})`).join(' • ')}
                               </p>
                             </div>
-                            <span className="rounded-lg bg-brand px-2.5 py-1 font-extrabold text-fg-on-brand tabular-nums ltr-iso">
+                            <span className="rounded-lg bg-brand px-2.5 py-1 font-medium text-fg-on-brand tabular-nums ltr-iso">
                               {m.matchStrength}%
                             </span>
                           </div>
@@ -782,7 +782,7 @@ export default function AdminMatchingPage() {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-bold text-danger-text mb-2">
+                    <h4 className="text-xs font-medium text-danger-text mb-2">
                       المطورون المستبعدون ({leadRanking.rejectedDevelopers?.length || 0}):
                     </h4>
                     <div className="space-y-2 max-h-64 overflow-y-auto">
@@ -793,17 +793,17 @@ export default function AdminMatchingPage() {
                             setSelectedDeveloperId(m.developerId);
                             runPairInspection(selectedLeadId, m.developerId);
                           }}
-                          className="cursor-pointer flex items-center justify-between rounded-xl border border-danger-border bg-danger-bg p-3 text-xs hover:bg-danger-bg transition-colors"
+                          className="cursor-pointer flex items-center justify-between rounded-lg border border-danger-border bg-danger-bg p-3 text-xs hover:bg-danger-bg transition-colors"
                         >
                           <div>
-                            <span className="font-bold text-fg-primary">
+                            <span className="font-medium text-fg-primary">
                               <bdi dir="auto">{developers.find((d) => d.id === m.developerId)?.name || m.developerId}</bdi>
                             </span>
                             <p className="mt-0.5 text-xs font-semibold text-danger-text">
                               {m.hardFailures.map((hf) => `${hf.key}: ${hf.reasonAr}`).join(' | ')}
                             </p>
                           </div>
-                          <span className="rounded bg-danger-bg px-2 py-0.5 text-xs font-bold text-danger-text">
+                          <span className="rounded bg-danger-bg px-2 py-0.5 text-xs font-medium text-danger-text">
                             REJECTED
                           </span>
                         </div>
@@ -817,8 +817,8 @@ export default function AdminMatchingPage() {
         ) : activeTab === 'rules' ? (
           <div className="space-y-6">
             {/* Existing Rules Table */}
-            <Card className="rounded-xl border border-line bg-surface p-5 shadow-xs">
-              <h2 className="text-sm font-extrabold text-fg-primary">
+            <Card className="rounded-lg border border-line bg-surface p-5 shadow-xs">
+              <h2 className="text-sm font-medium text-fg-primary">
                 {t('tabRules')}
               </h2>
               <div className="mt-4">
@@ -838,7 +838,7 @@ export default function AdminMatchingPage() {
                   <TableBody>
                     {rules.map((r) => (
                       <TableRow key={r.id}>
-                        <TableCell className="text-xs font-bold text-fg-primary ltr-iso">
+                        <TableCell className="text-xs font-medium text-fg-primary ltr-iso">
                           {r.key}
                         </TableCell>
                         <TableCell className="font-semibold text-fg-primary">
@@ -846,14 +846,14 @@ export default function AdminMatchingPage() {
                           <span className="block text-xs text-fg-muted ltr-iso">{r.nameEn}</span>
                         </TableCell>
                         <TableCell>
-                          <span className="rounded bg-subtle px-2 py-0.5 font-bold text-fg-primary text-xs">
+                          <span className="rounded bg-subtle px-2 py-0.5 font-medium text-fg-primary text-xs">
                             {r.category}
                           </span>
                         </TableCell>
                         <TableCell className="text-xs text-fg-secondary ltr-iso">
                           {r.ruleGroup || '-'}
                         </TableCell>
-                        <TableCell className="font-bold text-fg-primary tabular-nums">{r.priority}</TableCell>
+                        <TableCell className="font-medium text-fg-primary tabular-nums">{r.priority}</TableCell>
                         <TableCell>
                           <input
                             type="number"
@@ -864,13 +864,13 @@ export default function AdminMatchingPage() {
                                 handleUpdateRulePoints(r, val);
                               }
                             }}
-                            className="w-20 rounded-lg border border-line bg-surface px-2 py-1 text-center font-bold text-fg-primary tabular-nums text-xs"
+                            className="w-20 rounded-lg border border-line bg-surface px-2 py-1 text-center font-medium text-fg-primary tabular-nums text-xs"
                           />
                         </TableCell>
                         <TableCell>
                           <button
                             onClick={() => handleToggleRule(r)}
-                            className={`rounded-full px-3 py-1 text-xs font-bold ${
+                            className={`rounded-sm px-3 py-1 text-xs font-medium ${
                               r.enabled
                                 ? 'bg-brand-soft text-brand'
                                 : 'bg-subtle text-fg-secondary'
@@ -898,15 +898,15 @@ export default function AdminMatchingPage() {
             {/* Add New Rule Form */}
             <form
               onSubmit={handleCreateRule}
-              className="rounded-xl border border-line bg-surface p-5 shadow-xs space-y-4"
+              className="rounded-lg border border-line bg-surface p-5 shadow-xs space-y-4"
             >
-              <h3 className="flex items-center gap-2 text-sm font-extrabold text-fg-primary">
+              <h3 className="flex items-center gap-2 text-sm font-medium text-fg-primary">
                 <Plus className="h-4 w-4 text-brand" />
                 إضافة قاعدة مطابقة قياسية جديدة
               </h3>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="block text-xs font-bold text-fg-primary mb-1">
+                  <label className="block text-xs font-medium text-fg-primary mb-1">
                     المفتاح:
                   </label>
                   <input
@@ -915,11 +915,11 @@ export default function AdminMatchingPage() {
                     placeholder="مثال: CUSTOM_RULE"
                     value={newRuleKey}
                     onChange={(e) => setNewRuleKey(e.target.value)}
-                    className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-fg-primary"
+                    className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-xs text-fg-primary"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-fg-primary mb-1">
+                  <label className="block text-xs font-medium text-fg-primary mb-1">
                     الاسم بالعربية:
                   </label>
                   <input
@@ -928,7 +928,7 @@ export default function AdminMatchingPage() {
                     placeholder="مكافأة الفرصة البيعية المرتفعة"
                     value={newRuleName}
                     onChange={(e) => setNewRuleName(e.target.value)}
-                    className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-fg-primary"
+                    className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-xs text-fg-primary"
                   />
                 </div>
                 <div>
@@ -976,7 +976,7 @@ export default function AdminMatchingPage() {
                   </Select>
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-fg-primary mb-1">
+                  <label className="block text-xs font-medium text-fg-primary mb-1">
                     القيمة المستهدفة والنقاط:
                   </label>
                   <div className="flex gap-2">
@@ -985,7 +985,7 @@ export default function AdminMatchingPage() {
                       required
                       value={newRuleValue}
                       onChange={(e) => setNewRuleValue(e.target.value)}
-                      className="w-full rounded-xl border border-line bg-surface px-3 py-2 text-xs text-fg-primary"
+                      className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-xs text-fg-primary"
                       placeholder="true / 85"
                     />
                     <input
@@ -993,7 +993,7 @@ export default function AdminMatchingPage() {
                       required
                       value={newRulePoints}
                       onChange={(e) => setNewRulePoints(Number(e.target.value))}
-                      className="w-24 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-bold tabular-nums text-fg-primary"
+                      className="w-24 rounded-lg border border-line bg-surface px-3 py-2 text-xs font-medium tabular-nums text-fg-primary"
                       placeholder="+5"
                     />
                   </div>
@@ -1012,9 +1012,9 @@ export default function AdminMatchingPage() {
         ) : config ? (
           <form
             onSubmit={handleSaveConfig}
-              className="rounded-xl border border-line bg-surface p-6 shadow-xs space-y-5"
+              className="rounded-lg border border-line bg-surface p-6 shadow-xs space-y-5"
             >
-              <h2 className="flex items-center gap-2 text-sm font-extrabold text-fg-primary">
+              <h2 className="flex items-center gap-2 text-sm font-medium text-fg-primary">
                 <Activity className="h-4 w-4 text-brand rtl:-scale-x-100" />
                 {t('tabConstraints')}
               </h2>
@@ -1096,7 +1096,7 @@ export default function AdminMatchingPage() {
               </div>
 
               <div className="flex flex-wrap gap-6 pt-2">
-                <label className="flex items-center gap-2 text-xs font-bold text-fg-primary">
+                <label className="flex items-center gap-2 text-xs font-medium text-fg-primary">
                   <input
                     type="checkbox"
                     checked={config.budgetHardRequirement}
@@ -1108,7 +1108,7 @@ export default function AdminMatchingPage() {
                   اشتراط توافق الميزانية كشرط إلزامي صارم
                 </label>
 
-                <label className="flex items-center gap-2 text-xs font-bold text-fg-primary">
+                <label className="flex items-center gap-2 text-xs font-medium text-fg-primary">
                   <input
                     type="checkbox"
                     checked={config.requireActiveSubscription}

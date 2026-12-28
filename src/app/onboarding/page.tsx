@@ -182,10 +182,10 @@ export default function OnboardingPage() {
                     key={srv.value}
                     type="button"
                     onClick={() => toggleItem(services, srv.value, setServices)}
-                    className={`flex items-center justify-between p-3 rounded-xl border text-body-sm transition-colors text-start ${
+                    className={`flex items-center justify-between p-3 rounded-md border text-body-sm transition-colors text-start ${
                       selected
-                        ? 'border-brand bg-brand-soft text-brand font-semibold shadow-xs'
-                        : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                        ? 'border-brand bg-brand-soft text-fg-brand font-medium'
+                        : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                     }`}
                   >
                     <span>{localizeService(srv.value, tServices as any)}</span>
@@ -213,10 +213,10 @@ export default function OnboardingPage() {
                     key={city}
                     type="button"
                     onClick={() => toggleItem(locations, city, setLocations)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-caption border transition-colors ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-caption border transition-colors ${
                       selected
-                        ? 'border-brand bg-brand-soft text-brand font-semibold'
-                        : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                        ? 'border-brand bg-brand-soft text-fg-brand font-medium'
+                        : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                     }`}
                   >
                     {selected && <Check className="h-3 w-3 rtl:-scale-x-100" />}
@@ -237,10 +237,10 @@ export default function OnboardingPage() {
                     key={cat.value}
                     type="button"
                     onClick={() => toggleItem(niches, cat.value, setNiches)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-caption border transition-colors ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-caption border transition-colors ${
                       selected
-                        ? 'border-brand bg-brand-soft text-brand font-semibold'
-                        : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                        ? 'border-brand bg-brand-soft text-fg-brand font-medium'
+                        : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                     }`}
                   >
                     {selected && <Check className="h-3 w-3 rtl:-scale-x-100" />}
@@ -287,10 +287,10 @@ export default function OnboardingPage() {
                   key={b}
                   type="button"
                   onClick={() => setMinBudget(b)}
-                  className={`p-3 rounded-xl border text-center font-semibold tabular-nums text-body-sm transition-colors ${
+                  className={`p-3 rounded-md border text-center font-medium tabular-nums text-body-sm transition-colors ${
                     minBudget === b
-                      ? 'border-brand bg-brand-soft text-brand shadow-xs'
-                      : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                      ? 'border-brand bg-brand-soft text-fg-brand'
+                      : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                   }`}
                 >
                   <span className="ltr-iso">{fmtNumber(b, locale)}</span> {tOnboard('currencyEg')}
@@ -311,10 +311,10 @@ export default function OnboardingPage() {
                   key={opt.value}
                   type="button"
                   onClick={() => setLeadType(opt.value as 'BOTH' | 'EXCLUSIVE' | 'SHARED')}
-                  className={`p-3 rounded-xl border text-center text-caption font-semibold transition-colors ${
+                  className={`p-3 rounded-md border text-center text-caption font-medium transition-colors ${
                     leadType === opt.value
-                      ? 'border-brand bg-brand-soft text-brand shadow-xs'
-                      : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                      ? 'border-brand bg-brand-soft text-fg-brand'
+                      : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                   }`}
                 >
                   {opt.label}
@@ -328,11 +328,12 @@ export default function OnboardingPage() {
   ];
 
   return (
-    <div data-density="comfortable" className="min-h-screen flex flex-col bg-page">
+    <div data-surface="signal" data-density="comfortable" className="min-h-screen flex flex-col bg-canvas text-fg-primary">
       <PublicNavbar />
 
-      <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
-        <div className="w-full max-w-onboarding mx-auto rounded-xl border border-line bg-surface p-6 sm:p-8 shadow-xs">
+      <main className="relative flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden">
+        <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
+        <div className="relative w-full max-w-onboarding mx-auto glass-card rounded-lg p-6 sm:p-8">
           {error && (
             <div className="mb-6">
               <Banner variant="danger">{error}</Banner>
@@ -340,7 +341,7 @@ export default function OnboardingPage() {
           )}
 
           {!loading && userEmail && !isEmailVerified && (
-            <div className="mb-6 p-4 rounded-xl border border-warning-border bg-warning-bg text-warning-text flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-body-sm">
+            <div className="mb-6 p-4 rounded-lg border border-warning-border bg-warning-bg text-warning-text flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-body-sm">
               <div className="flex items-start gap-2.5">
                 <AlertCircle className="h-5 w-5 text-warning-icon shrink-0 mt-0.5" />
                 <div>
@@ -376,7 +377,7 @@ export default function OnboardingPage() {
           {loading ? (
             <div className="space-y-6">
               <Skeleton className="h-8 w-48 mx-auto" />
-              <Skeleton className="h-12 w-full rounded-xl" />
+              <Skeleton className="h-12 w-full rounded-lg" />
               <div className="space-y-4 pt-4">
                 <Skeleton className="h-10 w-full" />
                 <Skeleton className="h-10 w-full" />

@@ -424,14 +424,14 @@ export default function LeadDiscoveryClient({
                   className="rounded-lg border border-line bg-surface p-5 flex flex-col gap-4"
                 >
                   <div className="flex items-center justify-between">
-                    <Skeleton className="h-6 w-24 rounded-full" />
-                    <Skeleton className="h-6 w-20 rounded-full" />
+                    <Skeleton className="h-6 w-24 rounded-sm" />
+                    <Skeleton className="h-6 w-20 rounded-sm" />
                   </div>
-                  <Skeleton className="h-5 w-3/4 rounded" />
-                  <Skeleton className="h-4 w-1/2 rounded" />
+                  <Skeleton className="h-5 w-3/4 rounded-sm" />
+                  <Skeleton className="h-4 w-1/2 rounded-sm" />
                   <div className="flex gap-2">
-                    <Skeleton className="h-6 w-16 rounded-full" />
-                    <Skeleton className="h-6 w-16 rounded-full" />
+                    <Skeleton className="h-6 w-16 rounded-sm" />
+                    <Skeleton className="h-6 w-16 rounded-sm" />
                   </div>
                   <div className="pt-4 border-t border-line flex items-center justify-between">
                     <Skeleton className="h-6 w-20 rounded" />
@@ -804,22 +804,23 @@ export default function LeadDiscoveryClient({
 
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-page flex flex-col">
+      <div data-surface="signal" className="min-h-screen bg-canvas text-fg-primary flex flex-col">
         <PublicNavbar />
         <main className="flex-1">
           {/* Public Preview Banner */}
-          <section className="bg-subtle border-b border-line py-8">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <section className="relative bg-canvas border-b border-line py-12 overflow-hidden">
+            <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
+            <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
                 <div className="max-w-3xl">
-                  <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-brand-soft text-fg-brand text-caption font-semibold mb-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand shrink-0" aria-hidden="true" />
+                  <div className="glass-pill inline-flex items-center gap-2 px-3 py-1 rounded-sm text-fg-brand text-caption font-medium mb-3">
+                    <span className="h-1.5 w-1.5 rounded-sm bg-brand shrink-0" aria-hidden="true" />
                     <span>{t('publicPreviewBadge')}</span>
                   </div>
-                  <h1 className="text-h1 font-bold text-fg-primary">
+                  <h1 className="type-h2 text-fg-primary">
                     {t('publicPreviewBannerTitle')}
                   </h1>
-                  <p className="mt-2 text-body-sm text-fg-secondary leading-relaxed">
+                  <p className="mt-2 type-small text-fg-secondary leading-relaxed">
                     {t('publicPreviewBannerDesc')}
                   </p>
                 </div>

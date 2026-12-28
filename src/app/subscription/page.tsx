@@ -150,12 +150,12 @@ export default function SubscriptionPage() {
           <Skeleton className="h-10 w-48 rounded" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-28 w-full rounded-xl" />
+              <Skeleton key={i} className="h-28 w-full rounded-lg" />
             ))}
           </div>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-96 w-full rounded-xl" />
+              <Skeleton key={i} className="h-96 w-full rounded-lg" />
             ))}
           </div>
         </div>
@@ -245,10 +245,10 @@ export default function SubscriptionPage() {
           {/* Template T6 Top-up: Package Cards (Spec 7.12 Hostinger Pricing Pattern) */}
           <div id="plans-section" className="flex flex-col gap-4 scroll-mt-20">
             <div className="flex flex-col gap-1">
-              <h2 className="text-h2 font-semibold text-fg-primary">
+              <h2 className="type-h3 text-fg-primary">
                 {t('plansTitle')}
               </h2>
-              <p className="text-body-sm text-fg-secondary">
+              <p className="type-small text-fg-secondary">
                 {t('plansDesc')}
               </p>
             </div>
@@ -292,10 +292,10 @@ export default function SubscriptionPage() {
           {/* Template T7 Ledger: Credit Transaction History */}
           <div className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
-              <h2 className="text-h2 font-semibold text-fg-primary">
+              <h2 className="type-h3 text-fg-primary">
                 {t('ledgerTitle')}
               </h2>
-              <p className="text-body-sm text-fg-secondary">
+              <p className="type-small text-fg-secondary">
                 {t('ledgerDesc')}
               </p>
             </div>
@@ -436,7 +436,10 @@ export default function SubscriptionPage() {
               onSuccess={() => {
                 setMsg({
                   type: 'info',
-                  text: 'تم استلام إيصال التحويل بنجاح! جاري مراجعته وتفعيل باقتك فوراً.',
+                  text:
+                    locale === 'en'
+                      ? 'Demo preview complete — no real payment was submitted.'
+                      : 'انتهت معاينة النسخة التجريبية — لم يتم إرسال أي تحويل أو دفع فعلي.',
                 });
                 loadData();
               }}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { PublicNavbar, PublicFooter, PackageCard } from '@/components/domain';
+import { LandingMotionChoreographer } from '@/features/landing/sections/LandingMotionChoreographer';
 import { trackFunnelEvent } from '@/lib/analytics/funnel-client';
 import { Banner } from '@/components/ui/Banner';
 import { EmptyState } from '@/components/ui/EmptyState';
@@ -141,17 +142,41 @@ export function PricingClient({ initialIsLoggedIn }: PricingClientProps) {
   }
 
   return (
-    <div data-density="comfortable" className="min-h-screen flex flex-col bg-page">
+    <div data-surface="signal" data-density="comfortable" className="min-h-screen flex flex-col bg-canvas text-fg-primary">
       <PublicNavbar />
 
-      <main className="mx-auto max-w-7xl flex-1 px-4 py-12 sm:px-6 lg:px-8 w-full">
-        <div className="text-center max-w-3xl mx-auto mb-10">
-          <h1 className="text-display font-bold text-fg-primary">
+      <LandingMotionChoreographer>
+      <main className="relative mx-auto max-w-7xl flex-1 px-4 py-16 sm:px-6 lg:px-8 w-full overflow-hidden">
+        <div aria-hidden="true" className="wash-pricing pointer-events-none absolute inset-0" />
+        <div className="relative">
+        <div data-motion="header" className="text-center max-w-3xl mx-auto mb-12">
+          <h1 className="type-display text-fg-primary">
             {tPricing('title')}
           </h1>
-          <p className="mt-3 text-body-lg text-fg-secondary">
+          <p className="mt-4 type-body text-fg-secondary">
             {tPricing('subtitle')}
           </p>
+        </div>
+
+        {/* Credit Value Explainer Bar */}
+        <div className="glass-card rounded-lg p-5 mb-10 flex flex-wrap items-center justify-between gap-4">
+          <span className="type-small font-medium text-fg-primary">
+            {locale === 'en' ? 'What does a credit unlock?' : 'النقطة بتفتحلك إيه؟'}
+          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-sm px-4 py-1.5 type-small text-fg-primary">
+              <strong className="ltr-iso tabular-nums text-fg-brand">1</strong>
+              <span>{locale === 'en' ? 'Field visit' : 'زيارة ميدانية'}</span>
+            </span>
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-sm px-4 py-1.5 type-small text-fg-primary">
+              <strong className="ltr-iso tabular-nums text-fg-brand">5</strong>
+              <span>{locale === 'en' ? 'Shared lead' : 'فرصة مشتركة'}</span>
+            </span>
+            <span className="glass-pill inline-flex items-center gap-1.5 rounded-sm px-4 py-1.5 type-small text-fg-primary">
+              <strong className="ltr-iso tabular-nums text-hot">25</strong>
+              <span>{locale === 'en' ? 'Exclusive lead' : 'فرصة حصرية'}</span>
+            </span>
+          </div>
         </div>
 
         {message && (
@@ -209,129 +234,129 @@ export function PricingClient({ initialIsLoggedIn }: PricingClientProps) {
         )}
 
         {/* Pricing Policies & Details */}
-        <section className="mt-16 border-t border-line pt-12">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <h2 className="text-h1 font-bold text-fg-primary">
+        <section className="mt-20 border-t border-line pt-16">
+          <div data-motion="header" className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="type-h2 text-fg-primary">
               {tPricing('detailsTitle')}
             </h2>
-            <p className="mt-2 text-body text-fg-secondary">
+            <p className="mt-3 type-body text-fg-secondary">
               {tPricing('detailsSubtitle')}
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div data-motion="stagger-group" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {/* Exclusive leads */}
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col gap-3">
-              <div className="h-10 w-10 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+            <div data-motion="stagger-item" className="glass-card rounded-lg p-8 flex flex-col gap-3">
+              <div className="h-10 w-10 rounded-md bg-brand-soft text-fg-brand flex items-center justify-center shrink-0">
                 <Lock className="h-5 w-5" />
               </div>
-              <h3 className="text-h4 font-bold text-fg-primary">
+              <h3 className="type-h3 text-fg-primary">
                 {tPricing.rich('exclusiveLeadTitle', richTags)}
               </h3>
-              <p className="text-body-sm text-fg-secondary leading-relaxed">
+              <p className="type-small text-fg-secondary leading-relaxed">
                 {tPricing.rich('exclusiveLeadDesc', richTags)}
               </p>
             </div>
 
             {/* Field visit leads */}
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col gap-3">
-              <div className="h-10 w-10 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+            <div data-motion="stagger-item" className="glass-card rounded-lg p-8 flex flex-col gap-3">
+              <div className="h-10 w-10 rounded-md bg-brand-soft text-fg-brand flex items-center justify-center shrink-0">
                 <Compass className="h-5 w-5" />
               </div>
-              <h3 className="text-h4 font-bold text-fg-primary">
+              <h3 className="type-h3 text-fg-primary">
                 {tPricing.rich('fieldVisitTitle', richTags)}
               </h3>
-              <p className="text-body-sm text-fg-secondary leading-relaxed">
+              <p className="type-small text-fg-secondary leading-relaxed">
                 {tPricing.rich('fieldVisitDesc', richTags)}
               </p>
             </div>
 
             {/* Refund guarantee */}
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col gap-3">
-              <div className="h-10 w-10 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+            <div data-motion="stagger-item" className="glass-card rounded-lg p-8 flex flex-col gap-3">
+              <div className="h-10 w-10 rounded-md bg-brand-soft text-fg-brand flex items-center justify-center shrink-0">
                 <RotateCcw className="h-5 w-5 rtl:-scale-x-100" />
               </div>
-              <h3 className="text-h4 font-bold text-fg-primary">
+              <h3 className="type-h3 text-fg-primary">
                 {tPricing.rich('refundPolicyTitle', richTags)}
               </h3>
-              <p className="text-body-sm text-fg-secondary leading-relaxed">
+              <p className="type-small text-fg-secondary leading-relaxed">
                 {tPricing.rich('refundPolicyDesc', richTags)}
               </p>
             </div>
 
             {/* Payment methods */}
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col gap-3">
-              <div className="h-10 w-10 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+            <div data-motion="stagger-item" className="glass-card rounded-lg p-8 flex flex-col gap-3">
+              <div className="h-10 w-10 rounded-md bg-brand-soft text-fg-brand flex items-center justify-center shrink-0">
                 <CreditCard className="h-5 w-5" />
               </div>
-              <h3 className="text-h4 font-bold text-fg-primary">
+              <h3 className="type-h3 text-fg-primary">
                 {tPricing.rich('paymentMethodsTitle', richTags)}
               </h3>
-              <p className="text-body-sm text-fg-secondary leading-relaxed">
+              <p className="type-small text-fg-secondary leading-relaxed">
                 {tPricing.rich('paymentMethodsDesc', richTags)}
               </p>
             </div>
 
             {/* Taxes & Invoicing */}
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col gap-3">
-              <div className="h-10 w-10 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+            <div data-motion="stagger-item" className="glass-card rounded-lg p-8 flex flex-col gap-3">
+              <div className="h-10 w-10 rounded-md bg-brand-soft text-fg-brand flex items-center justify-center shrink-0">
                 <FileText className="h-5 w-5" />
               </div>
-              <h3 className="text-h4 font-bold text-fg-primary">
+              <h3 className="type-h3 text-fg-primary">
                 {tPricing.rich('taxPolicyTitle', richTags)}
               </h3>
-              <p className="text-body-sm text-fg-secondary leading-relaxed">
+              <p className="type-small text-fg-secondary leading-relaxed">
                 {tPricing.rich('taxPolicyDesc', richTags)}
               </p>
             </div>
 
             {/* Rollover & Validity */}
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col gap-3">
-              <div className="h-10 w-10 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+            <div data-motion="stagger-item" className="glass-card rounded-lg p-8 flex flex-col gap-3">
+              <div className="h-10 w-10 rounded-md bg-brand-soft text-fg-brand flex items-center justify-center shrink-0">
                 <Coins className="h-5 w-5" />
               </div>
-              <h3 className="text-h4 font-bold text-fg-primary">
+              <h3 className="type-h3 text-fg-primary">
                 {tPricing.rich('pointsRolloverTitle', richTags)}
               </h3>
-              <p className="text-body-sm text-fg-secondary leading-relaxed">
+              <p className="type-small text-fg-secondary leading-relaxed">
                 {tPricing.rich('pointsRolloverDesc', richTags)}
               </p>
             </div>
 
             {/* Easy Cancellation */}
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col gap-3">
+            <div data-motion="stagger-item" className="glass-card rounded-lg p-8 flex flex-col gap-3">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                <div className="h-10 w-10 rounded-md bg-brand-soft text-fg-brand flex items-center justify-center shrink-0">
                   <ShieldCheck className="h-5 w-5" />
                 </div>
-                <h3 className="text-h4 font-bold text-fg-primary">
+                <h3 className="type-h3 text-fg-primary">
                   {tPricing.rich('cancellationPolicyTitle', richTags)}
                 </h3>
               </div>
-              <p className="text-body-sm text-fg-secondary leading-relaxed">
+              <p className="type-small text-fg-secondary leading-relaxed">
                 {tPricing.rich('cancellationPolicyDesc', richTags)}
               </p>
             </div>
 
             {/* Data Sources & Privacy Policy */}
-            <div className="rounded-xl border border-line bg-surface p-6 shadow-xs flex flex-col justify-between gap-3 sm:col-span-2 lg:col-span-2">
+            <div data-motion="stagger-item" className="glass-card rounded-lg p-8 flex flex-col justify-between gap-3 sm:col-span-2 lg:col-span-2">
               <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-3">
-                  <div className="h-10 w-10 rounded-lg bg-brand-soft text-brand flex items-center justify-center shrink-0">
+                  <div className="h-10 w-10 rounded-md bg-brand-soft text-fg-brand flex items-center justify-center shrink-0">
                     <FileText className="h-5 w-5" />
                   </div>
-                  <h3 className="text-h4 font-bold text-fg-primary">
+                  <h3 className="type-h3 text-fg-primary">
                     {tPricing('dataSourcesPrivacyTitle')}
                   </h3>
                 </div>
-                <p className="text-body-sm text-fg-secondary leading-relaxed">
+                <p className="type-small text-fg-secondary leading-relaxed">
                   {tPricing('dataSourcesPrivacyDesc')}
                 </p>
               </div>
               <div className="pt-2">
                 <Link
                   href="/privacy"
-                  className="inline-flex items-center gap-2 text-body-sm font-semibold text-brand hover:underline"
+                  className="inline-flex items-center gap-2 type-small font-medium text-fg-brand hover:underline"
                 >
                   <span>{tPricing('dataSourcesPrivacyLink')}</span>
                   <ArrowRight className="h-4 w-4 rtl:-scale-x-100" />
@@ -342,30 +367,29 @@ export function PricingClient({ initialIsLoggedIn }: PricingClientProps) {
         </section>
 
         {/* FAQ Section */}
-        <section className="mt-16 border-t border-line pt-12 max-w-4xl mx-auto w-full">
-          <div className="text-center mb-10">
-            <h2 className="text-h1 font-bold text-fg-primary">
+        <section className="mt-20 border-t border-line pt-16 max-w-4xl mx-auto w-full">
+          <div data-motion="header" className="text-center mb-10">
+            <h2 className="type-h2 text-fg-primary">
               {tPricing('faqSectionTitle')}
             </h2>
-            <p className="mt-2 text-body text-fg-secondary">
+            <p className="mt-3 type-body text-fg-secondary">
               {tPricing('faqSectionSubtitle')}
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {faqItems.map((item, idx) => (
               <details
                 key={idx}
-                open
-                className="group rounded-xl border border-line bg-surface p-5 shadow-xs transition-colors"
+                className="group glass-card rounded-lg p-5 transition-colors"
               >
-                <summary className="flex cursor-pointer items-center justify-between text-body font-semibold text-fg-primary list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-md">
+                <summary className="flex cursor-pointer items-center justify-between type-body font-normal text-fg-primary list-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-sm">
                   <span className="pe-4">{item.q}</span>
                   <span className="shrink-0 text-fg-muted transition-transform group-open:rotate-180">
                     <ChevronDown className="h-5 w-5" />
                   </span>
                 </summary>
-                <div className="mt-3 pt-3 border-t border-line text-body-sm text-fg-secondary leading-relaxed">
+                <div className="mt-3 pt-3 border-t border-line type-small text-fg-secondary leading-relaxed">
                   {item.a}
                 </div>
               </details>
@@ -398,7 +422,9 @@ export function PricingClient({ initialIsLoggedIn }: PricingClientProps) {
             }}
           />
         )}
+        </div>
       </main>
+      </LandingMotionChoreographer>
 
       <PublicFooter />
     </div>

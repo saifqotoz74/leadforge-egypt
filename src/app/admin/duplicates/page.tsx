@@ -340,7 +340,7 @@ export default function AdminDuplicatesPage() {
             {loading ? (
               <div className="flex flex-col gap-4">
                 {[1, 2].map((i) => (
-                  <Skeleton key={i} className="h-72 w-full rounded-xl" />
+                  <Skeleton key={i} className="h-72 w-full rounded-lg" />
                 ))}
               </div>
             ) : candidates.length === 0 ? (
@@ -461,7 +461,7 @@ export default function AdminDuplicatesPage() {
                           </TableCell>
                           <TableCell>
                             <span
-                              className={`inline-flex px-2 py-0.5 rounded-full text-caption font-medium ${
+                              className={`inline-flex px-2 py-0.5 rounded-sm text-caption font-medium ${
                                 item.isReverted
                                   ? 'bg-subtle text-fg-muted'
                                   : 'bg-brand-soft text-brand font-semibold'

@@ -108,20 +108,21 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-page flex flex-col">
+    <div data-surface="signal" className="min-h-screen bg-canvas text-fg-primary flex flex-col">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PublicNavbar />
 
-      <main className="flex-1 py-12">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <main className="relative flex-1 py-16 overflow-hidden">
+        <div aria-hidden="true" className="wash-sweep pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           {/* Back button */}
           <div className="mb-8">
             <Link
               href={isAr ? '/blog' : '/blog?locale=en'}
-              className="inline-flex items-center gap-1.5 text-body-sm font-medium text-fg-secondary hover:text-fg-primary transition-colors"
+              className="inline-flex items-center gap-1.5 type-small font-medium text-fg-secondary hover:text-fg-primary transition-colors"
             >
               <ArrowLeft className="w-4 h-4 rtl:-scale-x-100" />
               <span>{t('backToBlog')}</span>
@@ -131,20 +132,24 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           {/* Article Header */}
           <header className="pb-8 border-b border-line flex flex-col gap-4">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-3 py-1 rounded text-caption font-semibold bg-brand-soft text-fg-brand">
+              <span className="glass-pill inline-flex items-center px-3 py-1 rounded-sm text-caption font-medium text-fg-brand">
                 {category}
               </span>
             </div>
 
-            <h1 className="text-display font-bold text-fg-primary leading-tight">
+            <h1 className="type-h2 text-fg-primary leading-tight">
               {title}
             </h1>
 
             <div className="flex flex-wrap items-center gap-6 pt-2 text-caption text-fg-secondary">
               <div className="flex items-center gap-2">
                 <User className="w-4 h-4 text-fg-muted" />
-                <span className="font-medium text-fg-primary">{post.author.name}</span>
-                <span className="text-fg-muted">({post.author.role})</span>
+                <span className="font-medium text-fg-primary">
+                  {isAr ? post.author.name : 'Leads4dev Engineering Team'}
+                </span>
+                <span className="text-fg-muted">
+                  ({isAr ? post.author.role : 'Business Development Advisory'})
+                </span>
               </div>
 
               <div className="flex items-center gap-1.5 text-fg-muted">
@@ -162,14 +167,14 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </header>
 
           {/* Article Content */}
-          <article className="py-8">
+          <article className="mt-8 glass-card rounded-lg p-6 sm:p-10">
             <ArticleContent content={content} />
           </article>
 
           {/* LeadForge CTA Banner */}
-          <div className="mt-8 p-6 rounded-xl border border-line bg-surface shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-2 text-fg-primary font-semibold text-body">
+          <div className="mt-8 p-8 rounded-lg glass-card-highlight flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center gap-2 text-fg-primary font-medium type-body">
                 <CheckCircle2 className="w-5 h-5 text-fg-brand shrink-0" />
                 <span>
                   {isAr
@@ -177,7 +182,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     : 'Looking for verified web development leads in Egypt?'}
                 </span>
               </div>
-              <p className="text-body-sm text-fg-secondary">
+              <p className="type-small text-fg-secondary">
                 {isAr
                   ? 'سجل مجاناً واستكشف أنشطة تجارية بميزانيات تقديرية واحتياج فعلي لمواقع إلكترونية.'
                   : 'Register free to discover high-intent businesses with estimated budgets ready for professional web solutions.'}
@@ -186,7 +191,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
             <Link
               href="/register"
-              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg text-body-sm font-semibold bg-brand text-fg-on-brand hover:bg-brand-hover transition-colors shrink-0"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-md type-small font-medium bg-brand text-fg-on-brand hover:bg-brand-hover transition-colors shrink-0"
             >
               {isAr ? 'ابدأ مجاناً الآن' : 'Get Started Free'}
             </Link>

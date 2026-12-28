@@ -6,14 +6,17 @@ const config: Config = {
     respectDefaultRingColorOpacity: true,
   },
   theme: {
-    // Phase 5 Lockdown: colors, borderRadius, and boxShadow replace root theme
-    // Only token-backed utilities and standard utilities exist.
     colors: {
       transparent: 'transparent',
       current: 'currentColor',
+      canvas: 'var(--bg-canvas)',
       page: 'var(--bg-page)',
       surface: 'var(--bg-surface)',
       subtle: 'var(--bg-subtle)',
+      glass: {
+        DEFAULT: 'var(--glass-bg)',
+        surface: 'var(--glass-surface)',
+      },
       inverse: 'var(--bg-inverse)',
       overlay: 'var(--bg-overlay)',
       brand: {
@@ -21,8 +24,15 @@ const config: Config = {
         hover: 'var(--brand-hover)',
         pressed: 'var(--brand-pressed)',
         accent: 'var(--brand-accent)',
+        deep: 'var(--brand-deep)',
         soft: 'var(--bg-brand-soft)',
         'soft-strong': 'var(--bg-brand-soft-strong)',
+      },
+      hot: {
+        DEFAULT: 'var(--accent-hot)',
+        soft: 'var(--accent-hot-soft)',
+        border: 'var(--accent-hot-border)',
+        fg: 'var(--accent-hot-fg)',
       },
       fg: {
         primary: 'var(--text-primary)',
@@ -71,10 +81,11 @@ const config: Config = {
     borderRadius: {
       none: '0px',
       full: '9999px',
-      sm: '0.5rem',   // 8px
-      md: '0.75rem',  // 12px
-      lg: '1rem',     // 16px
-      xl: '1.5rem',   // 24px
+      sm: '0.125rem',  // 2px
+      md: '0.25rem',   // 4px — sharp architectural controls
+      lg: '0.375rem',  // 6px — crisp cards
+      xl: '0.5rem',    // 8px — major bento frames
+      '2xl': '0.5rem', // 8px — capped for mature precision
     },
     boxShadow: {
       none: 'none',
@@ -95,12 +106,12 @@ const config: Config = {
         DEFAULT: 'var(--focus-ring)',
       },
       fontFamily: {
-        sans: ['var(--font-sans)', 'IBM Plex Sans Arabic', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-sans)', 'Alexandria', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'IBM Plex Mono', 'monospace'],
       },
       fontSize: {
-        display: ['clamp(2rem, 1.4rem + 2.6vw, 3.5rem)', { lineHeight: '1.15', fontWeight: '700' }],
-        h1: ['clamp(1.625rem, 1.3rem + 1.2vw, 2rem)', { lineHeight: '1.3', fontWeight: '600' }],
+        display: ['clamp(2.25rem, 1.5rem + 2.8vw, 4rem)', { lineHeight: '1.15', fontWeight: '700' }],
+        h1: ['clamp(1.75rem, 1.35rem + 1.4vw, 2.25rem)', { lineHeight: '1.25', fontWeight: '700' }],
         h2: ['1.5rem', { lineHeight: '1.35', fontWeight: '600' }],
         h3: ['1.25rem', { lineHeight: '1.4', fontWeight: '600' }],
         h4: ['1.125rem', { lineHeight: '1.45', fontWeight: '600' }],
@@ -124,7 +135,7 @@ const config: Config = {
         slow: '320ms',
       },
       transitionTimingFunction: {
-        DEFAULT: 'cubic-bezier(0.2, 0, 1)',
+        DEFAULT: 'cubic-bezier(0.2, 0, 0, 1)',
         out: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       zIndex: {
@@ -136,28 +147,28 @@ const config: Config = {
         tooltip: '60',
       },
       maxWidth: {
-        public: '75rem',    // 1200px
-        app: '80rem',       // 1280px
-        reading: '45rem',   // 720px
-        auth: '27.5rem',    // 440px
-        onboarding: '35rem',// 560px
-        form: '30rem',      // 480px
-        dialogSm: '27.5rem',// 440px
-        dialogMd: '35rem',  // 560px
-        dialogLg: '45rem',  // 720px
-        drawer: '30rem',    // 480px
-        toast: '26.25rem',  // 420px
-        popover: '20rem',   // 320px
-        filter: '20rem',    // 320px
-        search: '17.5rem',  // 280px
+        public: '75rem',
+        app: '80rem',
+        reading: '45rem',
+        auth: '27.5rem',
+        onboarding: '35rem',
+        form: '30rem',
+        dialogSm: '27.5rem',
+        dialogMd: '35rem',
+        dialogLg: '45rem',
+        drawer: '30rem',
+        toast: '26.25rem',
+        popover: '20rem',
+        filter: '20rem',
+        search: '17.5rem',
       },
       minWidth: {
-        search: '17.5rem',  // 280px
+        search: '17.5rem',
       },
       width: {
-        column: '18.75rem', // 300px
-        drawer: '30rem',    // 480px
-        sidebar: '16rem',   // 256px
+        column: '18.75rem',
+        drawer: '30rem',
+        sidebar: '16rem',
       },
     },
   },

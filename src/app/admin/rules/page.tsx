@@ -284,7 +284,7 @@ export default function AdminRulesPage() {
 
         {loading ? (
           <div className="space-y-4">
-            <Skeleton className="h-64 rounded-xl" />
+            <Skeleton className="h-64 rounded-lg" />
           </div>
         ) : rules.length === 0 ? (
           <EmptyState
@@ -323,7 +323,7 @@ export default function AdminRulesPage() {
                   {rules.map((rule) => (
                     <div
                       key={rule.id}
-                      className="rounded-xl border border-line bg-surface p-4 flex flex-col justify-between gap-3"
+                      className="rounded-lg border border-line bg-surface p-4 flex flex-col justify-between gap-3"
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-1">
@@ -331,7 +331,7 @@ export default function AdminRulesPage() {
                             {locale === 'en' ? rule.nameEn || rule.name : rule.name}
                           </span>
                           <span
-                            className={`inline-flex px-2 py-0.5 rounded-full text-caption tabular-nums font-semibold ${
+                            className={`inline-flex px-2 py-0.5 rounded-sm text-caption tabular-nums font-semibold ${
                               rule.enabled
                                 ? 'bg-brand-soft text-brand'
                                 : 'bg-subtle text-fg-muted'

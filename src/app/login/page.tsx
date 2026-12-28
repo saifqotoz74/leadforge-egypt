@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Banner } from '@/components/ui/Banner';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
-import { LogIn, AlertCircle, Mail } from 'lucide-react';
+import { AlertCircle, Mail } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 export default function LoginPage() {
@@ -60,27 +60,28 @@ export default function LoginPage() {
   }
 
   return (
-    <div data-density="comfortable" className="min-h-screen flex flex-col bg-page">
+    <div data-surface="signal" data-density="comfortable" className="min-h-screen flex flex-col bg-canvas text-fg-primary">
       <PublicNavbar />
 
-      <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
-        {/* Template T1 Auth: Centered card 440px, radius-xl (24px via rounded-xl), padding 32, on --bg-page */}
-        <div className="w-full max-w-auth rounded-xl border border-line bg-surface p-8 shadow-xs">
+      <main className="relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8 overflow-hidden">
+        <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
+        {/* Architectural sharp glass auth card */}
+        <div className="relative w-full max-w-auth glass-card rounded-lg p-8 sm:p-10">
           {/* Wordmark Block */}
-          <div className="flex flex-col items-center text-center gap-3 mb-6">
+          <div className="flex flex-col items-center text-center gap-2.5 mb-8">
             <BrandWordmark size="xl" href="/" />
-            <h1 className="text-h2 font-bold text-fg-primary">
+            <h1 className="text-3xl font-light text-fg-primary mt-1">
               {tAuth('loginTitle')}
             </h1>
-            <p className="text-body-sm text-fg-secondary">
+            <p className="type-small text-fg-secondary">
               {tAuth('welcomeBack')}{' '}
-              <span className="font-semibold text-fg-primary ltr-iso" dir="ltr">LeadForge Egypt</span>
+              <span className="font-medium text-fg-primary ltr-iso" dir="ltr">Leads4dev</span>
             </p>
           </div>
 
           {isSuspended ? (
-            <div className="mb-6 p-4 rounded-xl border border-warning-border bg-warning-bg text-start flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-warning-text font-bold">
+            <div className="mb-6 p-4 rounded-md border border-warning-border bg-warning-bg text-start flex flex-col gap-3">
+              <div className="flex items-center gap-2 text-warning-text font-medium">
                 <AlertCircle className="w-5 h-5 shrink-0" />
                 <span>{tCommon('accountSuspendedTitle')}</span>
               </div>
@@ -143,8 +144,7 @@ export default function LoginPage() {
                 isLoading={loading}
                 className="w-full"
               >
-                <LogIn className="h-4 w-4 shrink-0 rtl:-scale-x-100" />
-                <span>{tAuth('submitLogin')}</span>
+                {tAuth('submitLogin')}
               </Button>
             </div>
           </form>

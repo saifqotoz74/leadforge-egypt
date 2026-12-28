@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { AppShell } from '@/components/domain/AppShell';
 import { PageHeader } from '@/components/domain/PageHeader';
 import { StatTile } from '@/components/domain/StatTile';
@@ -95,6 +95,7 @@ interface ObservabilitySnapshot {
 
 export default function AdminOverviewPage() {
   const t = useTranslations('admin');
+  const locale = useLocale();
   const [data, setData] = useState<AdminOverviewData | null>(null);
   const [observability, setObservability] = useState<ObservabilitySnapshot | null>(null);
   const [scanningIntegrity, setScanningIntegrity] = useState(false);
@@ -147,7 +148,7 @@ export default function AdminOverviewPage() {
       {loading || !data ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4, 5, 6, 7].map((i) => (
-            <Skeleton key={i} className="h-28 rounded-xl" />
+            <Skeleton key={i} className="h-28 rounded-lg" />
           ))}
         </div>
       ) : (
@@ -222,56 +223,56 @@ export default function AdminOverviewPage() {
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                  <div className="rounded-xl bg-subtle p-3.5 text-center border border-line">
+                  <div className="rounded-lg bg-subtle p-3.5 text-center border border-line">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('successRate')}
                     </span>
-                    <p className="mt-1 text-h2 font-bold tabular-nums text-brand">
+                    <p className="mt-1 text-h2 font-light tabular-nums text-brand">
                       {fmtNumber(data.rates.leadSuccessRate)}%
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-subtle p-3.5 text-center border border-line">
+                  <div className="rounded-lg bg-subtle p-3.5 text-center border border-line">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('invalidRate')}
                     </span>
-                    <p className="mt-1 text-h2 font-bold tabular-nums text-warning-text">
+                    <p className="mt-1 text-h2 font-light tabular-nums text-warning-text">
                       {fmtNumber(data.rates.invalidRate)}%
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-subtle p-3.5 text-center border border-line">
+                  <div className="rounded-lg bg-subtle p-3.5 text-center border border-line">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('contactRate')}
                     </span>
-                    <p className="mt-1 text-h2 font-bold tabular-nums text-fg-primary">
+                    <p className="mt-1 text-h2 font-light tabular-nums text-fg-primary">
                       {fmtNumber(data.rates.contactRate)}%
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-subtle p-3.5 text-center border border-line">
+                  <div className="rounded-lg bg-subtle p-3.5 text-center border border-line">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('replyRate')}
                     </span>
-                    <p className="mt-1 text-h2 font-bold tabular-nums text-fg-primary">
+                    <p className="mt-1 text-h2 font-light tabular-nums text-fg-primary">
                       {fmtNumber(data.rates.replyRate)}%
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-subtle p-3.5 text-center border border-line">
+                  <div className="rounded-lg bg-subtle p-3.5 text-center border border-line">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('meetingRate')}
                     </span>
-                    <p className="mt-1 text-h2 font-bold tabular-nums text-fg-primary">
+                    <p className="mt-1 text-h2 font-light tabular-nums text-fg-primary">
                       {fmtNumber(data.rates.meetingRate)}%
                     </p>
                   </div>
 
-                  <div className="rounded-xl bg-subtle p-3.5 text-center border border-line">
+                  <div className="rounded-lg bg-subtle p-3.5 text-center border border-line">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('wonRate')}
                     </span>
-                    <p className="mt-1 text-h2 font-bold tabular-nums text-brand">
+                    <p className="mt-1 text-h2 font-light tabular-nums text-brand">
                       {fmtNumber(data.rates.wonRate)}%
                     </p>
                   </div>
@@ -287,7 +288,7 @@ export default function AdminOverviewPage() {
                 <div className="grid grid-cols-2 gap-3 text-body-sm font-medium">
                   <Link
                     href="/admin/leads"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
                     <Briefcase className="h-4 w-4 text-brand" />
                     <span>{t('navLeads')}</span>
@@ -296,7 +297,7 @@ export default function AdminOverviewPage() {
 
                   <Link
                     href="/admin/quality"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
                     <CheckCircle2 className="h-4 w-4 text-brand" />
                     <span>{t('navQuality')}</span>
@@ -305,7 +306,7 @@ export default function AdminOverviewPage() {
 
                   <Link
                     href="/admin/users"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
                     <Users className="h-4 w-4 text-brand" />
                     <span>{t('navUsers')}</span>
@@ -314,7 +315,7 @@ export default function AdminOverviewPage() {
 
                   <Link
                     href="/admin/rules"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
                     <Sliders className="h-4 w-4 text-brand" />
                     <span>{t('navRules')}</span>
@@ -323,7 +324,7 @@ export default function AdminOverviewPage() {
 
                   <Link
                     href="/admin/sources"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
                     <Database className="h-4 w-4 text-brand" />
                     <span>{t('navSources')}</span>
@@ -332,7 +333,7 @@ export default function AdminOverviewPage() {
 
                   <Link
                     href="/admin/plans"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
                     <Layers className="h-4 w-4 text-brand" />
                     <span>{t('navPlans')}</span>
@@ -341,16 +342,16 @@ export default function AdminOverviewPage() {
 
                   <Link
                     href="/admin/payments"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
-                    <CreditCard className="h-4 w-4 text-brand" />
-                    <span>مراجعة المدفوعات والتحويلات</span>
+                    <CreditCard className="h-4 w-4 text-fg-brand" />
+                    <span>{locale === 'en' ? 'Payments & Transfers Review' : 'مراجعة المدفوعات والتحويلات'}</span>
                     <ChevronRight className="h-3.5 w-3.5 ms-auto rtl:-scale-x-100 text-fg-muted" />
                   </Link>
 
                   <Link
                     href="/admin/reports"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
                     <BarChart3 className="h-4 w-4 text-brand" />
                     <span>{t('navReports')}</span>
@@ -359,7 +360,7 @@ export default function AdminOverviewPage() {
 
                   <Link
                     href="/admin/analytics"
-                    className="flex items-center gap-2 rounded-xl border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
+                    className="flex items-center gap-2 rounded-lg border border-line p-3 text-fg-primary hover:border-line-brand hover:bg-subtle transition-colors"
                   >
                     <BarChart3 className="h-4 w-4 text-brand" />
                     <span>{t('navAnalytics')}</span>
@@ -381,12 +382,12 @@ export default function AdminOverviewPage() {
               </CardHeader>
               <CardContent>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="rounded-xl border border-line bg-subtle p-3.5">
+                  <div className="rounded-lg border border-line bg-subtle p-3.5">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('dbReadiness')}
                     </span>
                     <p
-                      className={`mt-1 text-label font-bold ${
+                      className={`mt-1 text-label font-medium ${
                         observability.systemHealth.readiness.ready
                           ? 'text-brand'
                           : 'text-danger-text'
@@ -399,12 +400,12 @@ export default function AdminOverviewPage() {
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-line bg-subtle p-3.5">
+                  <div className="rounded-lg border border-line bg-subtle p-3.5">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('ledgerIntegrity')}
                     </span>
                     <p
-                      className={`mt-1 text-label font-bold ${
+                      className={`mt-1 text-label font-medium ${
                         observability.dataIntegrity?.healthy
                           ? 'text-brand'
                           : 'text-warning-text'
@@ -419,11 +420,11 @@ export default function AdminOverviewPage() {
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-line bg-subtle p-3.5">
+                  <div className="rounded-lg border border-line bg-subtle p-3.5">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('cacheEfficiency')}
                     </span>
-                    <p className="mt-1 text-label font-bold tabular-nums text-brand">
+                    <p className="mt-1 text-label font-medium tabular-nums text-brand">
                       {t('hitRate', { pct: fmtNumber(observability.performanceAndQueries.cache.hitRatePct) })}
                     </p>
                     <span className="text-caption text-fg-muted">
@@ -431,11 +432,11 @@ export default function AdminOverviewPage() {
                     </span>
                   </div>
 
-                  <div className="rounded-xl border border-line bg-subtle p-3.5">
+                  <div className="rounded-lg border border-line bg-subtle p-3.5">
                     <span className="text-caption font-medium text-fg-secondary">
                       {t('abuseSignals')}
                     </span>
-                    <p className="mt-1 text-label font-bold tabular-nums text-fg-primary">
+                    <p className="mt-1 text-label font-medium tabular-nums text-fg-primary">
                       {fmtNumber(observability.securityAndAbuse.flaggedAbuseSignalsCount)}
                     </p>
                     <span className="text-caption text-fg-muted">

@@ -88,7 +88,7 @@ export default function AdminPlansPage() {
         {loading ? (
           <div className="grid gap-5 md:grid-cols-2">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-56 rounded-xl border border-line" />
+              <Skeleton key={i} className="h-56 rounded-lg border border-line" />
             ))}
           </div>
         ) : plans.length === 0 ? (
@@ -101,13 +101,13 @@ export default function AdminPlansPage() {
             {plans.map((plan, idx) => (
               <Card
                 key={plan.id}
-                className="rounded-xl border border-line bg-surface p-6 shadow-xs space-y-5"
+                className="rounded-lg border border-line bg-surface p-6 shadow-xs space-y-5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="rounded-md bg-subtle px-2.5 py-1 text-caption font-bold text-fg-secondary">
+                  <span className="rounded-md bg-subtle px-2.5 py-1 text-caption font-medium text-fg-secondary">
                     <bdi dir="auto">{localizePlanName(plan, locale, tPlans)}</bdi> (<span className="ltr-iso">{plan.slug}</span>)
                   </span>
-                  <span className="text-caption font-bold text-brand tabular-nums">
+                  <span className="text-caption font-medium text-brand tabular-nums">
                     {t('subscribersCount', { count: plan.subscribersCount })}
                   </span>
                 </div>
@@ -133,7 +133,7 @@ export default function AdminPlansPage() {
                       next[idx] = { ...plan, priceEgp: Number(e.target.value) };
                       setPlans(next);
                     }}
-                    className="tabular-nums ltr-iso font-bold"
+                    className="tabular-nums ltr-iso font-medium"
                   />
 
                   <Input
@@ -146,7 +146,7 @@ export default function AdminPlansPage() {
                       next[idx] = { ...plan, monthlyCredits: Number(e.target.value) };
                       setPlans(next);
                     }}
-                    className="tabular-nums ltr-iso font-bold"
+                    className="tabular-nums ltr-iso font-medium"
                   />
                 </div>
 

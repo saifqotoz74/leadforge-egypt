@@ -37,6 +37,7 @@ import {
   ThumbsDown,
   ArrowRight,
   MessageCircle,
+  MapPin,
 } from 'lucide-react';
 import { WhatsAppOutreachModal } from '@/components/domain/WhatsAppOutreachModal';
 
@@ -248,9 +249,8 @@ export default function MyLeadsPage() {
           <p className="text-body-sm text-fg-secondary">
             {t('totalOpenDeals')}{' '}
             <span className="ltr-iso font-semibold tabular-nums text-fg-brand">
-              {fmtNumber(leads.length, locale)}
-            </span>{' '}
-            {t('clients', { count: leads.length })}
+              {t('clients', { count: leads.length })}
+            </span>
           </p>
 
           <Tabs
@@ -266,9 +266,9 @@ export default function MyLeadsPage() {
           <div className="flex gap-4 overflow-x-auto pb-4">
             {[1, 2, 3, 4].map((n) => (
               <div key={n} className="w-column shrink-0 flex flex-col gap-3">
-                <Skeleton className="h-10 w-full rounded-xl" />
-                <Skeleton className="h-32 w-full rounded-xl" />
-                <Skeleton className="h-32 w-full rounded-xl" />
+                <Skeleton className="h-10 w-full rounded-lg" />
+                <Skeleton className="h-32 w-full rounded-lg" />
+                <Skeleton className="h-32 w-full rounded-lg" />
               </div>
             ))}
           </div>
@@ -415,7 +415,8 @@ export default function MyLeadsPage() {
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 text-warning-text font-medium">
-                                📍 زيارة ميدانية / سوشيال
+                                <MapPin className="w-3.5 h-3.5" />
+                                <span>{locale === 'en' ? 'Field visit / Social' : 'زيارة ميدانية'}</span>
                               </span>
                             )}
                             {lead.email && (
@@ -492,10 +493,10 @@ export default function MyLeadsPage() {
                               variant="secondary"
                               size="sm"
                               onClick={() => setOutreachModalLead(lead)}
-                              startIcon={<MessageCircle className="w-3.5 h-3.5 text-brand" />}
-                              title="تواصل عبر واتساب"
+                              startIcon={<MessageCircle className="w-3.5 h-3.5 text-fg-brand" />}
+                              title={locale === 'en' ? 'WhatsApp outreach' : 'تواصل عبر واتساب'}
                             >
-                              تواصل عبر واتساب
+                              {locale === 'en' ? 'WhatsApp' : 'تواصل عبر واتساب'}
                             </Button>
                           ) : (
                             <a
@@ -504,9 +505,10 @@ export default function MyLeadsPage() {
                               )}`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line bg-surface text-fg-primary hover:border-line-strong hover:bg-subtle text-caption font-semibold transition-colors"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-line bg-surface text-fg-primary hover:border-line-strong hover:bg-subtle text-caption font-medium transition-colors"
                             >
-                              <span>خريطة الموقع 📍</span>
+                              <MapPin className="w-3.5 h-3.5 text-fg-brand" />
+                              <span>{locale === 'en' ? 'Map' : 'خريطة الموقع'}</span>
                             </a>
                           )}
 

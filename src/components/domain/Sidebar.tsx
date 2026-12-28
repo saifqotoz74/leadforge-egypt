@@ -78,7 +78,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       ],
     },
     {
-      title: tNav('settings'),
+      title: tNav('account'),
       items: [
         { href: '/subscription', label: tNav('credits'), icon: CreditCard },
         { href: '/settings', label: tNav('settings'), icon: Settings },

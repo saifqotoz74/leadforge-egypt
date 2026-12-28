@@ -566,31 +566,31 @@ export default function AdminSourcesPage() {
     switch (status) {
       case 'COMPLETED':
         return (
-          <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-caption font-semibold text-brand">
+          <span className="rounded-sm bg-brand-soft px-2.5 py-0.5 text-caption font-semibold text-brand">
             COMPLETED
           </span>
         );
       case 'PARTIALLY_COMPLETED':
         return (
-          <span className="rounded-full bg-warning-bg px-2.5 py-0.5 text-caption font-semibold text-warning-text">
+          <span className="rounded-sm bg-warning-bg px-2.5 py-0.5 text-caption font-semibold text-warning-text">
             PARTIALLY_COMPLETED
           </span>
         );
       case 'FAILED':
         return (
-          <span className="rounded-full bg-danger-bg px-2.5 py-0.5 text-caption font-semibold text-danger-text">
+          <span className="rounded-sm bg-danger-bg px-2.5 py-0.5 text-caption font-semibold text-danger-text">
             FAILED
           </span>
         );
       case 'CANCELLED':
         return (
-          <span className="rounded-full bg-subtle px-2.5 py-0.5 text-caption font-medium text-fg-muted">
+          <span className="rounded-sm bg-subtle px-2.5 py-0.5 text-caption font-medium text-fg-muted">
             CANCELLED
           </span>
         );
       default:
         return (
-          <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-caption font-medium text-brand">
+          <span className="rounded-sm bg-brand-soft px-2.5 py-0.5 text-caption font-medium text-brand">
             {status}
           </span>
         );
@@ -727,8 +727,8 @@ export default function AdminSourcesPage() {
 
         {loading ? (
           <div className="space-y-4">
-            <Skeleton className="h-16 w-full rounded-xl" />
-            <Skeleton className="h-64 w-full rounded-xl" />
+            <Skeleton className="h-16 w-full rounded-lg" />
+            <Skeleton className="h-64 w-full rounded-lg" />
           </div>
         ) : activeTab === 'sources' ? (
           sources.length === 0 ? (
@@ -745,29 +745,29 @@ export default function AdminSourcesPage() {
               {sources.map((src) => (
                 <Card
                   key={src.id}
-                  className="flex flex-col justify-between rounded-xl border border-line bg-surface p-5 shadow-xs"
+                  className="flex flex-col justify-between rounded-lg border border-line bg-surface p-5 shadow-xs"
                 >
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
-                        <span className="rounded bg-subtle px-2.5 py-0.5 text-xs font-bold text-fg-primary">
+                        <span className="rounded bg-subtle px-2.5 py-0.5 text-xs font-medium text-fg-primary">
                           {src.collectorVersion || src.type}
                         </span>
-                        <span className="rounded bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand tabular-nums">
+                        <span className="rounded bg-brand-soft px-2 py-0.5 text-xs font-medium text-brand tabular-nums">
                           {t('priorityPrefix', { priority: src.priority })}
                         </span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         {renderHealthBadge(src.healthStatus)}
                         {src.circuitState !== 'CLOSED' && (
-                          <span className="rounded-full border border-danger-border bg-danger-bg px-2 py-0.5 text-xs font-extrabold text-danger-text">
+                          <span className="rounded-sm border border-danger-border bg-danger-bg px-2 py-0.5 text-xs font-medium text-danger-text">
                             Circuit: {src.circuitState}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    <h2 className="mt-3 flex items-center gap-2 text-base font-extrabold text-fg-primary">
+                    <h2 className="mt-3 flex items-center gap-2 text-base font-medium text-fg-primary">
                       <Database className="h-4 w-4 text-brand" />
                       <span><bdi dir="auto">{src.name}</bdi></span>
                     </h2>
@@ -779,28 +779,28 @@ export default function AdminSourcesPage() {
 
                     {/* Funnel & Quality Metrics */}
                     {src.funnelStats && (
-                      <div className="mt-4 grid grid-cols-4 gap-2 rounded-xl bg-subtle p-3 text-center text-xs">
+                      <div className="mt-4 grid grid-cols-4 gap-2 rounded-lg bg-subtle p-3 text-center text-xs">
                         <div>
                           <span className="block text-fg-muted">{t('metricFetched')}</span>
-                          <span className="font-extrabold text-fg-primary tabular-nums">
+                          <span className="font-medium text-fg-primary tabular-nums">
                             {src.funnelStats.fetched}
                           </span>
                         </div>
                         <div>
                           <span className="block text-fg-muted">{t('metricAccepted')}</span>
-                          <span className="font-extrabold text-brand tabular-nums">
+                          <span className="font-medium text-brand tabular-nums">
                             {src.funnelStats.accepted}
                           </span>
                         </div>
                         <div>
                           <span className="block text-fg-muted">{t('metricDuplicate', { rate: src.rates?.duplicateRate ?? 0 })}</span>
-                          <span className="font-extrabold text-warning-text tabular-nums">
+                          <span className="font-medium text-warning-text tabular-nums">
                             {src.funnelStats.duplicate}
                           </span>
                         </div>
                         <div>
                           <span className="block text-fg-muted">{t('metricSaleable')}</span>
-                          <span className="font-extrabold text-brand tabular-nums">
+                          <span className="font-medium text-brand tabular-nums">
                             {src.funnelStats.saleable}
                           </span>
                         </div>
@@ -905,9 +905,9 @@ export default function AdminSourcesPage() {
             </div>
           )
         ) : activeTab === 'jobs' ? (
-          <Card className="space-y-4 rounded-xl border border-line bg-surface p-6 shadow-xs">
+          <Card className="space-y-4 rounded-lg border border-line bg-surface p-6 shadow-xs">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-              <h2 className="text-base font-extrabold text-fg-primary">
+              <h2 className="text-base font-medium text-fg-primary">
                 {t('tabJobs')}
               </h2>
 
@@ -962,7 +962,7 @@ export default function AdminSourcesPage() {
                 {jobs.map((job) => (
                   <TableRow key={job.id}>
                     <TableCell>
-                      <span className="block font-bold text-fg-primary">{job.sourceName}</span>
+                      <span className="block font-medium text-fg-primary">{job.sourceName}</span>
                       <span className="text-xs text-fg-muted">
                         {job.collectorVersion || 'v1'}
                       </span>
@@ -984,7 +984,7 @@ export default function AdminSourcesPage() {
                     <TableCell className="text-danger-text tabular-nums">
                       {job.invalidCount} / {job.failedCount || 0}
                     </TableCell>
-                    <TableCell className="font-bold text-brand tabular-nums">
+                    <TableCell className="font-medium text-brand tabular-nums">
                       {job.saleableCount || 0}
                     </TableCell>
                     <TableCell className="text-fg-secondary tabular-nums">
@@ -1023,10 +1023,10 @@ export default function AdminSourcesPage() {
             </Table>
           </Card>
         ) : activeTab === 'deadletter' ? (
-          <Card className="space-y-4 rounded-xl border border-line bg-surface p-6 shadow-xs">
+          <Card className="space-y-4 rounded-lg border border-line bg-surface p-6 shadow-xs">
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
               <div>
-                <h2 className="text-base font-extrabold text-fg-primary">
+                <h2 className="text-base font-medium text-fg-primary">
                   {t('tabDeadletter')}
                 </h2>
                 <p className="text-xs text-fg-secondary">
@@ -1049,7 +1049,7 @@ export default function AdminSourcesPage() {
             </div>
 
             {deadLetters.length === 0 ? (
-              <div className="rounded-xl border border-line bg-subtle p-8 text-center text-xs font-bold text-fg-secondary">
+              <div className="rounded-lg border border-line bg-subtle p-8 text-center text-xs font-medium text-fg-secondary">
                 لا توجد سجلات معلقة حالياً.
               </div>
             ) : (
@@ -1069,7 +1069,7 @@ export default function AdminSourcesPage() {
                   {deadLetters.map((dl) => (
                     <TableRow key={dl.id}>
                       <TableCell>
-                        <span className="block font-bold text-fg-primary">{dl.sourceName}</span>
+                        <span className="block font-medium text-fg-primary">{dl.sourceName}</span>
                         <span className="text-xs text-fg-muted">
                           {dl.externalId || dl.collectorVersion}
                         </span>
@@ -1133,12 +1133,12 @@ export default function AdminSourcesPage() {
         ) : (
           /* TAB 4: SUPPLY */
           <div className="space-y-6">
-            <Card className="rounded-xl border border-line bg-surface p-6 shadow-xs">
-              <h2 className="text-base font-extrabold text-fg-primary">
+            <Card className="rounded-lg border border-line bg-surface p-6 shadow-xs">
+              <h2 className="text-base font-medium text-fg-primary">
                 التنبيهات التشغيلية الحتمية
               </h2>
               {alerts.length === 0 ? (
-                <p className="mt-3 text-xs font-bold text-brand">
+                <p className="mt-3 text-xs font-medium text-brand">
                   جميع المصادر تعمل ضمن الحدود الطبيعية دون أي تنبيهات حرجة.
                 </p>
               ) : (
@@ -1146,17 +1146,17 @@ export default function AdminSourcesPage() {
                   {alerts.map((alert, idx) => (
                     <div
                       key={`${alert.code}-${idx}`}
-                      className={`flex items-center justify-between rounded-xl border p-3.5 text-xs ${
+                      className={`flex items-center justify-between rounded-lg border p-3.5 text-xs ${
                         alert.severity === 'CRITICAL'
                           ? 'border-danger-border bg-danger-bg text-danger-text'
                           : 'border-warning-border bg-warning-bg text-warning-text'
                       }`}
                     >
                       <div>
-                        <span className="text-xs font-extrabold">
+                        <span className="text-xs font-medium">
                           [{alert.severity}] {alert.code}
                         </span>
-                        <p className="mt-0.5 font-bold">{alert.message}</p>
+                        <p className="mt-0.5 font-medium">{alert.message}</p>
                       </div>
                       <span className="text-xs tabular-nums">
                         القيمة: {alert.observedValue} (الحد: {alert.thresholdValue})
@@ -1167,10 +1167,10 @@ export default function AdminSourcesPage() {
               )}
             </Card>
 
-            <Card className="rounded-xl border border-line bg-surface p-6 shadow-xs">
+            <Card className="rounded-lg border border-line bg-surface p-6 shadow-xs">
               <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
                 <div>
-                  <h2 className="text-base font-extrabold text-fg-primary">
+                  <h2 className="text-base font-medium text-fg-primary">
                     قواعد الإمداد المستمر وموازنة المخزون القابل للبيع
                   </h2>
                   <p className="text-xs text-fg-secondary">
@@ -1195,7 +1195,7 @@ export default function AdminSourcesPage() {
                   <TableBody>
                     {replenishmentDecisions.map((d) => (
                       <TableRow key={d.ruleId}>
-                        <TableCell className="font-bold text-fg-primary">{d.category}</TableCell>
+                        <TableCell className="font-medium text-fg-primary">{d.category}</TableCell>
                         <TableCell>{d.city || d.governorate || 'كل المدن'}</TableCell>
                         <TableCell className="text-xs">
                           {d.requiredService || 'الكل'}
@@ -1236,7 +1236,7 @@ export default function AdminSourcesPage() {
         >
           <form onSubmit={handleCreateSource} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-fg-primary">{t('sourceNameLabel')}</label>
+              <label className="block text-xs font-medium text-fg-primary">{t('sourceNameLabel')}</label>
               <input
                 type="text"
                 required
@@ -1263,7 +1263,7 @@ export default function AdminSourcesPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-fg-primary">{t('descLabel')}</label>
+              <label className="block text-xs font-medium text-fg-primary">{t('descLabel')}</label>
               <input
                 type="text"
                 value={newSourceForm.description}
@@ -1276,7 +1276,7 @@ export default function AdminSourcesPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-fg-primary">{t('priorityLabel')}</label>
+                <label className="block text-xs font-medium text-fg-primary">{t('priorityLabel')}</label>
                 <input
                   type="number"
                   value={newSourceForm.priority}
@@ -1287,7 +1287,7 @@ export default function AdminSourcesPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-fg-primary">
+                <label className="block text-xs font-medium text-fg-primary">
                   {t('intervalLabel')}
                 </label>
                 <input
@@ -1335,7 +1335,7 @@ export default function AdminSourcesPage() {
           <form onSubmit={handleSaveEditSource} className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-fg-primary">{t('priorityLabel')}</label>
+                <label className="block text-xs font-medium text-fg-primary">{t('priorityLabel')}</label>
                 <input
                   type="number"
                   value={editForm.priority}
@@ -1346,7 +1346,7 @@ export default function AdminSourcesPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-fg-primary">
+                <label className="block text-xs font-medium text-fg-primary">
                   {t('intervalLabel')}
                 </label>
                 <input
@@ -1362,7 +1362,7 @@ export default function AdminSourcesPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-fg-primary">
+                <label className="block text-xs font-medium text-fg-primary">
                   الحد الأقصى للسجلات / تشغيل
                 </label>
                 <input
@@ -1375,7 +1375,7 @@ export default function AdminSourcesPage() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-fg-primary">حجم الدفعة</label>
+                <label className="block text-xs font-medium text-fg-primary">حجم الدفعة</label>
                 <input
                   type="number"
                   value={editForm.batchSize}
@@ -1419,20 +1419,20 @@ export default function AdminSourcesPage() {
               <div className="grid grid-cols-3 gap-3 text-xs">
                 <div className="rounded-lg bg-subtle p-3">
                   <span className="text-fg-muted">معرف المهمة</span>
-                  <p className="mt-1 font-bold text-fg-primary">
+                  <p className="mt-1 font-medium text-fg-primary">
                     {String(selectedJobDetail.id)}
                   </p>
                 </div>
                 <div className="rounded-lg bg-subtle p-3">
                   <span className="text-fg-muted">نسخة المجمّع والعقد</span>
-                  <p className="mt-1 font-bold text-fg-primary">
+                  <p className="mt-1 font-medium text-fg-primary">
                     {String(selectedJobDetail.collectorVersion || 'v1')} /{' '}
                     {String(selectedJobDetail.contractVersion || 'INGESTION_CONTRACT_V1')}
                   </p>
                 </div>
                 <div className="rounded-lg bg-subtle p-3">
                   <span className="text-fg-muted">نقطة الاستئناف</span>
-                  <p className="mt-1 font-bold text-fg-primary">
+                  <p className="mt-1 font-medium text-fg-primary">
                     {selectedJobDetail.checkpoint
                       ? `Offset: ${(selectedJobDetail.checkpoint as { offset?: number }).offset ?? 0}`
                       : 'لا يوجد'}
@@ -1441,14 +1441,14 @@ export default function AdminSourcesPage() {
               </div>
 
               {Boolean(selectedJobDetail.errorSummary) && (
-                <div className="rounded-xl border border-danger-border bg-danger-bg p-3 text-xs text-danger-text">
+                <div className="rounded-lg border border-danger-border bg-danger-bg p-3 text-xs text-danger-text">
                   <strong>ملخص الأخطاء ({String(selectedJobDetail.errorCode || 'ERROR')}):</strong>{' '}
                   {String(selectedJobDetail.errorSummary)}
                 </div>
               )}
 
               <div>
-                <h4 className="text-xs font-extrabold text-fg-primary mb-2">
+                <h4 className="text-xs font-medium text-fg-primary mb-2">
                   السجلات المعالجة داخل المهمة
                 </h4>
                 <Table containerClassName="max-h-60 overflow-y-auto">
@@ -1479,7 +1479,7 @@ export default function AdminSourcesPage() {
                           <TableCell>
                             {rec.lifecycleStage || rec.status}
                           </TableCell>
-                          <TableCell className="font-bold">{rec.status}</TableCell>
+                          <TableCell className="font-medium">{rec.status}</TableCell>
                           <TableCell className="text-fg-secondary">
                             {rec.errorMessage || '-'}
                           </TableCell>

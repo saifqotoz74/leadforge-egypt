@@ -407,7 +407,7 @@ export default function AdminLeadsPage() {
                         </p>
                       </TableCell>
                       <TableCell>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-subtle text-caption font-medium text-fg-secondary">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-sm bg-subtle text-caption font-medium text-fg-secondary">
                           {localizeWebsiteStatus(lead.websiteStatus, tEnums)}
                         </span>
                       </TableCell>
@@ -688,12 +688,12 @@ export default function AdminLeadsPage() {
                 value={csvText}
                 onChange={(e) => setCsvText(e.target.value)}
                 placeholder="name,category,city,area,address,phone,email,website,facebook,instagram,rating,reviewCount,source"
-                className="w-full rounded-xl border border-line bg-surface p-3 text-body-sm text-fg-primary focus:border-line-brand focus:outline-none ltr-iso"
+                className="w-full rounded-lg border border-line bg-surface p-3 text-body-sm text-fg-primary focus:border-line-brand focus:outline-none ltr-iso"
               />
             </div>
 
             {importReport && (
-              <div className="rounded-xl border border-line bg-subtle p-4">
+              <div className="rounded-lg border border-line bg-subtle p-4">
                 <div className="flex items-center gap-1.5 font-semibold text-fg-brand mb-3">
                   <CheckCircle2 className="h-4 w-4 text-fg-brand" />
                   <span>{t('importReportTitle')}</span>

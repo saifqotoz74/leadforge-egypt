@@ -37,7 +37,7 @@ export const StatTile: React.FC<StatTileProps> = ({
       </span>
 
       <div className="flex items-baseline gap-1.5 my-1">
-        <span className="text-2xl font-semibold tabular-nums text-fg-primary">
+        <span className="text-2xl font-light tabular-nums text-fg-primary">
           {typeof value === 'number' ? fmtNumber(value, locale) : value}
         </span>
         {unit && <span className="text-caption text-fg-secondary">{unit}</span>}

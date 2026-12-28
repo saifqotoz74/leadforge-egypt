@@ -50,7 +50,7 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
       {/* Main Header Title & Actions Row per Spec 7.16 */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-1 max-w-[60ch]">
-          <h1 className="text-h1 font-semibold text-fg-primary tracking-tight">
+          <h1 className="text-h1 font-light text-fg-primary">
             <bdi dir="auto">{title}</bdi>
           </h1>
           {description && (

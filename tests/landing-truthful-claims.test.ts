@@ -13,6 +13,11 @@ describe('Landing Page — Truthful Product Claims Suite', () => {
     path.join(process.cwd(), 'src/app/LandingClient.tsx'),
     'utf8'
   );
+  const heroSectionSrc = fs.readFileSync(
+    path.join(process.cwd(), 'src/features/landing/sections/EgyptHeroSection.tsx'),
+    'utf8'
+  );
+  const combinedLandingSrc = `${landingClientSrc}\n${heroSectionSrc}`;
   const statsSrc = fs.readFileSync(
     path.join(process.cwd(), 'src/lib/stats.ts'),
     'utf8'
@@ -36,8 +41,8 @@ describe('Landing Page — Truthful Product Claims Suite', () => {
   });
 
   it('3. verifies hero card is explicitly marked as an illustrative demo', () => {
-    expect(landingClientSrc).toContain("aria-label={tLanding('illustrativeExample')}");
-    expect(landingClientSrc).toContain("<span>{tLanding('illustrativeExample')}</span>");
+    expect(combinedLandingSrc).toContain("aria-label={tLanding('illustrativeExample')}");
+    expect(combinedLandingSrc).toContain("<span>{tLanding('illustrativeExample')}</span>");
 
     expect(enMessages.landing.illustrativeExample).toBe('Illustrative example');
     expect(arMessages.landing.illustrativeExample).toBe('مثال توضيحي');
@@ -56,10 +61,10 @@ describe('Landing Page — Truthful Product Claims Suite', () => {
     expect(landingClientSrc).not.toContain('tLanding(\'testimonialsTitle\')');
   });
 
-  it('5. verifies stats strip gracefully hides when all genuine metrics are zero', () => {
-    // LandingClient conditionally renders stats strip only when genuine metrics > 0
-    expect(landingClientSrc).toContain(
-      '{stats && (stats.businessesCount > 0 || stats.citiesCount > 0 || stats.categoriesCount > 0) && ('
-    );
+  it('5. verifies mock platform stats strip is completely removed from landing page', () => {
+    expect(landingClientSrc).not.toContain('stats.businessesCount');
+    expect(landingClientSrc).not.toContain('stats.citiesCount');
+    expect(landingClientSrc).not.toContain('stats.categoriesCount');
+    expect(landingClientSrc).not.toContain('statsLiveBadge');
   });
 });

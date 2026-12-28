@@ -181,8 +181,8 @@ export default function AdminReportsPage() {
     <AppShell isAdmin={true} density="compact" pageTitle={t('pageTitle')}>
       {loading || !data ? (
         <div className="space-y-4">
-          <Skeleton className="h-16 w-full rounded-xl" />
-          <Skeleton className="h-96 w-full rounded-xl" />
+          <Skeleton className="h-16 w-full rounded-lg" />
+          <Skeleton className="h-96 w-full rounded-lg" />
         </div>
       ) : (
         <div className="space-y-6">
@@ -233,8 +233,8 @@ export default function AdminReportsPage() {
           {/* Phase 6 Engagement Conversion Funnel & Won Projects Summary */}
           {data.engagementsOverview && (
             <div className="grid gap-6 lg:grid-cols-12">
-              <Card className="lg:col-span-8 rounded-xl border border-line bg-surface p-6 shadow-xs space-y-4">
-                <h2 className="text-base font-extrabold text-fg-primary">
+              <Card className="lg:col-span-8 rounded-lg border border-line bg-surface p-6 shadow-xs space-y-4">
+                <h2 className="text-base font-medium text-fg-primary">
                   {t('funnelTitle')}
                 </h2>
                 <BarList
@@ -252,24 +252,24 @@ export default function AdminReportsPage() {
                 />
               </Card>
 
-              <Card className="lg:col-span-4 rounded-xl border border-line-brand bg-brand-soft p-6 shadow-xs space-y-3">
-                <h2 className="text-base font-extrabold text-brand">
+              <Card className="lg:col-span-4 rounded-lg border border-line-brand bg-brand-soft p-6 shadow-xs space-y-3">
+                <h2 className="text-base font-medium text-brand">
                   {t('wonSummaryTitle')}
                 </h2>
-                <div className="rounded-xl bg-surface p-3.5 border border-line text-xs flex justify-between items-center">
-                  <span className="font-bold text-fg-secondary">{t('wonClosedLabel')}</span>
+                <div className="rounded-lg bg-surface p-3.5 border border-line text-xs flex justify-between items-center">
+                  <span className="font-medium text-fg-secondary">{t('wonClosedLabel')}</span>
                   <strong className="text-brand text-base tabular-nums">
                     {data.engagementsOverview.wonSummary.totalWon}
                   </strong>
                 </div>
-                <div className="rounded-xl bg-surface p-3.5 border border-line text-xs flex justify-between items-center">
-                  <span className="font-bold text-fg-secondary">{t('wonEstimatedValueLabel')}</span>
+                <div className="rounded-lg bg-surface p-3.5 border border-line text-xs flex justify-between items-center">
+                  <span className="font-medium text-fg-secondary">{t('wonEstimatedValueLabel')}</span>
                   <strong className="text-brand text-base tabular-nums ltr-iso">
                     {data.engagementsOverview.wonSummary.totalEstimatedValue.toLocaleString('en-US')} EGP
                   </strong>
                 </div>
-                <div className="rounded-xl bg-surface p-3.5 border border-line text-xs flex justify-between items-center">
-                  <span className="font-bold text-fg-secondary">{t('wonAverageValueLabel')}</span>
+                <div className="rounded-lg bg-surface p-3.5 border border-line text-xs flex justify-between items-center">
+                  <span className="font-medium text-fg-secondary">{t('wonAverageValueLabel')}</span>
                   <strong className="text-fg-primary tabular-nums ltr-iso">
                     {data.engagementsOverview.wonSummary.averageEstimatedValue.toLocaleString('en-US')} EGP
                   </strong>
@@ -280,19 +280,19 @@ export default function AdminReportsPage() {
 
           {/* Feedback Breakdown & Distributions */}
           <div className="grid gap-6 lg:grid-cols-12">
-            <Card className="lg:col-span-5 rounded-xl border border-line bg-surface p-6 shadow-xs space-y-4">
-              <h2 className="text-base font-extrabold text-fg-primary">
+            <Card className="lg:col-span-5 rounded-lg border border-line bg-surface p-6 shadow-xs space-y-4">
+              <h2 className="text-base font-medium text-fg-primary">
                 {t('feedbackTitle')}
               </h2>
-              <div className="grid grid-cols-2 gap-3 text-xs font-bold">
-                <div className="flex items-center justify-between rounded-xl bg-brand-soft p-3 text-brand">
+              <div className="grid grid-cols-2 gap-3 text-xs font-medium">
+                <div className="flex items-center justify-between rounded-lg bg-brand-soft p-3 text-brand">
                   <span className="flex items-center gap-1.5">
                     <ThumbsUp className="h-4 w-4" />
                     {t('feedbackUseful')}
                   </span>
                   <strong className="text-lg tabular-nums">{data.feedbackStats.usefulFeedbacks}</strong>
                 </div>
-                <div className="flex items-center justify-between rounded-xl bg-danger-bg p-3 text-danger-text">
+                <div className="flex items-center justify-between rounded-lg bg-danger-bg p-3 text-danger-text">
                   <span className="flex items-center gap-1.5">
                     <ThumbsDown className="h-4 w-4" />
                     {t('feedbackNotUseful')}
@@ -301,7 +301,7 @@ export default function AdminReportsPage() {
                 </div>
               </div>
 
-              <h3 className="text-xs font-extrabold text-fg-secondary pt-2 border-t border-line">
+              <h3 className="text-xs font-medium text-fg-secondary pt-2 border-t border-line">
                 {t('feedbackNegativeReasons')}
               </h3>
               <div className="space-y-2 text-xs">
@@ -314,7 +314,7 @@ export default function AdminReportsPage() {
                       className="flex items-center justify-between rounded-lg bg-subtle px-3 py-2 font-semibold"
                     >
                       <span>{label}</span>
-                      <span className="font-extrabold text-fg-primary tabular-nums">{count}</span>
+                      <span className="font-medium text-fg-primary tabular-nums">{count}</span>
                     </div>
                   );
                 })}
@@ -322,8 +322,8 @@ export default function AdminReportsPage() {
             </Card>
 
             <div className="lg:col-span-7 grid gap-6 sm:grid-cols-2">
-              <Card className="rounded-xl border border-line bg-surface p-6 shadow-xs space-y-4">
-                <h2 className="text-base font-extrabold text-fg-primary">
+              <Card className="rounded-lg border border-line bg-surface p-6 shadow-xs space-y-4">
+                <h2 className="text-base font-medium text-fg-primary">
                   {t('categoryDistTitle')}
                 </h2>
                 <BarList
@@ -334,8 +334,8 @@ export default function AdminReportsPage() {
                 />
               </Card>
 
-              <Card className="rounded-xl border border-line bg-surface p-6 shadow-xs space-y-4">
-                <h2 className="text-base font-extrabold text-fg-primary">
+              <Card className="rounded-lg border border-line bg-surface p-6 shadow-xs space-y-4">
+                <h2 className="text-base font-medium text-fg-primary">
                   {t('websiteDistTitle')}
                 </h2>
                 <BarList
@@ -345,7 +345,7 @@ export default function AdminReportsPage() {
                   }))}
                 />
 
-                <h3 className="pt-2 border-t border-line text-xs font-extrabold text-fg-secondary">
+                <h3 className="pt-2 border-t border-line text-xs font-medium text-fg-secondary">
                   {t('topCitiesTitle')}
                 </h3>
                 <BarList
@@ -361,8 +361,8 @@ export default function AdminReportsPage() {
           {/* Phase 6 Operational Visibility: Engagements List, Admin Status Correction & Abuse Flags */}
           {data.engagementsOverview && (
             <div className="grid gap-6 lg:grid-cols-12">
-              <Card className="lg:col-span-8 rounded-xl border border-line bg-surface p-6 shadow-xs">
-                <h2 className="flex items-center gap-2 text-base font-extrabold text-fg-primary">
+              <Card className="lg:col-span-8 rounded-lg border border-line bg-surface p-6 shadow-xs">
+                <h2 className="flex items-center gap-2 text-base font-medium text-fg-primary">
                   <Wrench className="h-5 w-5 text-fg-secondary" />
                   {t('engagementsTitle')}
                 </h2>
@@ -381,7 +381,7 @@ export default function AdminReportsPage() {
                     <TableBody>
                       {data.engagementsOverview.engagements.map((eng) => (
                         <TableRow key={eng.id}>
-                          <TableCell className="font-bold text-fg-primary">
+                          <TableCell className="font-medium text-fg-primary">
                             <bdi dir="auto">{eng.lead.businessName}</bdi>
                           </TableCell>
                           <TableCell className="text-fg-secondary">
@@ -429,9 +429,9 @@ export default function AdminReportsPage() {
                 {correctingEngagement && (
                   <form
                     onSubmit={handleAdminCorrectStatus}
-                    className="mt-5 rounded-xl border border-warning-border bg-warning-bg p-4 space-y-4 text-xs"
+                    className="mt-5 rounded-lg border border-warning-border bg-warning-bg p-4 space-y-4 text-xs"
                   >
-                    <div className="flex items-center justify-between font-extrabold text-warning-text">
+                    <div className="flex items-center justify-between font-medium text-warning-text">
                       <span>
                         {t('correctionTitle', {
                           lead: correctingEngagement.lead.businessName,
@@ -480,8 +480,8 @@ export default function AdminReportsPage() {
                 )}
               </Card>
 
-              <Card className="lg:col-span-4 rounded-xl border border-line bg-surface p-6 shadow-xs space-y-4">
-                <h2 className="flex items-center gap-2 text-base font-extrabold text-fg-primary">
+              <Card className="lg:col-span-4 rounded-lg border border-line bg-surface p-6 shadow-xs space-y-4">
+                <h2 className="flex items-center gap-2 text-base font-medium text-fg-primary">
                   <ShieldAlert className="h-5 w-5 text-warning-icon" />
                   {t('abuseTitle')}
                 </h2>
@@ -494,9 +494,9 @@ export default function AdminReportsPage() {
                     {data.engagementsOverview.suspiciousFlags.map((flag) => (
                       <div
                         key={flag.id}
-                        className="rounded-xl border border-warning-border bg-warning-bg p-3 space-y-1"
+                        className="rounded-lg border border-warning-border bg-warning-bg p-3 space-y-1"
                       >
-                        <div className="flex items-center gap-1.5 font-extrabold text-warning-text">
+                        <div className="flex items-center gap-1.5 font-medium text-warning-text">
                           <AlertTriangle className="h-3.5 w-3.5" />
                           <span>{flag.action}</span>
                         </div>

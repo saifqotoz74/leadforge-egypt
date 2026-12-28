@@ -249,7 +249,7 @@ export default function AdminQualityOverviewPage() {
                   {tNav('adminOverview')}
                 </Button>
               </Link>
-              <div className="flex items-center gap-2 rounded-xl border border-line bg-surface px-3 py-1.5 text-caption font-semibold">
+              <div className="flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-1.5 text-caption font-semibold">
                 <label htmlFor="batch-size-input" className="text-fg-secondary cursor-pointer">
                   {t('batchSizeLabel')}
                 </label>
@@ -289,7 +289,7 @@ export default function AdminQualityOverviewPage() {
         {loading ? (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {[1, 2, 3, 4, 5, 6].map((i) => (
-              <Skeleton key={i} className="h-24 rounded-xl" />
+              <Skeleton key={i} className="h-24 rounded-lg" />
             ))}
           </div>
         ) : s ? (
@@ -412,7 +412,7 @@ export default function AdminQualityOverviewPage() {
                         </TableCell>
                         <TableCell>
                           <span
-                            className={`inline-flex px-2 py-0.5 rounded-full text-caption font-semibold ${
+                            className={`inline-flex px-2 py-0.5 rounded-sm text-caption font-semibold ${
                               lead.saleabilityStatus === 'AVAILABLE'
                                 ? 'bg-brand-soft text-brand'
                                 : 'bg-warning-bg text-warning-text'
@@ -515,7 +515,7 @@ export default function AdminQualityOverviewPage() {
                           </TableCell>
                           <TableCell>
                             <span
-                              className={`inline-flex px-2 py-0.5 rounded-full text-caption font-semibold ${
+                              className={`inline-flex px-2 py-0.5 rounded-sm text-caption font-semibold ${
                                 v.status === 'VERIFIED'
                                   ? 'bg-brand-soft text-brand'
                                   : 'bg-warning-bg text-warning-text'
