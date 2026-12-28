@@ -164,7 +164,7 @@ export default function AdminPaymentsPage() {
         {/* Action feedback banner */}
         {actionMsg && (
           <div
-            className={`p-3.5 rounded-xl border flex items-center gap-2.5 text-body-sm font-medium ${
+            className={`p-3.5 rounded-lg border flex items-center gap-2.5 text-body-sm font-medium ${
               actionMsg.type === 'success'
                 ? 'bg-brand-soft border-line-brand text-brand'
                 : 'bg-danger-bg border-danger-border text-danger-text'
@@ -186,7 +186,7 @@ export default function AdminPaymentsPage() {
               الطلبات المعلقة قيد المراجعة
             </span>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-h2 font-bold tabular-nums text-warning-text">
+              <span className="text-h2 font-light tabular-nums text-warning-text">
                 {fmtNumber(pendingPayments.length)}
               </span>
               <span className="text-caption text-fg-muted">طلب تحويل</span>
@@ -198,7 +198,7 @@ export default function AdminPaymentsPage() {
               رقم استقبال التحويلات
             </span>
             <div className="mt-1 flex items-baseline gap-2">
-              <span className="text-h3 font-bold text-fg-brand ltr-iso tabular-nums">
+              <span className="text-h3 font-medium text-fg-brand ltr-iso tabular-nums">
                 01229105279
               </span>
               <span className="text-caption text-fg-muted">(إنستاباي ومحافظ كاش)</span>
@@ -273,7 +273,7 @@ export default function AdminPaymentsPage() {
                           </span>
                         </TableCell>
                         <TableCell>
-                          <span className="font-bold text-fg-brand tabular-nums">
+                          <span className="font-medium text-fg-brand tabular-nums">
                             {formatEGP(p.amountEgp)}
                           </span>
                         </TableCell>
@@ -378,7 +378,7 @@ export default function AdminPaymentsPage() {
                         <TableCell className="tabular-nums font-semibold">{formatEGP(p.amountEgp)}</TableCell>
                         <TableCell>
                           <span
-                            className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-semibold ${
+                            className={`inline-flex items-center px-2.5 py-0.5 rounded-sm text-caption font-semibold ${
                               isSuccess
                                 ? 'bg-brand-soft text-brand'
                                 : 'bg-danger-bg text-danger-text'
@@ -418,7 +418,7 @@ export default function AdminPaymentsPage() {
         >
           {selectedReceipt && (
             <div
-              className="flex flex-col items-center justify-center p-2 bg-inverse rounded-xl overflow-hidden"
+              className="flex flex-col items-center justify-center p-2 bg-inverse rounded-lg overflow-hidden"
               style={{ maxHeight: '70vh' }} /* design-allow: clamp-display */
             >
               <img

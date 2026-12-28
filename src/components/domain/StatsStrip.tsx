@@ -20,14 +20,14 @@ export const StatsStrip: React.FC<StatsStripProps> = ({ stats, className = '' })
 
   return (
     <section
-      className={`border-b border-line bg-surface py-10 ${className}`}
+      className={`border-b border-line bg-canvas py-10 ${className}`}
       aria-label={tLanding('statsStripAria')}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-line">
           <div className="inline-flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-brand shrink-0" aria-hidden="true" />
-            <span className="text-caption font-semibold text-fg-brand">
+            <span className="h-2 w-2 rounded-sm bg-brand shrink-0" aria-hidden="true" />
+            <span className="text-caption font-medium text-fg-brand">
               {tLanding('statsLiveBadge')}
             </span>
           </div>
@@ -43,33 +43,33 @@ export const StatsStrip: React.FC<StatsStripProps> = ({ stats, className = '' })
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-6 text-center">
           {stats.businessesCount > 0 && (
-            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-subtle border border-line">
-              <span className="ltr-iso text-display font-bold tabular-nums text-fg-primary">
+            <div className="glass-card flex flex-col items-center justify-center p-6 rounded-lg">
+              <span className="ltr-iso text-5xl font-light tabular-nums text-fg-primary">
                 {fmtNumber(stats.businessesCount, locale)}
               </span>
-              <span className="mt-1 text-body-sm text-fg-secondary">
+              <span className="mt-2 type-small text-fg-secondary">
                 {tLanding('statsBusinesses')}
               </span>
             </div>
           )}
 
           {stats.citiesCount > 0 && (
-            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-subtle border border-line">
-              <span className="ltr-iso text-display font-bold tabular-nums text-fg-primary">
+            <div className="glass-card flex flex-col items-center justify-center p-6 rounded-lg">
+              <span className="ltr-iso text-5xl font-light tabular-nums text-fg-primary">
                 {fmtNumber(stats.citiesCount, locale)}
               </span>
-              <span className="mt-1 text-body-sm text-fg-secondary">
+              <span className="mt-2 type-small text-fg-secondary">
                 {tLanding('statsCities')}
               </span>
             </div>
           )}
 
           {stats.categoriesCount > 0 && (
-            <div className="flex flex-col items-center justify-center p-4 rounded-xl bg-subtle border border-line col-span-2 md:col-span-1">
-              <span className="ltr-iso text-display font-bold tabular-nums text-fg-primary">
+            <div className="glass-card flex flex-col items-center justify-center p-6 rounded-lg col-span-2 md:col-span-1">
+              <span className="ltr-iso text-5xl font-light tabular-nums text-fg-primary">
                 {fmtNumber(stats.categoriesCount, locale)}
               </span>
-              <span className="mt-1 text-body-sm text-fg-secondary">
+              <span className="mt-2 type-small text-fg-secondary">
                 {tLanding('statsCategories')}
               </span>
             </div>

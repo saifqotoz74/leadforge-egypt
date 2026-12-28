@@ -571,8 +571,8 @@ export default function AdminAnalyticsHubPage() {
 
         {loading && (
           <div className="space-y-4">
-            <Skeleton className="h-20 w-full rounded-xl" />
-            <Skeleton className="h-96 w-full rounded-xl" />
+            <Skeleton className="h-20 w-full rounded-lg" />
+            <Skeleton className="h-96 w-full rounded-lg" />
           </div>
         )}
 
@@ -786,7 +786,7 @@ export default function AdminAnalyticsHubPage() {
                     overviewData.anomalyFlags?.map((anom: any, idx: number) => (
                       <div
                         key={`${anom.code}-${idx}`}
-                        className={`flex flex-col justify-between gap-2 rounded-xl border p-3.5 text-caption sm:flex-row sm:items-center ${
+                        className={`flex flex-col justify-between gap-2 rounded-lg border p-3.5 text-caption sm:flex-row sm:items-center ${
                           anom.severity === 'CRITICAL'
                             ? 'border-danger-border bg-danger-bg text-danger-text'
                             : anom.severity === 'WARNING'
@@ -796,7 +796,7 @@ export default function AdminAnalyticsHubPage() {
                       >
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="rounded bg-surface px-2 py-0.5 text-caption font-bold">
+                            <span className="rounded bg-surface px-2 py-0.5 text-caption font-medium">
                               {anom.code}
                             </span>
                             <span className="font-semibold">
@@ -915,7 +915,7 @@ export default function AdminAnalyticsHubPage() {
                           {leadsData.sharedVsExclusive.map((acc: any) => (
                             <div
                               key={acc.accessType}
-                              className="flex items-center justify-between rounded-lg border border-line-brand bg-brand-soft px-3 py-2 text-caption font-bold"
+                              className="flex items-center justify-between rounded-lg border border-line-brand bg-brand-soft px-3 py-2 text-caption font-medium"
                             >
                               <span className="text-brand tabular-nums">
                                 نمط {acc.accessType} ({acc.leadsCount} فرصة / {acc.claimsCount} شراء)
@@ -964,9 +964,9 @@ export default function AdminAnalyticsHubPage() {
                     <TableBody>
                       {sourcesData.allSourcesSummary?.map((s: any) => (
                         <TableRow key={s.sourceName}>
-                          <TableCell className="font-bold text-fg-primary">{s.sourceName}</TableCell>
+                          <TableCell className="font-medium text-fg-primary">{s.sourceName}</TableCell>
                           <TableCell className="text-fg-secondary">{s.sourceType}</TableCell>
-                          <TableCell isNumeric className="font-bold">{s.uniqueLeads}</TableCell>
+                          <TableCell isNumeric className="font-medium">{s.uniqueLeads}</TableCell>
                           <TableCell isNumeric className="text-fg-secondary">
                             {s.attribution?.enrichmentLeadsCount ??
                               s.provenance?.enrichmentContributions ??
@@ -982,7 +982,7 @@ export default function AdminAnalyticsHubPage() {
                             {s.winRate?.denominator})
                           </TableCell>
                           <TableCell isNumeric className="text-danger-text">{s.invalidLeads}</TableCell>
-                          <TableCell isNumeric className="font-bold">
+                          <TableCell isNumeric className="font-medium">
                             {s.attributedRevenueEgp?.toLocaleString('en-US')} ج.م
                           </TableCell>
                         </TableRow>
@@ -1071,13 +1071,13 @@ export default function AdminAnalyticsHubPage() {
                   {developersData.developers?.map((dev: any) => (
                     <TableRow key={dev.developerId}>
                       <TableCell>
-                        <span className="font-bold text-fg-primary block">{dev.name}</span>
+                        <span className="font-medium text-fg-primary block">{dev.name}</span>
                         <span className="text-caption text-fg-secondary block">{dev.email}</span>
                       </TableCell>
                       <TableCell>
                         <Badge variant="brand">{dev.planName}</Badge>
                       </TableCell>
-                      <TableCell isNumeric className="font-bold">{dev.leadsClaimed}</TableCell>
+                      <TableCell isNumeric className="font-medium">{dev.leadsClaimed}</TableCell>
                       <TableCell isNumeric>
                         {dev.contactRate?.displayValue} ({dev.contactRate?.numerator}/{dev.contactRate?.denominator})
                       </TableCell>
@@ -1087,11 +1087,11 @@ export default function AdminAnalyticsHubPage() {
                       <TableCell isNumeric className="text-fg-secondary">
                         {dev.meetingRate?.displayValue}
                       </TableCell>
-                      <TableCell isNumeric className="font-bold text-brand">
+                      <TableCell isNumeric className="font-medium text-brand">
                         {dev.winRate?.displayValue} ({dev.winRate?.numerator}/{dev.winRate?.denominator})
                       </TableCell>
                       <TableCell isNumeric>{dev.creditsConsumed}</TableCell>
-                      <TableCell isNumeric className="font-bold text-brand">
+                      <TableCell isNumeric className="font-medium text-brand">
                         {dev.estimatedProjectValueEgp?.toLocaleString('en-US')} ج.م
                       </TableCell>
                       <TableCell isNumeric>
@@ -1172,11 +1172,11 @@ export default function AdminAnalyticsHubPage() {
                   <TableBody>
                     {qualityData.problemLeads?.map((p: any) => (
                       <TableRow key={p.leadId}>
-                        <TableCell className="font-bold text-fg-primary">{p.businessName}</TableCell>
+                        <TableCell className="font-medium text-fg-primary">{p.businessName}</TableCell>
                         <TableCell>{p.source}</TableCell>
                         <TableCell>{p.niche}</TableCell>
                         <TableCell>{p.city}</TableCell>
-                        <TableCell isNumeric className="font-bold">{p.qualityScore}</TableCell>
+                        <TableCell isNumeric className="font-medium">{p.qualityScore}</TableCell>
                         <TableCell>{p.freshness}</TableCell>
                         <TableCell className="text-danger-text">
                           {p.issues?.join(' | ')}
@@ -1198,10 +1198,10 @@ export default function AdminAnalyticsHubPage() {
               <CardContent className="p-5">
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                   <div>
-                    <span className="rounded bg-brand-soft px-2 py-0.5 text-caption font-bold text-brand">
+                    <span className="rounded bg-brand-soft px-2 py-0.5 text-caption font-medium text-brand">
                       HUMAN-IN-THE-LOOP GOVERNANCE
                     </span>
-                    <h2 className="mt-1 text-base font-bold text-brand">
+                    <h2 className="mt-1 text-base font-medium text-brand">
                       حلقة تحسين القواعد الحتمية وطابور المراجعة البشرية (Deterministic Rule Review Queue)
                     </h2>
                     <p className="mt-0.5 text-caption text-brand">
@@ -1272,12 +1272,12 @@ export default function AdminAnalyticsHubPage() {
                     reviewCandidatesData?.candidates?.map((cand: any) => (
                       <div
                         key={cand.id}
-                        className="rounded-xl border border-line bg-subtle p-4 text-caption"
+                        className="rounded-lg border border-line bg-subtle p-4 text-caption"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <Badge variant="brand">{cand.ruleType}</Badge>
-                            <span className="text-body-sm font-bold text-fg-primary">
+                            <span className="text-body-sm font-medium text-fg-primary">
                               {cand.ruleKey}
                             </span>
                             <span className="rounded bg-surface px-2 py-0.5 text-caption text-fg-secondary">
@@ -1285,7 +1285,7 @@ export default function AdminAnalyticsHubPage() {
                             </span>
                           </div>
                           <span
-                            className={`rounded-full px-2.5 py-0.5 text-caption font-bold ${
+                            className={`rounded-sm px-2.5 py-0.5 text-caption font-medium ${
                               cand.status === 'APPROVED'
                                 ? 'bg-brand-soft text-brand'
                                 : cand.status === 'REJECTED'
@@ -1299,7 +1299,7 @@ export default function AdminAnalyticsHubPage() {
                           </span>
                         </div>
 
-                        <p className="mt-2 font-bold text-brand">{cand.recommendation}</p>
+                        <p className="mt-2 font-medium text-brand">{cand.recommendation}</p>
                         {cand.decision && (
                           <p className="mt-1 font-semibold text-fg-secondary">
                             قرار المراجع: {cand.decision} {cand.notes ? `- ${cand.notes}` : ''}
@@ -1315,8 +1315,8 @@ export default function AdminAnalyticsHubPage() {
                           <span
                             className={
                               cand.absoluteDifference >= 0
-                                ? 'font-bold text-brand'
-                                : 'font-bold text-danger-text'
+                                ? 'font-medium text-brand'
+                                : 'font-medium text-danger-text'
                             }
                           >
                             الفارق (Delta): {(cand.absoluteDifference * 100).toFixed(1)}%
@@ -1401,7 +1401,7 @@ export default function AdminAnalyticsHubPage() {
                             {r.ruleType}
                           </TableCell>
                           <TableCell>
-                            <span className="font-bold text-fg-primary block">{r.ruleKey}</span>
+                            <span className="font-medium text-fg-primary block">{r.ruleKey}</span>
                             <span className="block text-caption text-fg-muted">{r.ruleName}</span>
                           </TableCell>
                           <TableCell isNumeric className="ltr-iso">
@@ -1441,7 +1441,7 @@ export default function AdminAnalyticsHubPage() {
                           </TableCell>
                           <TableCell>
                             <span
-                              className={`rounded-full px-2.5 py-0.5 text-caption font-bold ${
+                              className={`rounded-sm px-2.5 py-0.5 text-caption font-medium ${
                                 r.comparison?.flaggedForReview
                                   ? 'bg-danger-bg text-danger-text'
                                   : r.sampleStatus === 'INSUFFICIENT_SAMPLE'

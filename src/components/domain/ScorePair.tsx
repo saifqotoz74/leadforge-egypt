@@ -36,7 +36,11 @@ export const ScorePair: React.FC<ScorePairProps> = ({
       aria-label={tCommon('scoreRegionLabel')}
     >
       {/* Block A: Sales Opportunity Score */}
-      <div className="rounded-lg border border-line bg-surface p-5 flex flex-col justify-between gap-3 shadow-xs">
+      <div
+        className={`rounded-lg border bg-surface p-5 flex flex-col justify-between gap-3 shadow-xs transition-colors ${
+          temperature === 'HOT' ? 'border-hot-border' : 'border-line'
+        }`}
+      >
         <div className="flex items-center justify-between gap-2">
           <span className="text-label text-fg-secondary">{tCommon('salesOpportunity')}</span>
           <div className="flex items-center gap-2">
@@ -61,7 +65,7 @@ export const ScorePair: React.FC<ScorePairProps> = ({
         </div>
 
         <div className="flex items-baseline gap-1 mt-1">
-          <span className="ltr-iso text-display font-bold leading-none tabular-nums text-fg-primary">
+          <span className="ltr-iso text-display font-light leading-none tabular-nums text-fg-primary">
             {fmtNumber(opportunityScore, locale)}
           </span>
           <span className="ltr-iso text-body-sm text-fg-muted tabular-nums">/ 100</span>
@@ -80,7 +84,7 @@ export const ScorePair: React.FC<ScorePairProps> = ({
         </div>
 
         <div className="flex items-baseline gap-1 mt-1">
-          <span className="ltr-iso text-display font-bold leading-none tabular-nums text-fg-primary">
+          <span className="ltr-iso text-display font-light leading-none tabular-nums text-fg-primary">
             {fmtNumber(qualityScore, locale)}
           </span>
           <span className="ltr-iso text-body-sm text-fg-muted tabular-nums">/ 100</span>

@@ -120,7 +120,7 @@ function VerifyEmailContent() {
   };
 
   return (
-    <div className="w-full max-w-lg rounded-xl border border-line bg-surface p-8 shadow-xs text-start">
+    <div className="relative w-full max-w-lg glass-card rounded-lg p-8 text-start">
       <div className="flex flex-col items-center text-center gap-3 mb-6">
         <BrandWordmark size="xl" href="/" />
       </div>
@@ -139,11 +139,11 @@ function VerifyEmailContent() {
 
       {!verifying && success && (
         <div className="flex flex-col items-center text-center gap-4 py-4">
-          <div className="h-16 w-16 rounded-full bg-brand-soft flex items-center justify-center text-brand border border-line-brand">
+          <div className="h-16 w-16 rounded-md bg-brand-soft flex items-center justify-center text-fg-brand border border-line-brand">
             <CheckCircle2 className="h-9 w-9" aria-hidden="true" />
           </div>
 
-          <h2 className="text-h2 font-bold text-fg-primary">
+          <h2 className="type-h2 text-fg-primary">
             {tVerify('successTitle')}
           </h2>
 
@@ -171,7 +171,7 @@ function VerifyEmailContent() {
       {!verifying && !success && (
         <div className="space-y-6">
           {errorMsg && (
-            <div className="p-4 rounded-xl border border-danger-border bg-danger-bg text-danger-text text-body-sm flex items-start gap-3">
+            <div className="p-4 rounded-lg border border-danger-border bg-danger-bg text-danger-text text-body-sm flex items-start gap-3">
               <AlertCircle className="h-5 w-5 text-danger-icon shrink-0 mt-0.5" />
               <div>
                 <p className="font-semibold">{tVerify('errorTitle')}</p>
@@ -182,10 +182,10 @@ function VerifyEmailContent() {
 
           {!token && (
             <div className="flex flex-col items-center text-center gap-3 py-2">
-              <div className="h-14 w-14 rounded-full bg-subtle flex items-center justify-center text-brand border border-line">
+              <div className="h-14 w-14 rounded-md bg-subtle flex items-center justify-center text-fg-brand border border-line">
                 <Mail className="h-7 w-7" aria-hidden="true" />
               </div>
-              <h2 className="text-h2 font-bold text-fg-primary">
+              <h2 className="type-h2 text-fg-primary">
                 {tVerify('requiredTitle')}
               </h2>
               <p className="text-body-sm text-fg-secondary">
@@ -194,7 +194,7 @@ function VerifyEmailContent() {
             </div>
           )}
 
-          <div className="rounded-xl border border-line bg-subtle p-5 space-y-4">
+          <div className="rounded-lg border border-line bg-subtle p-5 space-y-4">
             <h3 className="text-body font-semibold text-fg-primary">
               {tVerify('requestNewLinkTitle')}
             </h3>
@@ -254,9 +254,10 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <div data-density="comfortable" className="min-h-screen flex flex-col bg-page">
+    <div data-surface="signal" data-density="comfortable" className="min-h-screen flex flex-col bg-canvas text-fg-primary">
       <PublicNavbar />
-      <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
+      <main className="relative flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden">
+        <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
         <Suspense
           fallback={
             <div className="flex items-center justify-center p-12">

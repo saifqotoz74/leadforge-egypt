@@ -6,9 +6,12 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { PublicNavbar, PublicFooter } from '@/components/domain';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
 import { Lock, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
+import { useLocale } from 'next-intl';
 
 function ResetPasswordForm() {
   const router = useRouter();
+  const locale = useLocale();
+  const isEn = locale === 'en';
   const searchParams = useSearchParams();
   const token = searchParams.get('token');
 
@@ -21,16 +24,16 @@ function ResetPasswordForm() {
   if (!token) {
     return (
       <div className="space-y-4 text-center">
-        <div className="p-4 rounded-xl border border-danger-border bg-danger-bg text-danger-text text-body-sm space-y-2">
+        <div className="p-4 rounded-lg border border-danger-border bg-danger-bg text-danger-text text-body-sm space-y-2">
           <AlertCircle className="h-8 w-8 text-danger-text mx-auto" />
-          <h2 className="font-bold text-body">رابط الاستعادة غير صالح</h2>
-          <p>لم يتم توفير رمز الاستعادة أو الرابط غير مكتمل. يرجى طلب رابط جديد.</p>
+          <h2 className="font-medium text-body">{isEn ? 'Invalid reset link' : 'رابط الاستعادة غير صالح'}</h2>
+          <p>{isEn ? 'No reset token was provided or the link is incomplete. Please request a new one.' : 'لم يتم توفير رمز الاستعادة أو الرابط غير مكتمل. يرجى طلب رابط جديد.'}</p>
         </div>
         <Link
           href="/forgot-password"
           className="w-full h-11 px-6 rounded-md bg-brand text-fg-on-brand hover:bg-brand-hover inline-flex items-center justify-center font-medium gap-2 transition-colors"
         >
-          <span>طلب رابط استعادة جديد</span>
+          <span>{isEn ? 'Request new reset link' : 'طلب رابط استعادة جديد'}</span>
         </Link>
       </div>
     );
@@ -41,12 +44,12 @@ function ResetPasswordForm() {
     setError(null);
 
     if (password.length < 8) {
-      setError('يجب ألا تقل كلمة المرور عن 8 أحرف.');
+      setError(isEn ? 'Password must be at least 8 characters.' : 'يجب ألا تقل كلمة المرور عن 8 أحرف.');
       return;
     }
 
     if (password !== confirmPassword) {
-      setError('كلمتا المرور غير متطابقتين.');
+      setError(isEn ? 'Passwords do not match.' : 'كلمتا المرور غير متطابقتين.');
       return;
     }
 
@@ -65,10 +68,10 @@ function ResetPasswordForm() {
           router.push('/login');
         }, 3000);
       } else {
-        setError(data.error || 'تعذر تغيير كلمة المرور.');
+        setError(data.error || (isEn ? 'Could not update password.' : 'تعذر تغيير كلمة المرور.'));
       }
     } catch {
-      setError('حدث خطأ في الاتصال أثناء تغيير كلمة المرور.');
+      setError(isEn ? 'Connection error while updating password.' : 'حدث خطأ في الاتصال أثناء تغيير كلمة المرور.');
     } finally {
       setLoading(false);
     }
@@ -78,20 +81,20 @@ function ResetPasswordForm() {
     <div>
       {success ? (
         <div className="space-y-4 text-center">
-          <div className="rounded-xl border border-line bg-brand-soft p-5 space-y-2">
-            <CheckCircle2 className="h-10 w-10 text-brand mx-auto mb-2" />
-            <h2 className="text-body font-bold text-fg-primary">
-              تم تغيير كلمة المرور بنجاح!
+          <div className="rounded-lg border border-line bg-brand-soft p-5 space-y-2">
+            <CheckCircle2 className="h-10 w-10 text-fg-brand mx-auto mb-2" />
+            <h2 className="text-body font-medium text-fg-primary">
+              {isEn ? 'Password updated successfully' : 'تم تغيير كلمة المرور بنجاح!'}
             </h2>
             <p className="text-body-sm text-fg-secondary">
-              تم تعيين كلمة المرور الجديدة وتأمين حسابك. جاري تحويلك إلى صفحة تسجيل الدخول...
+              {isEn ? 'Your new password has been set. Redirecting to sign in...' : 'تم تعيين كلمة المرور الجديدة وتأمين حسابك. جاري تحويلك إلى صفحة تسجيل الدخول...'}
             </p>
           </div>
           <Link
             href="/login"
             className="w-full h-11 px-6 rounded-md bg-brand text-fg-on-brand hover:bg-brand-hover inline-flex items-center justify-center font-medium gap-2 transition-colors"
           >
-            <span>الانتقال لتسجيل الدخول الآن</span>
+            <span>{isEn ? 'Go to sign in now' : 'الانتقال لتسجيل الدخول الآن'}</span>
           </Link>
         </div>
       ) : (
@@ -105,7 +108,7 @@ function ResetPasswordForm() {
 
           <div className="space-y-1.5">
             <label htmlFor="pass" className="block text-body-sm font-medium text-fg-primary">
-              كلمة المرور الجديدة
+              {isEn ? 'New password' : 'كلمة المرور الجديدة'}
             </label>
             <div className="relative">
               <input
@@ -114,7 +117,7 @@ function ResetPasswordForm() {
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="8 أحرف على الأقل تحتوي على أرقام وحروف"
+                placeholder={isEn ? 'At least 8 characters with letters and numbers' : '8 أحرف على الأقل تحتوي على أرقام وحروف'}
                 dir="ltr"
                 className="w-full h-11 ps-10 pe-3 rounded-md border border-line bg-surface text-fg-primary placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand text-body-sm"
               />
@@ -124,7 +127,7 @@ function ResetPasswordForm() {
 
           <div className="space-y-1.5">
             <label htmlFor="confirm" className="block text-body-sm font-medium text-fg-primary">
-              تأكيد كلمة المرور الجديدة
+              {isEn ? 'Confirm new password' : 'تأكيد كلمة المرور الجديدة'}
             </label>
             <div className="relative">
               <input
@@ -133,7 +136,7 @@ function ResetPasswordForm() {
                 required
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                placeholder="أعد كتابة كلمة المرور"
+                placeholder={isEn ? 'Re-enter your password' : 'أعد كتابة كلمة المرور'}
                 dir="ltr"
                 className="w-full h-11 ps-10 pe-3 rounded-md border border-line bg-surface text-fg-primary placeholder:text-fg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand text-body-sm"
               />
@@ -146,7 +149,9 @@ function ResetPasswordForm() {
             disabled={loading}
             className="w-full h-11 px-6 rounded-md bg-brand text-fg-on-brand hover:bg-brand-hover active:bg-brand-pressed shadow-xs inline-flex items-center justify-center font-medium gap-2 transition-colors disabled:opacity-60"
           >
-            {loading ? 'جاري الحفظ...' : 'تعيين كلمة المرور الجديدة'}
+            {loading
+              ? isEn ? 'Saving...' : 'جاري الحفظ...'
+              : isEn ? 'Set new password' : 'تعيين كلمة المرور الجديدة'}
           </button>
 
           <div className="pt-2 text-center">
@@ -155,7 +160,7 @@ function ResetPasswordForm() {
               className="text-body-sm text-brand hover:underline inline-flex items-center gap-1.5 font-medium"
             >
               <ArrowLeft className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100" />
-              <span>العودة لتسجيل الدخول</span>
+              <span>{isEn ? 'Back to sign in' : 'العودة لتسجيل الدخول'}</span>
             </Link>
           </div>
         </form>
@@ -165,21 +170,24 @@ function ResetPasswordForm() {
 }
 
 export default function ResetPasswordPage() {
+  const locale = useLocale();
+  const isEn = locale === 'en';
   return (
-    <div data-density="comfortable" className="min-h-screen flex flex-col bg-page">
+    <div data-surface="signal" data-density="comfortable" className="min-h-screen flex flex-col bg-canvas text-fg-primary">
       <PublicNavbar />
 
-      <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
-        <div className="w-full max-w-auth rounded-xl border border-line bg-surface p-8 shadow-xs text-start">
+      <main className="relative flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8 overflow-hidden">
+        <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
+        <div className="relative w-full max-w-auth glass-card rounded-lg p-8 text-start">
           <div className="flex flex-col items-center text-center gap-3 mb-6">
             <BrandWordmark size="xl" href="/" />
-            <h1 className="text-h2 font-bold text-fg-primary">تعيين كلمة المرور الجديدة</h1>
-            <p className="text-body-sm text-fg-secondary">
-              أدخل كلمة المرور الجديدة الخاصة بحسابك
+            <h1 className="text-3xl font-light text-fg-primary mt-1">{isEn ? 'Set new password' : 'تعيين كلمة المرور الجديدة'}</h1>
+            <p className="type-small text-fg-secondary">
+              {isEn ? 'Enter the new password for your account' : 'أدخل كلمة المرور الجديدة الخاصة بحسابك'}
             </p>
           </div>
 
-          <Suspense fallback={<div className="text-center py-6 text-fg-muted">جاري التحميل...</div>}>
+          <Suspense fallback={<div className="text-center py-6 text-fg-muted">{isEn ? 'Loading...' : 'جاري التحميل...'}</div>}>
             <ResetPasswordForm />
           </Suspense>
         </div>

@@ -139,7 +139,7 @@ export default function DeveloperAnalyticsPage() {
         {loading || !perf ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[1, 2, 3, 4].map((i) => (
-              <Skeleton key={i} className="h-28 rounded-xl" />
+              <Skeleton key={i} className="h-28 rounded-lg" />
             ))}
           </div>
         ) : (
@@ -204,7 +204,7 @@ export default function DeveloperAnalyticsPage() {
                           {item.metric?.numerator ?? 0}/{item.metric?.denominator ?? 0}
                         </span>
                       </div>
-                      <p className="mt-1 text-2xl font-bold tabular-nums text-brand ltr-iso">
+                      <p className="mt-1 text-2xl font-light tabular-nums text-fg-brand ltr-iso">
                         {item.metric?.displayValue || t('insufficientData')}
                       </p>
                     </div>
@@ -295,7 +295,7 @@ export default function DeveloperAnalyticsPage() {
                                 <MetaList items={metaParts} />
                               </div>
                               <div className="text-end shrink-0">
-                                <span className="block font-bold text-brand">
+                                <span className="block font-medium text-fg-brand">
                                   {t('winCount', { count: fmtNumber(n.wins, locale) })}
                                 </span>
                                 <span className="block text-caption text-fg-muted tabular-nums ltr-iso">
@@ -348,7 +348,7 @@ export default function DeveloperAnalyticsPage() {
                                 <MetaList items={metaParts} />
                               </div>
                               <div className="text-end shrink-0">
-                                <span className="block font-bold text-brand">
+                                <span className="block font-medium text-fg-brand">
                                   {t('winCount', { count: fmtNumber(c.wins, locale) })}
                                 </span>
                                 <span className="block text-caption text-fg-muted tabular-nums ltr-iso">

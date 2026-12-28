@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Coins } from 'lucide-react';
+import { Coins, MapPin } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { OpportunityBadge, LeadTemperature } from './OpportunityBadge';
 import { OwnershipTag, OwnershipType } from './OwnershipTag';
@@ -79,8 +79,9 @@ export const LeadCard: React.FC<LeadCardProps> = ({
             </span>
           )}
           {(isFieldVisit || hasPhone === false) && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-caption font-medium bg-warning-bg text-warning-text border border-warning-border">
-              📍 زيارة ميدانية / سوشيال
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-caption font-medium bg-warning-bg text-warning-text border border-warning-border">
+              <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
+              <span>{locale === 'en' ? 'Field visit' : 'زيارة ميدانية'}</span>
             </span>
           )}
         </div>
@@ -128,7 +129,7 @@ export const LeadCard: React.FC<LeadCardProps> = ({
           {signals.slice(0, 3).map((signal, idx) => (
             <span
               key={idx}
-              className="inline-flex items-center h-6 px-2 rounded-full border border-line text-caption text-fg-secondary bg-surface"
+              className="inline-flex items-center h-6 px-2 rounded-sm border border-line text-caption text-fg-secondary bg-subtle"
             >
               {signal}
             </span>

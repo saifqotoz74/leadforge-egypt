@@ -42,17 +42,18 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
   const isAr = locale !== 'en';
 
   return (
-    <div className="min-h-screen bg-page flex flex-col">
+    <div data-surface="signal" className="min-h-screen bg-canvas text-fg-primary flex flex-col">
       <PublicNavbar />
 
       <main className="flex-1">
         {/* Hub Hero Header */}
-        <header className="border-b border-line bg-surface py-12 lg:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <header className="relative border-b border-line bg-canvas py-16 lg:py-24 overflow-hidden">
+          <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-8">
               <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-soft text-fg-brand text-caption font-semibold mb-4">
-                  <Compass className="w-4 h-4 shrink-0 text-brand-accent" />
+                <div className="glass-pill inline-flex items-center gap-2 px-3 py-1 rounded-sm text-fg-secondary type-small mb-5">
+                  <Compass className="w-4 h-4 shrink-0 text-fg-brand" />
                   <span>
                     {isAr
                       ? 'دليل الفرص المؤهلة لمطوري المواقع في مصر'
@@ -60,13 +61,13 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
                   </span>
                 </div>
 
-                <h1 className="text-display font-bold text-fg-primary leading-tight">
+                <h1 className="type-display text-fg-primary leading-tight">
                   {isAr
                     ? 'دليل فرص الأنشطة التجارية لمطوري ومصممي الويب'
                     : 'Directory of Qualified Business Leads for Web Developers'}
                 </h1>
 
-                <p className="mt-4 text-body-lg text-fg-secondary leading-relaxed">
+                <p className="mt-4 type-body text-fg-secondary leading-relaxed">
                   {isAr
                     ? 'تصفح فرصاً بيعية حقيقية تم فحصها هندسياً واستبعاد التكرارات منها. اختر مدينتك أو قطاعك المستهدف للوصول إلى أنشطة تجارية تحتاج فعلياً إلى تطوير مواقع وحلول رقمية.'
                     : 'Browse real, deterministically verified business leads with duplicates purged. Select your target city and sector to discover businesses with verified website needs.'}
@@ -76,13 +77,13 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
               <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
                 <Link
                   href="/register"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-lg text-body-sm font-semibold bg-brand text-fg-on-brand hover:bg-brand-hover transition-colors shadow-xs"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-md type-small font-medium bg-brand text-fg-on-brand hover:bg-brand-hover transition-colors"
                 >
                   {isAr ? 'إنشاء حساب مجاني' : 'Create Free Account'}
                 </Link>
                 <Link
                   href="/pricing"
-                  className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-lg text-body-sm font-semibold border border-line bg-surface text-fg-primary hover:bg-subtle transition-colors"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-md type-small font-medium border border-line-strong bg-surface text-fg-primary hover:border-brand transition-colors"
                 >
                   {isAr ? 'استعراض الباقات' : 'View Pricing Plans'}
                 </Link>
@@ -95,21 +96,22 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
         <StatsStrip stats={stats} />
 
         {/* Indexable City & Sector Hub Grid */}
-        <section className="py-12 border-b border-line bg-subtle">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <section className="relative py-16 border-b border-line bg-canvas overflow-hidden">
+          <div aria-hidden="true" className="wash-bento pointer-events-none absolute inset-0" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
               <div>
-                <h2 className="text-h2 font-bold text-fg-primary">
+                <h2 className="type-h2 text-fg-primary">
                   {isAr ? 'القطاعات والمدن الرئيسية الأكثر طلباً' : 'Top Verified Sectors & Cities'}
                 </h2>
-                <p className="mt-1 text-body-sm text-fg-secondary">
+                <p className="mt-2 type-small text-fg-secondary">
                   {isAr
                     ? 'صفحات متخصصة تستوفي شروط الجودة وكثافة الفرص المفحوصة'
                     : 'Specialized landing pages meeting strict quality and lead density criteria'}
                 </p>
               </div>
 
-              <span className="text-caption font-medium text-fg-muted">
+              <span className="type-small text-fg-muted">
                 {isAr
                   ? `(${directoryItems.length} قطاعات مستوفية لشروط النشر)`
                   : `(${directoryItems.length} published directories)`}
@@ -128,7 +130,7 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
                   <Link
                     key={`${item.citySlug}-${item.categorySlug}`}
                     href={href}
-                    className="p-6 rounded-xl border border-line bg-surface shadow-xs hover:border-line-strong hover:shadow-sm transition-all flex flex-col justify-between group"
+                    className="glass-card p-6 rounded-lg hover:border-brand transition-colors flex flex-col justify-between group"
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
@@ -143,12 +145,12 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
                             <span>{catName}</span>
                           </span>
                         </div>
-                        <h3 className="text-h3 font-bold text-fg-primary group-hover:text-fg-brand transition-colors">
+                        <h3 className="type-h3 text-fg-primary group-hover:text-fg-brand transition-colors">
                           {isAr ? `فرص ${catName} في ${cityName}` : `${catName} in ${cityName}`}
                         </h3>
                       </div>
 
-                      <div className="shrink-0 p-2.5 rounded-lg bg-brand-soft text-fg-brand">
+                      <div className="shrink-0 p-2.5 rounded-md bg-brand-soft text-fg-brand">
                         <ArrowRight className="w-4 h-4 rtl:-scale-x-100" />
                       </div>
                     </div>
@@ -157,7 +159,7 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
                       <span className="text-fg-secondary">
                         {isAr ? 'إجمالي الفرص المفحوصة:' : 'Verified Leads:'}
                       </span>
-                      <span className="ltr-iso font-bold text-fg-brand tabular-nums text-body-sm">
+                      <span className="ltr-iso font-medium text-fg-brand tabular-nums type-small">
                         {item.leadCount} {isAr ? 'فرصة' : 'leads'}
                       </span>
                     </div>
@@ -169,14 +171,14 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
         </section>
 
         {/* Sample Leads Preview Section */}
-        <section className="py-12 bg-surface">
+        <section className="py-16 bg-canvas">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
               <div>
-                <h2 className="text-h2 font-bold text-fg-primary">
+                <h2 className="type-h2 text-fg-primary">
                   {isAr ? 'معاينة أحدث الفرص المطروحة' : 'Latest Verified Lead Previews'}
                 </h2>
-                <p className="mt-1 text-body-sm text-fg-secondary">
+                <p className="mt-2 type-small text-fg-secondary">
                   {isAr
                     ? 'بيانات تواصل وأسماء منشآت مشفرة لحماية خصوصية الأنشطة حتى الشراء'
                     : 'Masked contact and business names to preserve privacy until unlocked'}
@@ -185,7 +187,7 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
 
               <Link
                 href="/register"
-                className="inline-flex items-center gap-1 text-body-sm font-semibold text-fg-brand hover:underline"
+                className="inline-flex items-center gap-1 type-small font-medium text-fg-brand hover:underline"
               >
                 <span>{isAr ? 'سجل لفتح كل التفاصيل' : 'Register to unlock all'}</span>
                 <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
@@ -197,7 +199,7 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
                 const tempTier = lead.temperature || 'HOT';
                 const tempClass =
                   tempTier === 'HOT'
-                    ? 'bg-tier-hot-bg text-tier-hot-fg border border-line'
+                    ? 'bg-tier-hot-bg text-tier-hot-fg border border-hot-border'
                     : tempTier === 'WARM'
                     ? 'bg-tier-warm-bg text-tier-warm-fg border border-line'
                     : 'bg-tier-cold-bg text-tier-cold-fg border border-line';
@@ -205,21 +207,23 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
                 return (
                   <div
                     key={lead.id}
-                    className="p-6 rounded-xl border border-line bg-surface shadow-xs flex flex-col justify-between hover:border-line-strong transition-all"
+                    className={`p-6 rounded-lg flex flex-col justify-between transition-colors ${
+                      tempTier === 'HOT' ? 'glass-card-hot' : 'glass-card'
+                    }`}
                   >
                     <div>
                       <div className="flex items-start justify-between gap-3 mb-3">
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-caption font-semibold ${tempClass}`}>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-caption font-medium ${tempClass}`}>
                           <Flame className="w-3.5 h-3.5" />
-                          <span>{tempTier}</span>
+                          <span>{tempTier === 'HOT' ? (isAr ? 'ساخنة' : 'HOT') : tempTier === 'WARM' ? (isAr ? 'دافئة' : 'WARM') : (isAr ? 'باردة' : 'COLD')}</span>
                         </span>
 
-                        <span className="text-caption font-semibold text-fg-brand">
-                          {isAr ? `فرصة: ${lead.score}` : `Score: ${lead.score}`}
+                        <span className="text-caption font-medium text-fg-brand tabular-nums">
+                          {isAr ? `الدرجة: ${lead.score}` : `Score: ${lead.score}`}
                         </span>
                       </div>
 
-                      <h3 className="text-h4 font-bold text-fg-primary mb-1">
+                      <h3 className="type-h3 text-fg-primary mb-1">
                         {lead.businessName}
                       </h3>
 
@@ -245,7 +249,7 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
                           <span className="text-fg-muted">
                             {isAr ? 'الميزانية التقديرية:' : 'Est. Budget:'}
                           </span>
-                          <span className="ltr-iso font-semibold text-fg-primary tabular-nums">
+                          <span className="ltr-iso font-medium text-fg-primary tabular-nums">
                             {lead.estimatedBudget.toLocaleString('en-US')} EGP
                           </span>
                         </div>
@@ -259,7 +263,7 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
 
                       <Link
                         href={`/leads/${lead.id}`}
-                        className="inline-flex items-center gap-1 text-body-sm font-semibold text-fg-brand hover:underline"
+                        className="inline-flex items-center gap-1 type-small font-medium text-fg-brand hover:underline"
                       >
                         <span>{isAr ? 'عرض التفاصيل' : 'View Details'}</span>
                         <ArrowRight className="w-3.5 h-3.5 rtl:-scale-x-100" />
@@ -273,37 +277,39 @@ export const PublicLeadsHub: React.FC<PublicLeadsHubProps> = ({
         </section>
 
         {/* Final Registration & Value Prop CTA */}
-        <section className="py-16 bg-subtle border-t border-line">
-          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center justify-center p-3 rounded-full bg-brand-soft text-fg-brand mb-4">
-              <TrendingUp className="w-6 h-6 text-brand-accent" />
-            </div>
+        <section className="py-20 bg-canvas border-t border-line">
+          <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+            <div className="cta-solid-card rounded-lg p-10 sm:p-14 text-center">
+              <div className="inline-flex items-center justify-center p-3 rounded-md bg-canvas text-fg-brand mb-5">
+                <TrendingUp className="w-6 h-6" />
+              </div>
 
-            <h2 className="text-display font-bold text-fg-primary">
-              {isAr
-                ? 'جاهز للبدء في اقتناص الفرص البيعية الحقيقية؟'
-                : 'Ready to Access Deterministically Qualified Web Leads?'}
-            </h2>
+              <h2 className="type-h2 text-fg-on-brand">
+                {isAr
+                  ? 'جاهز للبدء في اقتناص الفرص البيعية الحقيقية؟'
+                  : 'Ready to Access Deterministically Qualified Web Leads?'}
+              </h2>
 
-            <p className="mt-4 text-body-lg text-fg-secondary max-w-2xl mx-auto leading-relaxed">
-              {isAr
-                ? 'سجل مجاناً بدون بطاقة ائتمان، واحصل على رصيد ترحيبي لتجربة المنصة وفحص أرقام الهواتف والتواصل مع أصحاب الأعمال مباشرة.'
-                : 'Sign up free with no credit card required. Receive starter credits to test data quality, verify direct phone lines, and close web development deals.'}
-            </p>
+              <p className="mt-4 type-body text-fg-on-brand max-w-2xl mx-auto leading-relaxed">
+                {isAr
+                  ? 'سجل مجاناً بدون بطاقة ائتمان، واحصل على رصيد ترحيبي لتجربة المنصة وفحص أرقام الهواتف والتواصل مع أصحاب الأعمال مباشرة.'
+                  : 'Sign up free with no credit card required. Receive starter credits to test data quality, verify direct phone lines, and close web development deals.'}
+              </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/register"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-lg text-body font-semibold bg-brand text-fg-on-brand hover:bg-brand-hover transition-colors shadow-xs"
-              >
-                {isAr ? 'إنشاء حساب وتفعيل الرصيد' : 'Create Free Account'}
-              </Link>
-              <Link
-                href="/pricing"
-                className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-lg text-body font-semibold border border-line bg-surface text-fg-primary hover:bg-subtle transition-colors"
-              >
-                {isAr ? 'استعراض أسعار الباقات' : 'Explore Pricing'}
-              </Link>
+              <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <Link
+                  href="/register"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-md type-small font-medium bg-canvas text-fg-primary hover:opacity-90 transition-opacity"
+                >
+                  {isAr ? 'إنشاء حساب وتفعيل الرصيد' : 'Create Free Account'}
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-md type-small font-medium border border-line-strong bg-surface text-fg-primary hover:border-brand transition-colors"
+                >
+                  {isAr ? 'استعراض أسعار الباقات' : 'Explore Pricing'}
+                </Link>
+              </div>
             </div>
           </div>
         </section>

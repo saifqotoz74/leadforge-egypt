@@ -1,13 +1,15 @@
-:root {
-  /* Typography tokens (Spec 5.2) */
-  --font-sans: 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+:root,
+[data-theme="dark"] {
+  /* Typography tokens — Vesper-inspired refined geometric sans + light Arabic */
+  --font-sans: var(--font-arabic), var(--font-latin), 'Alexandria', 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --fw-light: 300;
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
   --fw-bold: 700;
 
-  /* Primitives: teal (brand) */
+  /* Primitives: Signal teal */
   --teal-50: #E8F8F7;
   --teal-100: #CBF5F4;
   --teal-200: #BEE9E8;
@@ -19,67 +21,191 @@
   --teal-800: #154341;
   --teal-900: #0E2F2E;
 
-  /* Primitives: neutral (cool, slightly teal-leaning) */
-  --n-0: #FFFFFF;
-  --n-25: #F5F8F8;
-  --n-50: #EEF3F3;
-  --n-100: #E1E9E9;
-  --n-200: #CFDADA;
-  --n-300: #B3C1C1;
-  --n-400: #8A9B9B;
-  --n-500: #5E7070;
-  --n-600: #455555;
-  --n-700: #2F3D3D;
-  --n-800: #1B2B2B;
-  --n-900: #101A1A;
+  /* Primitives: Signal dark obsidian neutrals */
+  --obs-950: #061312;
+  --obs-900: #0C201F;
+  --obs-850: #102827;
+  --obs-800: #153230;
+  --obs-700: #1F413F;
 
-  /* Primitives: warm (heat tiers, warnings) */
+  /* Primitives: Light neutrals */
+  --n-0: #FFFFFF;
+  --n-25: #F4F7F7;
+  --n-50: #EAF0F0;
+  --n-100: #D9E4E4;
+  --n-200: #C2D1D1;
+  --n-300: #9EB1B0;
+  --n-400: #729997;
+  --n-500: #586E6D;
+  --n-600: #3F5453;
+  --n-700: #2A3C3B;
+  --n-800: #10201F;
+  --n-900: #081413;
+
+  /* Primitives: Single warm accent (HOT opportunities only) & warnings */
+  --accent-hot: #F4B266;
+  --accent-hot-soft: rgba(244, 178, 102, 0.14);
+  --accent-hot-border: rgba(244, 178, 102, 0.38);
+  --accent-hot-fg: #061312;
+  --score-seg-light: #CBF5F4;
+
   --sand-100: #F6EFE0;
   --sand-700: #6B5420;
-  --clay-50: #FBE7D3;
-  --clay-700: #8A4A12;
   --amber-50: #FFF4DD;
   --amber-200: #F2D9A0;
-  --amber-500: #B87A00;
+  --amber-500: #D99B38;
   --amber-700: #7A5200;
 
-  /* Primitives: danger */
+  /* Primitives: Danger */
   --red-50: #FDECEC;
   --red-200: #F3C2C2;
+  --red-300: #F2A3A3;
   --red-500: #C23B3B;
   --red-600: #B42323;
   --red-700: #8C2020;
+  --red-950: #2A1212;
 
-  /* Semantic: surfaces */
+  /* Semantic: surfaces (Dark Default) */
+  --bg-canvas: var(--obs-950);
+  --bg-page: var(--obs-950);
+  --bg-surface: var(--obs-900);
+  --bg-subtle: var(--obs-850);
+  --bg-brand-soft: rgba(98, 192, 190, 0.12);
+  --bg-brand-soft-strong: rgba(98, 192, 190, 0.22);
+  --bg-inverse: var(--obs-950);
+  --bg-overlay: rgba(4, 12, 11, 0.72);
+  --glass-bg: rgba(6, 19, 18, 0.72);
+  --glass-surface: rgba(12, 32, 31, 0.72);
+  --glass-card-bg: linear-gradient(160deg, rgba(16, 40, 39, 0.74) 0%, rgba(8, 22, 21, 0.62) 100%);
+  --glass-card-highlight: linear-gradient(160deg, rgba(29, 88, 87, 0.44) 0%, rgba(10, 28, 27, 0.80) 100%);
+  --glass-card-hot: linear-gradient(160deg, rgba(244, 178, 102, 0.14) 0%, rgba(12, 32, 31, 0.78) 100%);
+  --glass-pill-bg: rgba(98, 192, 190, 0.08);
+  --glass-border: rgba(203, 245, 244, 0.10);
+  --glass-border-strong: rgba(98, 192, 190, 0.42);
+  --glass-specular: inset 0 1px 0 rgba(203, 245, 244, 0.14), 0 20px 50px rgba(0, 0, 0, 0.42);
+  --glass-specular-highlight: inset 0 1px 0 rgba(203, 245, 244, 0.24), 0 0 0 1px rgba(98, 192, 190, 0.14), 0 24px 60px rgba(0, 0, 0, 0.50);
+  --cta-card-gradient: linear-gradient(145deg, #74CEC9 0%, #52B1AF 100%);
+  --bg-wash-hero: radial-gradient(ellipse 60% 55% at 28% 52%, rgba(29, 88, 87, 0.34), rgba(98, 192, 190, 0.12) 45%, rgba(6, 19, 18, 0) 75%);
+  --bg-wash-sweep: linear-gradient(125deg, rgba(6, 19, 18, 0) 18%, rgba(98, 192, 190, 0.10) 46%, rgba(29, 88, 87, 0.18) 58%, rgba(6, 19, 18, 0) 84%);
+  --bg-wash-bento: radial-gradient(ellipse 70% 50% at 65% 40%, rgba(98, 192, 190, 0.11), rgba(29, 88, 87, 0.08) 50%, rgba(6, 19, 18, 0) 100%);
+  --bg-wash-pricing: radial-gradient(ellipse 55% 45% at 50% 42%, rgba(98, 192, 190, 0.15), rgba(29, 88, 87, 0.07) 55%, rgba(6, 19, 18, 0) 100%);
+  --bg-wash-hot: radial-gradient(circle, rgba(244, 178, 102, 0.12), rgba(6, 19, 18, 0) 65%);
+  --bg-hero-scrim: linear-gradient(180deg, rgba(6, 19, 18, 0.72) 0%, rgba(6, 19, 18, 0.10) 40%, rgba(6, 19, 18, 0.58) 100%);
+  --signal-glow: radial-gradient(circle at 50% 50%, rgba(98, 192, 190, 0.18), rgba(6, 19, 18, 0) 68%);
+  --spot-opacity: 0;
+  --mx: 50%;
+  --my: 50%;
+  --spot-teal: rgba(98, 192, 190, 0.14);
+  --spot-teal-soft: rgba(98, 192, 190, 0.03);
+  --spot-hot: rgba(244, 178, 102, 0.18);
+
+  /* Semantic: borders */
+  --border-default: rgba(98, 192, 190, 0.15);
+  --border-strong: rgba(98, 192, 190, 0.30);
+  --border-brand: var(--teal-400);
+
+  /* Semantic: text (WCAG AA/AAA verified on #061312 and #0C201F) */
+  --text-primary: #EAF6F5;
+  --text-secondary: #9FC2C0;
+  --text-muted: #729997;
+  --text-brand: var(--teal-400);
+  --text-on-brand: var(--obs-950);
+  --text-inverse: #EAF6F5;
+
+  /* Semantic: brand actions */
+  --brand: var(--teal-400);
+  --brand-hover: var(--teal-100);
+  --brand-pressed: var(--teal-300);
+  --brand-accent: var(--teal-400);
+  --brand-deep: var(--teal-700);
+  --focus-ring: var(--teal-400);
+
+  /* Semantic: status */
+  --warning-bg: rgba(244, 178, 102, 0.12);
+  --warning-border: rgba(244, 178, 102, 0.34);
+  --warning-text: #F4C487;
+  --warning-icon: #F4B266;
+  --danger-bg: var(--red-950);
+  --danger-border: rgba(242, 163, 163, 0.30);
+  --danger-text: var(--red-300);
+  --danger-icon: var(--red-300);
+  --danger-fill: #D14A4A;
+  --danger-fill-hover: #E05E5E;
+  --info-bg: rgba(98, 192, 190, 0.12);
+  --info-border: rgba(98, 192, 190, 0.30);
+  --info-text: var(--teal-100);
+  --info-icon: var(--teal-400);
+
+  /* Semantic: heat tiers (HOT uses #F4B266 strictly) */
+  --tier-cold-bg: rgba(159, 194, 192, 0.10);
+  --tier-cold-fg: #9FC2C0;
+  --tier-warm-bg: rgba(98, 192, 190, 0.14);
+  --tier-warm-fg: #BEE9E8;
+  --tier-hot-bg: var(--accent-hot-soft);
+  --tier-hot-fg: var(--accent-hot);
+  --tier-premium-bg: var(--teal-400);
+  --tier-premium-fg: var(--obs-950);
+
+  /* Architectural sharp radius scale (Vesper-inspired, refined & mature) */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+  --ring-focus: 0 0 0 3px rgba(98, 192, 190, 0.45);
+
+  /* Motion */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Calm Light Mode (toggleable inside App & Style Guide, WCAG AA verified) */
+[data-theme="light"] {
+  --bg-canvas: var(--n-25);
   --bg-page: var(--n-25);
   --bg-surface: var(--n-0);
   --bg-subtle: var(--n-50);
   --bg-brand-soft: var(--teal-50);
   --bg-brand-soft-strong: var(--teal-100);
-  --bg-inverse: var(--n-800);
-  --bg-overlay: rgba(16, 26, 26, 0.48);
+  --bg-inverse: var(--obs-900);
+  --bg-overlay: rgba(8, 20, 19, 0.48);
+  --glass-bg: rgba(244, 247, 247, 0.85);
+  --glass-surface: rgba(255, 255, 255, 0.88);
+  --signal-glow: none;
 
-  /* Semantic: borders */
   --border-default: var(--n-100);
   --border-strong: var(--n-200);
-  --border-brand: var(--teal-400);
+  --border-brand: var(--teal-700);
 
-  /* Semantic: text */
   --text-primary: var(--n-800);
-  --text-secondary: var(--n-500);
-  --text-muted: var(--n-400);      /* placeholders and disabled only */
+  --text-secondary: var(--n-600);
+  --text-muted: var(--n-500);
   --text-brand: var(--teal-700);
   --text-on-brand: #FFFFFF;
-  --text-inverse: var(--sand-100);
+  --text-inverse: #EAF6F5;
 
-  /* Semantic: brand actions */
   --brand: var(--teal-700);
   --brand-hover: var(--teal-800);
   --brand-pressed: var(--teal-900);
-  --brand-accent: var(--teal-400);  /* icons, meters, focus */
-  --focus-ring: var(--teal-400);
+  --brand-accent: var(--teal-500);
+  --brand-deep: var(--teal-700);
+  --focus-ring: var(--teal-500);
 
-  /* Semantic: status */
+  --accent-hot: #F4B266;
+  --accent-hot-soft: #FBF0DF;
+  --accent-hot-border: #E5BA80;
+  --accent-hot-fg: #7A4409;
+  --score-seg-light: #2B7A78;
+
   --warning-bg: var(--amber-50);
   --warning-border: var(--amber-200);
   --warning-text: var(--amber-700);
@@ -95,71 +221,77 @@
   --info-text: var(--teal-700);
   --info-icon: var(--teal-600);
 
-  /* Semantic: heat tiers */
-  --tier-cold-bg: var(--bg-subtle);
-  --tier-cold-fg: var(--text-secondary);
-  --tier-warm-bg: var(--sand-100);
-  --tier-warm-fg: var(--sand-700);
-  --tier-hot-bg: var(--clay-50);
-  --tier-hot-fg: var(--clay-700);
-  --tier-premium-bg: var(--bg-inverse);
-  --tier-premium-fg: var(--text-inverse);
+  --tier-cold-bg: var(--n-50);
+  --tier-cold-fg: var(--n-600);
+  --tier-warm-bg: var(--teal-50);
+  --tier-warm-fg: var(--teal-700);
+  --tier-hot-bg: #FBF0DF;
+  --tier-hot-fg: #7A4409;
+  --tier-premium-bg: var(--obs-900);
+  --tier-premium-fg: #CBF5F4;
 
-  /* Radius (5.4) */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 24px;
-  --radius-full: 9999px;
-
-  /* Shadows (5.4) */
-  --shadow-xs: 0 1px 2px rgba(16, 26, 26, 0.04);
-  --shadow-sm: 0 2px 8px rgba(16, 26, 26, 0.06);
-  --shadow-md: 0 8px 24px rgba(16, 26, 26, 0.08);
-  --shadow-lg: 0 16px 40px rgba(16, 26, 26, 0.12);
-  --ring-focus: 0 0 0 3px rgba(98, 192, 190, 0.45);
-
-  /* Motion (5.5) */
-  --dur-fast: 120ms;
-  --dur-base: 200ms;
-  --dur-slow: 320ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-xs: 0 1px 2px rgba(8, 20, 19, 0.05);
+  --shadow-sm: 0 2px 8px rgba(8, 20, 19, 0.07);
+  --shadow-md: 0 8px 24px rgba(8, 20, 19, 0.09);
+  --shadow-lg: 0 16px 40px rgba(8, 20, 19, 0.13);
 }
 
-/* Density modes (5.7 & Appendix B) */
+/* Density modes */
 :root,
 [data-density="comfortable"] {
-  --control-h: 3rem;       /* 48px */
-  --row-h: 3.5rem;         /* 56px */
-  --text-body-size: 1rem;  /* 16px */
-  --card-pad: 1.5rem;      /* 24px */
-  --nav-item-h: 2.75rem;   /* 44px */
+  --control-h: 3rem;        /* 48px */
+  --row-h: 3.5rem;          /* 56px */
+  --text-body-size: 1rem;   /* 16px */
+  --card-pad: 1.5rem;       /* 24px */
+  --nav-item-h: 2.75rem;    /* 44px */
 }
 
 [data-density="compact"] {
   --control-h: 2.25rem;     /* 36px */
   --row-h: 2.75rem;         /* 44px */
-  --text-body-size: 0.875rem;/* 14px */
+  --text-body-size: 0.875rem; /* 14px */
   --card-pad: 1rem;         /* 16px */
   --nav-item-h: 2.5rem;     /* 40px */
 }
 
-/* Semantic dark surface scope (Spec 5.1 & Block 1.1) */
-[data-surface="inverse"] {
-  --bg-page: var(--n-800);
-  --bg-surface: var(--n-700);
-  --bg-subtle: var(--n-900);
-  --bg-brand-soft: var(--teal-900);
-  --bg-brand-soft-strong: var(--teal-800);
-  --border-default: var(--n-600);
-  --border-strong: var(--n-500);
+/* Explicit dark surface scope (e.g. Marketing sections forced dark even when user toggled Light in App) */
+[data-surface="inverse"],
+[data-surface="signal"] {
+  --bg-canvas: var(--obs-950);
+  --bg-page: var(--obs-950);
+  --bg-surface: var(--obs-900);
+  --bg-subtle: var(--obs-850);
+  --bg-brand-soft: rgba(98, 192, 190, 0.12);
+  --bg-brand-soft-strong: rgba(98, 192, 190, 0.22);
+  --glass-bg: rgba(6, 19, 18, 0.76);
+  --glass-surface: rgba(12, 32, 31, 0.72);
+  --border-default: rgba(98, 192, 190, 0.15);
+  --border-strong: rgba(98, 192, 190, 0.30);
   --border-brand: var(--teal-400);
-  --text-primary: var(--sand-100);
-  --text-secondary: var(--n-200);
-  --text-muted: var(--n-300);
-  --text-brand: var(--teal-300);
-  --tier-cold-bg: var(--n-900);
-  --tier-cold-fg: var(--n-200);
+  --text-primary: #EAF6F5;
+  --text-secondary: #9FC2C0;
+  --text-muted: #729997;
+  --text-brand: var(--teal-400);
+  --text-on-brand: var(--obs-950);
+  --brand: var(--teal-400);
+  --brand-hover: var(--teal-100);
+  --brand-pressed: var(--teal-300);
+  --brand-accent: var(--teal-400);
+  --tier-cold-bg: rgba(159, 194, 192, 0.10);
+  --tier-cold-fg: #9FC2C0;
+  --tier-warm-bg: rgba(98, 192, 190, 0.14);
+  --tier-warm-fg: #BEE9E8;
+  --tier-hot-bg: var(--accent-hot-soft);
+  --tier-hot-fg: var(--accent-hot);
+  --tier-premium-bg: var(--teal-400);
+  --tier-premium-fg: var(--obs-950);
 }
 
+/* Locale-aware font priority: keep Arabic crisp in Alexandria and English in Space Grotesk */
+html[lang="ar"] {
+  --font-sans: var(--font-arabic), var(--font-latin), 'Alexandria', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+html[lang="en"] {
+  --font-sans: var(--font-latin), var(--font-arabic), 'Space Grotesk', 'Alexandria', system-ui, -apple-system, sans-serif;
+}

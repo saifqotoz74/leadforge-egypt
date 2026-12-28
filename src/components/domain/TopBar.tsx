@@ -7,6 +7,8 @@ import { useTranslations } from 'next-intl';
 import { Menu, Bell, Settings, LogOut, CheckCircle2, ExternalLink } from 'lucide-react';
 import { CreditChip } from './CreditChip';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
+import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { invalidateAdminCache } from '@/lib/admin-cache';
 
@@ -230,21 +232,41 @@ export const TopBar: React.FC<TopBarProps> = ({
         )}
 
         {pageTitle && (
-          <h2 className="text-body font-semibold text-fg-primary truncate hidden sm:block" title={pageTitle}> {/* design-allow: truncate */}
+          <h2 className="text-body font-semibold text-fg-primary truncate hidden sm:block" title={pageTitle}>
             {pageTitle}
           </h2>
         )}
+        <Badge variant="outline" size="sm" className="hidden md:inline-flex">
+          {tCommon('demoBadge')}
+        </Badge>
       </div>
 
-      {/* Inline-End: CreditChip (developers), LanguageSwitcher, Notifications, User Menu */}
-      <div className="flex items-center gap-2 sm:gap-3 md:gap-2 lg:gap-4">
+      {/* Inline-End: CreditChip (developers), ThemeToggle, LanguageSwitcher, Notifications, User Menu, Logout */}
+      <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3">
         {/* CreditChip for authenticated developers only */}
         {isAuthenticated && !isAdmin && typeof userCredits === 'number' && (
           <CreditChip balance={userCredits} />
         )}
 
-        {/* LanguageSwitcher per Spec 3.8 */}
+        {/* ThemeToggle (Dark default / Light option) */}
+        <ThemeToggle size="sm" />
+
+        {/* LanguageSwitcher */}
         <LanguageSwitcher size="sm" />
+
+        {/* Clear, directly visible Logout button */}
+        {isAuthenticated && (
+          <button
+            type="button"
+            onClick={handleLogoutClick}
+            title={tNav('logout')}
+            aria-label={tNav('logout')}
+            className="hidden sm:inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-subtle px-2.5 text-caption font-medium text-danger-text hover:bg-danger-bg hover:border-danger-border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+          >
+            <LogOut className="h-3.5 w-3.5 shrink-0 rtl:-scale-x-100" aria-hidden="true" />
+            <span className="hidden xl:inline">{tNav('logout')}</span>
+          </button>
+        )}
 
         {/* Notifications Icon & Dropdown - authenticated only */}
         {isAuthenticated && (
@@ -278,29 +300,29 @@ export const TopBar: React.FC<TopBarProps> = ({
                   )}
                 </div>
                 {unreadCount > 0 && (
-                  <button
-                    type="button"
-                    onClick={handleMarkAllRead}
-                    className="text-caption text-brand hover:underline font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded px-1"
-                  >
-                    تحديد الكل كمقروء
-                  </button>
-                )}
-              </div>
-              <div className="max-h-80 overflow-y-auto divide-y divide-line">
-                {isLoadingNotifs ? (
-                  <div className="py-8 flex flex-col items-center justify-center text-center text-fg-muted text-caption space-y-2">
-                    <div className="w-5 h-5 border-2 border-line-brand rounded-full animate-spin" />
-                    <p>جاري تحميل الإشعارات...</p>
-                  </div>
-                ) : notifications.length === 0 ? (
-                  <div className="py-8 px-4 flex flex-col items-center justify-center text-center">
-                    <div className="h-10 w-10 rounded-full bg-brand-soft text-brand flex items-center justify-center mb-2">
-                      <CheckCircle2 className="w-5 h-5" />
+                    <button
+                      type="button"
+                      onClick={handleMarkAllRead}
+                      className="text-caption text-brand hover:underline font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-brand rounded px-1"
+                    >
+                      {tNav('markAllRead')}
+                    </button>
+                  )}
+                </div>
+                <div className="max-h-80 overflow-y-auto divide-y divide-line">
+                  {isLoadingNotifs ? (
+                    <div className="py-8 flex flex-col items-center justify-center text-center text-fg-muted text-caption space-y-2">
+                      <div className="w-5 h-5 border-2 border-line-brand rounded-full animate-spin" />
+                      <p>{tNav('loadingNotifications')}</p>
                     </div>
-                    <p className="text-body-sm font-semibold text-fg-primary">لا توجد إشعارات جديدة</p>
-                    <p className="text-caption text-fg-muted mt-0.5">أنت على اطلاع تام بكافة التحديثات والفرص.</p>
-                  </div>
+                  ) : notifications.length === 0 ? (
+                    <div className="py-8 px-4 flex flex-col items-center justify-center text-center">
+                      <div className="h-10 w-10 rounded-full bg-brand-soft text-brand flex items-center justify-center mb-2">
+                        <CheckCircle2 className="w-5 h-5" />
+                      </div>
+                      <p className="text-body-sm font-semibold text-fg-primary">{tNav('noNotifications')}</p>
+                      <p className="text-caption text-fg-muted mt-0.5">{tNav('noNotificationsDesc')}</p>
+                    </div>
                 ) : (
                   notifications.map((n) => (
                     <button
@@ -336,8 +358,8 @@ export const TopBar: React.FC<TopBarProps> = ({
                           {n.message}
                         </p>
                         {n.link && (
-                          <div className="mt-1.5 flex items-center gap-1 text-xs text-brand font-medium">
-                            <span>عرض التفاصيل</span>
+                          <div className="mt-1.5 flex items-center gap-1 text-caption text-brand font-medium">
+                            <span>{tNav('viewDetails')}</span>
                             <ExternalLink className="w-3 h-3 rtl:-scale-x-100" />
                           </div>
                         )}

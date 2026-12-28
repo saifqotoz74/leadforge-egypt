@@ -142,7 +142,7 @@ export default function AdminUsersPage() {
           description={t('desc')}
         />
 
-        <Card className="rounded-xl border border-line bg-surface p-4 shadow-xs">
+        <Card className="rounded-lg border border-line bg-surface p-4 shadow-xs">
           <div className="flex flex-wrap items-center gap-3">
             <div className="flex-1 min-w-56">
               <Input
@@ -167,11 +167,11 @@ export default function AdminUsersPage() {
           </div>
         </Card>
 
-        <Card className="rounded-xl border border-line bg-surface shadow-xs overflow-hidden">
+        <Card className="rounded-lg border border-line bg-surface shadow-xs overflow-hidden">
           {loading && users.length === 0 ? (
             <div className="p-6 space-y-4">
-              <Skeleton className="h-12 w-full rounded-xl" />
-              <Skeleton className="h-48 w-full rounded-xl" />
+              <Skeleton className="h-12 w-full rounded-lg" />
+              <Skeleton className="h-48 w-full rounded-lg" />
             </div>
           ) : users.length === 0 ? (
             <div className="p-6">
@@ -204,7 +204,7 @@ export default function AdminUsersPage() {
                 {users.map((u) => (
                   <TableRow key={u.id}>
                     <TableCell>
-                      <p className="font-bold text-fg-primary">
+                      <p className="font-medium text-fg-primary">
                         <bdi dir="auto">{u.name}</bdi>
                       </p>
                       <p className="text-caption text-fg-muted ltr-iso">{u.email}</p>
@@ -230,7 +230,7 @@ export default function AdminUsersPage() {
                         ? localizePlanName(u.subscription.plan, locale, tPlans)
                         : '-'}
                     </TableCell>
-                    <TableCell className="font-extrabold text-brand tabular-nums ltr-iso text-body-sm">
+                    <TableCell className="font-medium text-brand tabular-nums ltr-iso text-body-sm">
                       {u.subscription ? `${u.subscription.credits} ${t('pointsSuffix')}` : '-'}
                     </TableCell>
                     <TableCell className="tabular-nums text-caption text-fg-secondary">
@@ -315,7 +315,7 @@ export default function AdminUsersPage() {
                 min={0}
                 value={editCredits}
                 onChange={(e) => setEditCredits(Number(e.target.value))}
-                className="font-bold tabular-nums ltr-iso"
+                className="font-medium tabular-nums ltr-iso"
               />
 
               <div className="flex justify-end gap-2 pt-2">

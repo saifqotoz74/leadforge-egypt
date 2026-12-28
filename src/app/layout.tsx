@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans_Arabic, IBM_Plex_Mono } from 'next/font/google';
+import { Alexandria, IBM_Plex_Mono, Space_Grotesk } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import { i18nFormats } from '@/i18n/request';
@@ -7,10 +7,18 @@ import { AnalyticsTracker } from '@/components/analytics/AnalyticsTracker';
 import { SITE_URL } from '@/lib/site-config';
 import './globals.css';
 
-const ibmPlexSansArabic = IBM_Plex_Sans_Arabic({
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-latin',
+  display: 'swap',
+  adjustFontFallback: false,
+});
+
+const alexandria = Alexandria({
   subsets: ['arabic', 'latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-arabic',
   display: 'swap',
 });
 
@@ -103,10 +111,17 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={locale === 'ar' ? 'rtl' : 'ltr'}
+      data-theme="dark"
       data-density="comfortable"
-      className={`${ibmPlexSansArabic.variable} ${ibmPlexMono.variable}`}
+      suppressHydrationWarning
+      className={`${spaceGrotesk.variable} ${alexandria.variable} ${ibmPlexMono.variable}`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('lf_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgStructuredData) }}

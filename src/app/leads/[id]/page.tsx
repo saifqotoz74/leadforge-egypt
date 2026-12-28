@@ -21,6 +21,7 @@ import { Textarea } from '@/components/ui/Textarea';
 import { LockedField } from '@/components/ui/LockedField';
 import { Banner } from '@/components/ui/Banner';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { ScoreRing } from '@/components/ui/ScoreRing';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Dialog } from '@/components/ui/Dialog';
 import { PIPELINE_STATUS_LABELS } from '@/lib/constants';
@@ -420,11 +421,11 @@ export default function LeadDetailPage() {
           <Skeleton className="h-10 w-48 rounded" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-8 flex flex-col gap-6">
-              <Skeleton className="h-44 w-full rounded-xl" />
-              <Skeleton className="h-64 w-full rounded-xl" />
+              <Skeleton className="h-44 w-full rounded-lg" />
+              <Skeleton className="h-64 w-full rounded-lg" />
             </div>
             <div className="lg:col-span-4">
-              <Skeleton className="h-72 w-full rounded-xl" />
+              <Skeleton className="h-72 w-full rounded-lg" />
             </div>
           </div>
         </div>
@@ -609,17 +610,21 @@ export default function LeadDetailPage() {
 
         {/* Field Visit Notice Callout */}
         {isFieldVisit && (
-          <div className="flex items-start gap-3 p-4 rounded-xl border border-warning-border bg-warning-bg text-warning-text">
+          <div className="flex items-start gap-3 p-4 rounded-lg border border-warning-border bg-warning-bg text-warning-text">
             <MapPin className="w-5 h-5 text-warning-icon shrink-0 mt-0.5" />
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-semibold text-body">فرصة زيارة ميدانية / تواصل سوشيال ميديا 📍</span>
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-caption font-semibold bg-surface text-warning-text border border-warning-border">
-                  سعر مخفض: 1 نقطة فقط
+                <span className="font-medium text-body">
+                  {locale === 'en' ? 'Field Visit / Social Outreach Opportunity' : 'فرصة زيارة ميدانية / تواصل عبر الشبكات الاجتماعية'}
+                </span>
+                <span className="inline-flex items-center px-2 py-0.5 rounded-sm text-caption font-medium bg-surface text-warning-text border border-warning-border">
+                  {locale === 'en' ? 'Reduced cost: 1 credit' : 'سعر مخفض: 1 نقطة فقط'}
                 </span>
               </div>
               <p className="text-body-sm text-warning-text leading-relaxed">
-                هذا النشاط التجاري متاح للزيارة الميدانية المباشرة أو التواصل عبر منصات التواصل الاجتماعي. نظراً لعدم توفر رقم هاتف مباشر، تم تخفيض تكلفة الحصول على بياناته إلى نقطة واحدة فقط بدلاً من 5 نقاط.
+                {locale === 'en'
+                  ? 'This business is suited for in-person field visit or social media outreach. Since no direct phone is listed, the unlock cost is reduced to 1 credit instead of 5.'
+                  : 'هذا النشاط التجاري متاح للزيارة الميدانية المباشرة أو التواصل عبر منصات التواصل الاجتماعي. نظراً لعدم توفر رقم هاتف مباشر، تم تخفيض تكلفة الحصول على بياناته إلى نقطة واحدة فقط بدلاً من 5 نقاط.'}
               </p>
             </div>
           </div>
@@ -629,15 +634,35 @@ export default function LeadDetailPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-20 lg:pb-0">
           {/* Main Column (8) */}
           <div className="lg:col-span-8 flex flex-col gap-6">
-            {/* 1. ScorePair per Spec 7.9 & Template T4 */}
-            <ScorePair
-              opportunityScore={lead.score}
-              temperature={(lead.temperature as LeadTemperature) || 'HOT'}
-              qualityScore={lead.qualityScore || 85}
-              qualityStatus={mapQualityStatus(lead)}
-              freshnessTimestamp={lead.lastVerifiedAt}
-              onWhyClick={() => setShowBreakdown((prev) => !prev)}
-            />
+            {/* 1. ScorePair + Calm ScoreRing carrying Signal visual language */}
+            <div className="grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-5 items-center rounded-lg border border-line bg-surface p-5">
+              <div className="flex justify-center">
+                <ScoreRing
+                  score={lead.score}
+                  maxScore={100}
+                  size={120}
+                  strokeWidth={10}
+                  isHot={lead.temperature === 'HOT' || lead.temperature === 'PREMIUM'}
+                  segments={
+                    derivedRules.length > 0
+                      ? derivedRules.slice(0, 4).map((r, idx) => ({
+                          id: r.id || `rule-${idx}`,
+                          label: r.label,
+                          value: Math.max(0, r.points),
+                        }))
+                      : [{ id: 'total', label: t('whyScore'), value: lead.score }]
+                  }
+                />
+              </div>
+              <ScorePair
+                opportunityScore={lead.score}
+                temperature={(lead.temperature as LeadTemperature) || 'HOT'}
+                qualityScore={lead.qualityScore || 85}
+                qualityStatus={mapQualityStatus(lead)}
+                freshnessTimestamp={lead.lastVerifiedAt}
+                onWhyClick={() => setShowBreakdown((prev) => !prev)}
+              />
+            </div>
 
             {/* 2. "Why?" ScoreBreakdown per Spec 7.9 */}
             {showBreakdown && (
@@ -656,7 +681,7 @@ export default function LeadDetailPage() {
                     <CardTitle>
                       {locale === 'en' ? 'Profile Match Analysis' : 'تحليل التوافق مع ملفك المهني'}
                     </CardTitle>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-caption font-semibold bg-brand-soft text-brand border border-line-brand">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-caption font-medium bg-brand-soft text-fg-brand border border-line-brand">
                       <span className="ltr-iso font-bold tabular-nums">
                         {fmtNumber(lead.matchEvaluation.matchPercentage, locale)}%
                       </span>
@@ -675,7 +700,7 @@ export default function LeadDetailPage() {
                       {lead.matchEvaluation.matchedCriteria.map((criterion, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-caption font-medium border border-line-brand bg-brand-soft text-brand"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm text-caption font-medium border border-line-brand bg-brand-soft text-fg-brand"
                         >
                           <CheckCircle2 className="w-3.5 h-3.5 text-brand shrink-0" />
                           <span>{criterion}</span>
@@ -688,7 +713,7 @@ export default function LeadDetailPage() {
                       {lead.matchEvaluation.unmatchedCriteria.map((criterion, idx) => (
                         <span
                           key={idx}
-                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-caption font-medium border border-line bg-subtle text-fg-muted"
+                          className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-sm text-caption font-medium border border-line bg-subtle text-fg-muted"
                         >
                           <span>{criterion}</span>
                         </span>
@@ -704,7 +729,7 @@ export default function LeadDetailPage() {
               <CardHeader>
                 <CardTitle>{t('contactAndBusiness')}</CardTitle>
                 {lead.isClaimedByMe ? (
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-soft text-brand text-caption font-semibold">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bg-brand-soft text-fg-brand text-caption font-medium">
                     <CheckCircle2 className="w-4 h-4" />
                     {t('dataUnlocked')}
                   </span>
@@ -744,13 +769,13 @@ export default function LeadDetailPage() {
                         startIcon={<MessageCircle className="w-4 h-4" />}
                         className="w-full justify-center"
                       >
-                        بدء محادثة واتساب وعرض المقترح
+                        {locale === 'en' ? 'Start WhatsApp outreach' : 'بدء محادثة واتساب وعرض المقترح'}
                       </Button>
                     </div>
                   ) : isFieldVisit ? (
                     <div className="py-1">
                       <span className="text-body-sm text-fg-muted font-medium">
-                        غير متوفر (فرصة مخصصة للزيارة الميدانية / تواصل سوشيال)
+                        {locale === 'en' ? 'Unavailable (field visit / social outreach lead)' : 'غير متوفر (فرصة مخصصة للزيارة الميدانية أو التواصل الاجتماعي)'}
                       </span>
                     </div>
                   ) : (
@@ -808,7 +833,7 @@ export default function LeadDetailPage() {
                     <span className="text-caption text-fg-secondary">{t('locationAddress')}</span>
                     <span className="inline-flex items-center gap-1 text-caption text-fg-brand">
                       <MapPin className="w-3.5 h-3.5" />
-                      <span>موقع النشاط التجاري</span>
+                      <span>{locale === 'en' ? 'Business location' : 'موقع النشاط التجاري'}</span>
                     </span>
                   </div>
                   <p
@@ -826,10 +851,10 @@ export default function LeadDetailPage() {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-line bg-surface text-fg-primary hover:border-line-strong hover:bg-subtle text-caption font-semibold transition-colors"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-line bg-surface text-fg-primary hover:border-line-strong hover:bg-subtle text-caption font-medium transition-colors"
                     >
-                      <Navigation className="w-3.5 h-3.5 text-brand" />
-                      <span>فتح الموقع على خرائط جوجل (Google Maps) 📍</span>
+                      <Navigation className="w-3.5 h-3.5 text-fg-brand" />
+                      <span>{locale === 'en' ? 'Open on Google Maps' : 'فتح الموقع على خرائط جوجل'}</span>
                     </a>
 
                     {lead.facebook && (
@@ -837,10 +862,10 @@ export default function LeadDetailPage() {
                         href={lead.facebook}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line bg-surface text-fg-primary hover:border-line-strong hover:bg-subtle text-caption font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-line bg-surface text-fg-primary hover:border-line-strong hover:bg-subtle text-caption font-medium transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        <span>صفحة فيسبوك</span>
+                        <span>{locale === 'en' ? 'Facebook page' : 'صفحة فيسبوك'}</span>
                       </a>
                     )}
 
@@ -849,10 +874,10 @@ export default function LeadDetailPage() {
                         href={lead.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-line bg-surface text-fg-primary hover:border-line-strong hover:bg-subtle text-caption font-medium transition-colors"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-line bg-surface text-fg-primary hover:border-line-strong hover:bg-subtle text-caption font-medium transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        <span>حساب إنستغرام</span>
+                        <span>{locale === 'en' ? 'Instagram profile' : 'حساب إنستغرام'}</span>
                       </a>
                     )}
                   </div>
@@ -1144,19 +1169,19 @@ export default function LeadDetailPage() {
 
           {/* Aside Column (4) Sticky Card per Spec Section 8 & 7.10 */}
           <div className="lg:col-span-4">
-            <div className="sticky top-20 flex flex-col gap-5 p-6 rounded-xl border border-line bg-surface shadow-xs">
+            <div className="sticky top-20 flex flex-col gap-5 p-6 rounded-lg border border-line bg-surface">
               {/* Price Section */}
               <div className="flex flex-col gap-1 pb-4 border-b border-line">
                 <div className="flex items-center justify-between">
                   <span className="text-caption text-fg-secondary">{t('costUnlock')}</span>
                   {isFieldVisit && (
-                    <span className="px-2 py-0.5 rounded text-caption font-semibold bg-warning-bg text-warning-text border border-warning-border">
-                      خصم زيارة ميدانية (1 نقطة)
+                    <span className="px-2 py-0.5 rounded-sm text-caption font-medium bg-warning-bg text-warning-text border border-warning-border">
+                      {locale === 'en' ? 'Field visit (1 credit)' : 'زيارة ميدانية (1 نقطة)'}
                     </span>
                   )}
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <span className="ltr-iso text-display font-bold leading-none tabular-nums text-fg-primary">
+                  <span className="ltr-iso text-5xl font-light leading-none tabular-nums text-fg-primary">
                     {fmtNumber(price, locale)}
                   </span>
                   <span className="text-body text-fg-secondary font-medium">{t('pointCredits')}</span>

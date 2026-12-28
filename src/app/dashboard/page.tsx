@@ -138,10 +138,10 @@ export default function DeveloperDashboardPage() {
           </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div className="lg:col-span-8">
-              <Skeleton className="h-80 w-full rounded-xl" />
+              <Skeleton className="h-80 w-full rounded-lg" />
             </div>
             <div className="lg:col-span-4">
-              <Skeleton className="h-80 w-full rounded-xl" />
+              <Skeleton className="h-80 w-full rounded-lg" />
             </div>
           </div>
         </div>

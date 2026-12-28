@@ -6,13 +6,13 @@
 
 @layer base {
   html {
-    font-family: var(--font-sans), 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    font-family: var(--font-sans), 'Alexandria', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
   body {
-    font-family: var(--font-sans), 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    font-family: var(--font-sans), 'Alexandria', system-ui, sans-serif;
     background: var(--bg-page);
     color: var(--text-primary);
     font-size: 1rem;
@@ -70,6 +70,268 @@ html[lang="en"] .text-label {
 
 .tabular {
   font-variant-numeric: tabular-nums;
+}
+
+.signal-glow-bg {
+  background-image: var(--signal-glow);
+}
+
+/* Signal v2 Glassmorphism & Atmospheric Background Washes (Landing & Marketing only) */
+.glass-nav {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-card-bg);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
+  transition: border-color 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.glass-card::before,
+.glass-card-highlight::before,
+.glass-card-hot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 260ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-teal),
+    var(--spot-teal-soft) 42%,
+    transparent 70%
+  );
+}
+
+.glass-card:hover,
+.glass-card-highlight:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.glass-card:hover::before,
+.glass-card-highlight:hover::before,
+.glass-card-hot:hover::before {
+  opacity: 1;
+}
+
+.glass-card-highlight {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-card-highlight);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-specular-highlight);
+  transition: border-color 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.glass-card-hot {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-card-hot);
+  backdrop-filter: blur(20px) saturate(125%);
+  -webkit-backdrop-filter: blur(20px) saturate(125%);
+  border: 1px solid var(--accent-hot-border);
+  box-shadow: var(--glass-specular);
+  transition: border-color 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.glass-card-hot::before {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spot-hot),
+    transparent 68%
+  );
+}
+
+.glass-pill {
+  background: var(--glass-pill-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--border-strong);
+}
+
+.wash-hero {
+  background-image: var(--bg-wash-hero);
+}
+
+.wash-sweep {
+  background-image: var(--bg-wash-sweep);
+}
+
+.wash-bento {
+  background-image: var(--bg-wash-bento);
+}
+
+.wash-pricing {
+  background-image: var(--bg-wash-pricing);
+}
+
+.wash-hot {
+  background-image: var(--bg-wash-hot);
+}
+
+.cta-solid-card {
+  background: var(--cta-card-gradient);
+}
+
+@media (max-width: 767px) {
+  .glass-card,
+  .glass-card-highlight,
+  .glass-card-hot,
+  .glass-nav {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Vesper-inspired ultra-refined typography scale (Light/Regular display, sharp authority) */
+.type-display {
+  font-size: clamp(2.25rem, 4.8vw, 4.5rem); /* up to 72px desktop */
+  line-height: 1.18;
+  font-weight: 300;
+}
+
+html[lang="en"] .type-display {
+  letter-spacing: -0.025em;
+}
+
+html[lang="ar"] body {
+  font-size: 0.9375rem; /* optically match Space Grotesk 16px */
+  line-height: 1.75;
+}
+
+html[lang="ar"] .type-display {
+  font-size: clamp(1.9rem, 3.9vw, 3.625rem); /* ~58px max vs 72px EN */
+  line-height: 1.32;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .type-h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.375rem); /* ~38px max vs 48px EN */
+  line-height: 1.38;
+  font-weight: 300;
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .type-h3 {
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem); /* ~20px vs 24px EN */
+  line-height: 1.48;
+  font-weight: 400;
+}
+
+html[lang="ar"] .type-body {
+  font-size: clamp(0.9375rem, 1.05vw, 1rem); /* ~16px vs 18px EN */
+  line-height: 1.82;
+  font-weight: 300;
+}
+
+html[lang="ar"] .type-small {
+  font-size: 0.8125rem; /* 13px vs 14px EN */
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+html[lang="ar"] .text-body-sm {
+  font-size: 0.8125rem;
+}
+
+html[lang="ar"] .text-display {
+  font-size: clamp(1.875rem, 3.5vw, 3rem);
+  line-height: 1.3;
+}
+
+.type-h2 {
+  font-size: clamp(1.75rem, 3.3vw, 3rem); /* up to 48px desktop */
+  line-height: 1.28;
+  font-weight: 300;
+}
+
+html[lang="en"] .type-h2 {
+  letter-spacing: -0.02em;
+}
+
+.type-h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem); /* 24px desktop */
+  line-height: 1.42;
+  font-weight: 400;
+}
+
+.type-body {
+  font-size: clamp(1rem, 1.25vw, 1.125rem); /* 18px desktop */
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+.type-small {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.scroll-progress-bar {
+  position: fixed;
+  top: 64px;
+  inset-inline: 0;
+  height: 1.5px;
+  background: var(--brand);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+html[dir="rtl"] .scroll-progress-bar {
+  transform-origin: right center;
+}
+
+.score-bar-fill {
+  transform-origin: left center;
+}
+
+html[dir="rtl"] .score-bar-fill {
+  transform-origin: right center;
+}
+
+.landing-section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+}
+
+@media (min-width: 1024px) {
+  .landing-section {
+    padding-top: 128px;
+    padding-bottom: 128px;
+  }
+}
+
+.container-1200 {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 640px) {
+  .container-1200 {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-1200 {
+    padding-inline: 32px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

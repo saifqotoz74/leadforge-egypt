@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type BadgeVariant = 'neutral' | 'brand' | 'warning' | 'danger' | 'outline';
+export type BadgeVariant = 'neutral' | 'brand' | 'hot' | 'warning' | 'danger' | 'outline';
 export type BadgeSize = 'sm' | 'md';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -11,7 +11,8 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 
 const VARIANTS: Record<BadgeVariant, string> = {
   neutral: 'bg-subtle text-fg-secondary border border-transparent',
-  brand: 'bg-brand-soft text-brand border border-transparent',
+  brand: 'bg-brand-soft text-fg-brand border border-transparent',
+  hot: 'bg-tier-hot-bg text-tier-hot-fg border border-hot-border',
   warning: 'bg-warning-bg text-warning-text border border-warning-border',
   danger: 'bg-danger-bg text-danger-text border border-danger-border',
   outline: 'bg-transparent text-fg-secondary border border-line-strong',
@@ -32,7 +33,7 @@ export function Badge({
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full font-medium select-none whitespace-nowrap ${
+      className={`inline-flex items-center gap-1.5 rounded-sm font-medium select-none whitespace-nowrap ${
         SIZES[size]
       } ${VARIANTS[variant]} ${className}`}
       {...props}

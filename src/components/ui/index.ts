@@ -31,3 +31,5 @@ export * from './MetaList';
 export * from './ChipList';
 export * from './BarList';
 export * from './BrandWordmark';
+export * from './ThemeToggle';
+export * from './ScoreRing';

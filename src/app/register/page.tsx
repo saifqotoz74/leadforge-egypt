@@ -14,7 +14,7 @@ import {
 } from '@/lib/constants';
 import { localizeCity, localizeService } from '@/lib/taxonomy';
 import { BrandWordmark } from '@/components/ui/BrandWordmark';
-import { UserPlus, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
 export default function RegisterPage() {
@@ -89,19 +89,20 @@ export default function RegisterPage() {
   }
 
   return (
-    <div data-density="comfortable" className="min-h-screen flex flex-col bg-page">
+    <div data-surface="signal" data-density="comfortable" className="min-h-screen flex flex-col bg-canvas text-fg-primary">
       <PublicNavbar />
 
-      <main className="flex flex-1 items-center justify-center p-4 sm:p-6 lg:p-8">
-        {/* Template T1 Auth / Register: Centered card max-w-auth (520px), radius-xl (rounded-xl), padding 32, on --bg-page */}
-        <div className="w-full max-w-auth rounded-xl border border-line bg-surface p-8 shadow-xs">
+      <main className="relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8 overflow-hidden">
+        <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
+        {/* Architectural sharp glass register card */}
+        <div className="relative w-full max-w-2xl glass-card rounded-lg p-8 sm:p-10">
           {/* Wordmark Block */}
-          <div className="flex flex-col items-center text-center gap-3 mb-6">
+          <div className="flex flex-col items-center text-center gap-2.5 mb-8">
             <BrandWordmark size="xl" href="/" />
-            <h1 className="text-h2 font-bold text-fg-primary">
+            <h1 className="text-3xl font-light text-fg-primary mt-1">
               {tAuth('registerTitle')}
             </h1>
-            <p className="text-body-sm text-fg-secondary">
+            <p className="type-small text-fg-secondary max-w-md">
               {tAuth('registerSubtitleLead')}
             </p>
           </div>
@@ -112,8 +113,8 @@ export default function RegisterPage() {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
               <Input
                 label={tAuth('nameLabel')}
                 type="text"
@@ -134,7 +135,7 @@ export default function RegisterPage() {
               />
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
               <Input
                 label={tAuth('emailLabel')}
                 type="email"
@@ -185,10 +186,10 @@ export default function RegisterPage() {
                       key={service.value}
                       type="button"
                       onClick={() => toggleItem(services, service.value, setServices)}
-                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-caption font-medium border transition-colors ${
+                      className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-sm text-caption border transition-colors ${
                         selected
-                          ? 'border-brand bg-brand-soft text-brand font-semibold'
-                          : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                          ? 'border-brand bg-brand-soft text-fg-brand font-medium'
+                          : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                       }`}
                     >
                       {selected && <Check className="h-3 w-3 rtl:-scale-x-100" />}
@@ -212,10 +213,10 @@ export default function RegisterPage() {
                       key={city}
                       type="button"
                       onClick={() => toggleItem(locations, city, setLocations)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-caption font-medium border transition-colors ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm text-caption border transition-colors ${
                         selected
-                          ? 'border-brand bg-brand-soft text-brand font-semibold'
-                          : 'border-line bg-surface text-fg-secondary hover:bg-subtle'
+                          ? 'border-brand bg-brand-soft text-fg-brand font-medium'
+                          : 'border-line bg-surface text-fg-secondary hover:border-line-strong'
                       }`}
                     >
                       {selected && <Check className="h-3 w-3 rtl:-scale-x-100" />}
@@ -234,8 +235,7 @@ export default function RegisterPage() {
                 isLoading={loading}
                 className="w-full"
               >
-                <UserPlus className="h-4 w-4 shrink-0 rtl:-scale-x-100" />
-                <span>{tAuth('submitRegisterAndContinue')}</span>
+                {tAuth('submitRegisterAndContinue')}
               </Button>
             </div>
           </form>
