@@ -63,7 +63,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           </label>
         )}
 
-        <div className="relative flex items-center w-full">
+        <div className="relative flex items-center w-full" dir={props.dir}>
           {startIcon && (
             <div className="absolute start-3 flex items-center justify-center text-fg-secondary pointer-events-none w-5 h-5">
               {startIcon}

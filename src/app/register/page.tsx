@@ -95,7 +95,7 @@ export default function RegisterPage() {
       <main className="relative flex flex-1 items-center justify-center px-4 py-12 sm:px-6 lg:px-8 overflow-hidden">
         <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
         {/* Architectural sharp glass register card */}
-        <div className="relative w-full max-w-2xl glass-card rounded-lg p-8 sm:p-10">
+        <div className="relative w-full max-w-2xl glass-card rounded-lg p-5 sm:p-10">
           {/* Wordmark Block */}
           <div className="flex flex-col items-center text-center gap-2.5 mb-8">
             <BrandWordmark size="xl" href="/" />

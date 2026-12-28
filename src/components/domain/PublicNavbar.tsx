@@ -27,11 +27,11 @@ export function PublicNavbar() {
       data-surface="signal"
       className="sticky top-0 z-40 glass-nav"
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16 gap-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 h-16 gap-2 sm:gap-4">
         {/* Wordmark + Clear Demo Label */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <BrandWordmark size="md" href="/" />
-          <Badge variant="outline" size="sm" className="text-fg-secondary border-line-strong">
+          <Badge variant="outline" size="sm" className="hidden sm:inline-flex text-fg-secondary border-line-strong">
             {tCommon('demoBadge')}
           </Badge>
         </div>
@@ -58,7 +58,7 @@ export function PublicNavbar() {
         </nav>
 
         {/* Actions */}
-        <div className="flex items-center gap-2.5 shrink-0">
+        <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
           <LanguageSwitcher size="sm" />
           <Link href="/login" className="hidden sm:inline-flex">
             <Button variant="ghost" size="sm" className="text-fg-secondary hover:text-fg-primary">
@@ -91,6 +91,12 @@ export function PublicNavbar() {
       {/* Mobile Dropdown Navigation */}
       {mobileOpen && (
         <div className="md:hidden border-t border-line bg-surface px-4 py-4 space-y-3">
+          <div className="flex items-center justify-between pb-2 border-b border-line">
+            <Badge variant="outline" size="sm" className="text-fg-secondary border-line-strong">
+              {tCommon('demoBadge')}
+            </Badge>
+            <span className="text-caption text-fg-muted">{tCommon('menu')}</span>
+          </div>
           <nav className="flex flex-col gap-1" aria-label={tCommon('menu')}>
             {navItems.map((item) => (
               <Link

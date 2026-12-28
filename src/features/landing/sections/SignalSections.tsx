@@ -148,7 +148,7 @@ export function HowItWorksZigZag() {
               </p>
             </div>
 
-            <div data-motion="merge-wrap" className="lg:col-span-7 glass-card rounded-lg p-8 space-y-6">
+            <div data-motion="merge-wrap" className="lg:col-span-7 glass-card rounded-lg p-5 sm:p-8 space-y-5 sm:space-y-6">
               <div className="flex items-center justify-between">
                 <span className="type-small text-fg-muted">
                   {tLanding('illustrativeExample')}
@@ -175,10 +175,10 @@ export function HowItWorksZigZag() {
                 </div>
               </div>
 
-              <div data-motion="merge-result" className="rounded-md border border-line-strong bg-brand-soft p-4 flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+              <div data-motion="merge-result" className="rounded-md border border-line-strong bg-brand-soft p-4 flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <GitMerge className="h-5 w-5 text-fg-brand shrink-0" aria-hidden="true" />
-                  <div>
+                  <div className="min-w-0">
                     <p className="type-small font-semibold text-fg-primary">
                       {isAr ? 'سجل واحد موحّد: معامل الدلتا الطبية' : 'Canonical record: Delta Medical Labs'}
                     </p>
@@ -194,7 +194,7 @@ export function HowItWorksZigZag() {
 
           {/* Row 02 — Score Ring (Visual 7 / Text 5) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-            <div data-motion="score-bars" className="lg:col-span-7 lg:order-1 order-2 glass-card rounded-lg p-8 flex flex-col sm:flex-row items-center gap-8">
+            <div data-motion="score-bars" className="lg:col-span-7 lg:order-1 order-2 glass-card rounded-lg p-5 sm:p-8 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
               <ScoreRing
                 score={85}
                 segments={scoreSegments}
@@ -252,7 +252,7 @@ export function HowItWorksZigZag() {
               </p>
             </div>
 
-            <div data-motion="stagger-group" className="lg:col-span-7 glass-card rounded-lg p-8 space-y-6">
+            <div data-motion="stagger-group" className="lg:col-span-7 glass-card rounded-lg p-5 sm:p-8 space-y-5 sm:space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-line">
                 <span className="type-small font-medium text-fg-primary">
                   {isAr ? 'مسار متابعة الصفقة' : 'Deal pipeline snapshot'}
@@ -260,7 +260,7 @@ export function HowItWorksZigZag() {
                 <LockedField type="phone" />
               </div>
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4">
                 {(isAr
                   ? [
                       { label: 'مُقتنص', active: false },
@@ -276,7 +276,7 @@ export function HowItWorksZigZag() {
                   <div
                     key={st.label}
                     data-motion="stagger-item"
-                    className={`rounded-md border p-4 text-center space-y-1 ${
+                    className={`rounded-md border p-3.5 sm:p-4 flex sm:flex-col items-center justify-between sm:justify-center sm:text-center gap-1 ${
                       st.active
                         ? 'border-line-strong bg-brand-soft text-fg-primary'
                         : 'border-line bg-subtle text-fg-secondary'
@@ -339,7 +339,7 @@ export function ScoreLabGlassSection({ staticMode = false }: SignalSectionProps)
           }
         />
 
-        <div data-motion="lab-showcase" className="glass-card-highlight rounded-lg p-8">
+        <div data-motion="lab-showcase" className="glass-card-highlight rounded-lg p-5 sm:p-8">
           {/* Presets */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-line">
             <div className="flex flex-wrap items-center gap-2">
@@ -573,7 +573,7 @@ export function MatchingBentoSection() {
 
         <div data-motion="stagger-group" className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Card 1 (8 cols): Miniature Filter + 3 Matching Results */}
-          <div data-motion="stagger-item" className="lg:col-span-8 glass-card rounded-lg p-8 flex flex-col justify-between gap-6">
+          <div data-motion="stagger-item" className="lg:col-span-8 glass-card rounded-lg p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="glass-pill rounded-sm px-3 py-1 type-small text-fg-primary">
@@ -630,7 +630,7 @@ export function MatchingBentoSection() {
           </div>
 
           {/* Card 2 (4 cols): Shared vs Exclusive Visual */}
-          <div data-motion="stagger-item" className="lg:col-span-4 glass-card rounded-lg p-8 flex flex-col justify-between gap-6">
+          <div data-motion="stagger-item" className="lg:col-span-4 glass-card rounded-lg p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="rounded-md border border-line bg-subtle p-4 flex items-center justify-between">
                 <span className="inline-flex items-center gap-2 type-small text-fg-primary font-medium">
@@ -656,7 +656,7 @@ export function MatchingBentoSection() {
           </div>
 
           {/* Card 3 (4 cols): Freshness Gate */}
-          <div data-motion="stagger-item" className="lg:col-span-4 glass-card rounded-lg p-8 flex flex-col justify-between gap-6">
+          <div data-motion="stagger-item" className="lg:col-span-4 glass-card rounded-lg p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-3">
               <div className="flex items-center justify-between type-small">
                 <span className="text-fg-primary font-medium">{isAr ? 'حديث (3 أيام)' : 'Fresh (3d)'}</span>
@@ -679,7 +679,7 @@ export function MatchingBentoSection() {
           </div>
 
           {/* Card 4 (4 cols): Field Visit Discount */}
-          <div data-motion="stagger-item" className="lg:col-span-4 glass-card rounded-lg p-8 flex flex-col justify-between gap-6">
+          <div data-motion="stagger-item" className="lg:col-span-4 glass-card rounded-lg p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div className="rounded-md border border-line bg-subtle p-4 flex items-center justify-between gap-3">
               <LockedField type="phone" />
               <div className="inline-flex items-center gap-1.5 text-fg-brand font-medium type-small shrink-0">
@@ -696,7 +696,7 @@ export function MatchingBentoSection() {
           </div>
 
           {/* Card 5 (4 cols): Manual Dispute Review */}
-          <div data-motion="stagger-item" className="lg:col-span-4 glass-card rounded-lg p-8 flex flex-col justify-between gap-6">
+          <div data-motion="stagger-item" className="lg:col-span-4 glass-card rounded-lg p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div className="flex items-center gap-3 rounded-md border border-line bg-subtle p-4">
               <RotateCcw className="h-5 w-5 text-fg-brand shrink-0 rtl:-scale-x-100" aria-hidden="true" />
               <div className="type-small">
@@ -767,7 +767,7 @@ export function PricingSignalSection({ onSelectPlan }: SignalSectionProps) {
               <div
                 key={plan.slug}
                 data-motion="stagger-item"
-                className={`rounded-lg p-8 flex flex-col justify-between gap-6 ${
+                className={`rounded-lg p-5 sm:p-8 flex flex-col justify-between gap-6 ${
                   isPro ? 'glass-card-highlight' : 'glass-card'
                 }`}
               >
@@ -891,7 +891,7 @@ export function FaqAndPreFooterSection() {
       <section className="py-16 lg:py-24 bg-canvas">
         <div className="container-1200">
           <div data-motion="stagger-group" className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div data-motion="stagger-item" className="lg:col-span-5 glass-card rounded-lg p-8 flex flex-col justify-between gap-8">
+            <div data-motion="stagger-item" className="lg:col-span-5 glass-card rounded-lg p-5 sm:p-8 flex flex-col justify-between gap-8">
               <div className="flex items-center gap-2.5">
                 <BrandWordmark size="lg" href="/" />
                 <Badge variant="outline" size="sm">
@@ -907,7 +907,7 @@ export function FaqAndPreFooterSection() {
               </div>
             </div>
 
-            <div data-motion="stagger-item" className="lg:col-span-7 cta-solid-card rounded-lg p-8 lg:p-10 flex flex-col justify-between gap-6">
+            <div data-motion="stagger-item" className="lg:col-span-7 cta-solid-card rounded-lg p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6">
               <div className="space-y-3 text-start">
                 <span className="type-small font-medium text-fg-on-brand opacity-80 block">
                   {isAr ? 'جاهز للتجربة؟' : 'Ready to explore?'}

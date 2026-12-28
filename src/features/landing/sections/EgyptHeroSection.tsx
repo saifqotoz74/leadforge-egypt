@@ -188,7 +188,7 @@ export function EgyptHeroSection({ staticMode = false }: EgyptHeroSectionProps) 
   };
 
   const innerContent = (
-    <div className="sticky top-0 h-screen min-h-[680px] w-full overflow-hidden bg-canvas">
+    <div className="sticky top-0 min-h-[100svh] sm:h-screen sm:min-h-[680px] w-full overflow-hidden bg-canvas">
       {/* Ambient Signal Hero Wash */}
       <div aria-hidden="true" className="wash-hero pointer-events-none absolute inset-0" />
 
@@ -213,10 +213,10 @@ export function EgyptHeroSection({ staticMode = false }: EgyptHeroSectionProps) 
       />
 
       {/* Foreground Grid inside 1200px container */}
-      <div className="pointer-events-none relative z-20 container-1200 pt-24 sm:pt-28 pb-8 h-full flex flex-col justify-between">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="pointer-events-none relative z-20 container-1200 pt-20 sm:pt-28 pb-6 sm:pb-8 min-h-[100svh] sm:h-full flex flex-col justify-between gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
           {/* Headline Column */}
-          <div className="lg:col-span-7 text-start space-y-5 pointer-events-auto">
+          <div className="lg:col-span-7 text-start space-y-4 sm:space-y-5 pointer-events-auto">
             <h1 className="type-display text-fg-primary max-w-2xl">
               {tLanding('heroHeadline')}
             </h1>
@@ -230,18 +230,18 @@ export function EgyptHeroSection({ staticMode = false }: EgyptHeroSectionProps) 
                 : 'Business data across Egypt, cleaned and scored with fixed rules. No AI.'}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <Link href="/register">
                 <Button
                   variant="primary"
-                  size="lg"
+                  size={isMobile ? 'md' : 'lg'}
                   endIcon={<ArrowRight className="h-4 w-4 rtl:-scale-x-100" />}
                 >
                   {tLanding('heroCtaPrimary')}
                 </Button>
               </Link>
               <a href="#score-lab">
-                <Button variant="secondary" size="lg" className="glass-pill text-fg-primary">
+                <Button variant="secondary" size={isMobile ? 'md' : 'lg'} className="glass-pill text-fg-primary">
                   {tLanding('heroCtaSecondary')}
                 </Button>
               </a>
@@ -249,9 +249,9 @@ export function EgyptHeroSection({ staticMode = false }: EgyptHeroSectionProps) 
                 <button
                   type="button"
                   onClick={startIntro}
-                  className="inline-flex h-12 items-center gap-1.5 px-3 type-small font-medium text-fg-secondary hover:text-fg-primary transition-colors"
+                  className="glass-pill rounded-md inline-flex h-10 sm:h-12 items-center gap-1.5 px-3 type-small font-medium text-fg-primary hover:border-line-strong transition-colors"
                 >
-                  <RotateCcw className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <RotateCcw className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{isAr ? 'إعادة' : 'Replay'}</span>
                 </button>
               )}
@@ -263,7 +263,7 @@ export function EgyptHeroSection({ staticMode = false }: EgyptHeroSectionProps) 
             <div className="lg:col-span-5 lg:justify-self-end w-full max-w-md">
               <div
                 aria-label={tLanding('illustrativeExample')}
-                className="glass-card-hot pointer-events-auto rounded-lg p-6 space-y-5 transition-transform duration-300"
+                className="glass-card-hot pointer-events-auto rounded-lg p-4 sm:p-6 space-y-4 sm:space-y-5 transition-transform duration-300"
                 style={{
                   opacity: cardOpacity,
                   transform: staticMode ? 'none' : `translateY(${(1 - cardOpacity) * 20}px)`, /* design-allow: card-reveal */
@@ -279,13 +279,13 @@ export function EgyptHeroSection({ staticMode = false }: EgyptHeroSectionProps) 
                   </Badge>
                 </div>
 
-                <div className="flex items-center justify-between gap-4">
-                  <div className="min-w-0">
-                    <h2 className="type-h3 text-fg-primary truncate" title={tLanding('heroCardName')}>
+                <div className="flex items-center justify-between gap-3 sm:gap-4">
+                  <div className="min-w-0 flex-1">
+                    <h2 className="type-h3 text-fg-primary leading-snug" title={tLanding('heroCardName')}>
                       {tLanding('heroCardName')}
                     </h2>
-                    <p className="type-small text-fg-secondary">{tLanding('heroCardMeta')}</p>
-                    <div className="mt-2 flex items-center gap-3 type-small">
+                    <p className="type-small text-fg-secondary mt-0.5">{tLanding('heroCardMeta')}</p>
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 type-small">
                       <span className="inline-flex items-center gap-1.5 text-fg-secondary">
                         <span className="h-1.5 w-1.5 rounded-full bg-brand shrink-0" aria-hidden="true" />
                         {tLanding('heroQualityStatus')}
@@ -307,8 +307,8 @@ export function EgyptHeroSection({ staticMode = false }: EgyptHeroSectionProps) 
                     }))}
                     activeSegmentId={activeSeg}
                     onSegmentHover={setActiveSeg}
-                    size={104}
-                    strokeWidth={9}
+                    size={isMobile ? 84 : 104}
+                    strokeWidth={isMobile ? 8 : 9}
                     isHot={animatedScore >= 75}
                   />
                 </div>
@@ -355,8 +355,8 @@ export function EgyptHeroSection({ staticMode = false }: EgyptHeroSectionProps) 
         </div>
 
         {/* Bottom Stage Progress Bar */}
-        <div className="pointer-events-auto flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+        <div className="pointer-events-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-line pt-4">
+          <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-4 gap-y-2 sm:gap-5">
             {STAGES.map((st, idx) => {
               const active = idx === activeStageIndex;
               return (
